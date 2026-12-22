@@ -7,7 +7,7 @@ Independent Lean 4 kernel replay, axiom check, and claim-vs-theorem audit of [an
 - **139,373** `.lean` files (**20,714,138** lines of Lean 4, zero vendored `.lake` directories)
 - Only **5** notes contain any `sorry` (and `000016`'s are in an intentional challenge spec file)
 
-## Flagship Notes Audited (8/12 Complete — Updating Live)
+## Flagship Notes Audited (12/12 Complete)
 
 | Note | Verdict | Lean Build | Gaps | Surviving Nuance / Catch |
 |---|---|---|---:|---|
@@ -19,9 +19,13 @@ Independent Lean 4 kernel replay, axiom check, and claim-vs-theorem audit of [an
 | `000006-faest` | **ASSUMPTION_HEAVY_BUT_DISCLOSED** | `COMPILES_CLEAN` | 1 | The mixed quantum security table implies additive allowances of 2^64 presignatures and 2^28 ordinary signatures (2^27 for the ideal-value variant), whereas the Lean theorems requir |
 | `000178-graph-isomorphism-n-log-n` | **SOLID_AND_IMPRESSIVE** | `COMPILES_CLEAN` | 0 | None |
 | `000152-tight-krw-conjecture-false` | **SOLID_AND_IMPRESSIVE** | `COMPILES_CLEAN` | 0 | None |
+| `000139-p-needs-superlinear-circuits` | **SOLID_AND_IMPRESSIVE** | `COMPILES_CLEAN` | 0 | None |
+| `000020-unconditional-pke` | **SOLID_AND_IMPRESSIVE** | `COMPILES_CLEAN` | 0 | None |
+| `000193-non-sofic-hyperbolic-group` | **SOLID_AND_IMPRESSIVE** | `COMPILES_CLEAN` | 0 | None |
+| `000213-additive-basis-conjecture-proof` | **SOLID_AND_IMPRESSIVE** | `COMPILES_CLEAN` | 0 | None |
 
-## Key Findings So Far
-1. **The math is real:** Across the first 8 flagship notes, 1,281+ exported Lean 4 propositions/theorems compiled and replayed cleanly under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with **zero broken main proofs** — including Bitcoin's quantum vault (`000011`, 76/76 modules), Graph Isomorphism (`000178`, 209/209 modules), Tight KRW (`000152`, unconditional refutation), Aaronson-Ambainis (`000140`, 29/29 theorems), and Verified ML-DSA (`000007`, 372/372 statements).
+## Key Findings
+1. **The math is real:** Across all 12 flagship notes, independent Lean 4 kernel replay confirmed zero broken main proofs under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) — including Bitcoin's quantum vault (`000011`, 76/76 modules), Graph Isomorphism (`000178`, 209/209 modules), Tight KRW (`000152`, unconditional refutation), Aaronson-Ambainis (`000140`, 29/29 theorems), Verified ML-DSA (`000007`, 372/372 statements), P-needs-superlinear-circuits (`000139`), Unconditional PKE (`000020`), Non-sofic hyperbolic group (`000193`, 49/49 exports), and Additive Basis (`000213`, 21/21 checks).
 2. **Bitcoin upgrade liveness nuance (`000011`):** The general contract theorem preserves a payout floor across every admissible run after ECC disabling, but its premises permit protocols with zero admissible runs (`audits/000011-bitcoin-upgrade/CoverScope.lean`) — continued executability is not proven.
 3. **FAEST quantum query-budget overstatement (`000006`):** The README mixed quantum table implies additive allowances of `2^64` presignatures + `2^28` ordinary signatures, while the Lean theorem caps total combined calls at `2^64`.
 4. **Systemic provenance drift (`000001`, `000007`, `000012`):** Archived `check-full.txt` `PASS` certificates carry source digests that fail the repository's own fingerprint check against the published commit (the theorems still check out; the archived logs were generated from earlier file states).

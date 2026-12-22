@@ -1,0 +1,10 @@
+{
+  "note": "000139-p-needs-superlinear-circuits",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean proves that an explicit language in P requires more than n(log\u2082 n)^c gates for some fixed c > 0 at every sufficiently large input length, including against bounded-error quantum circuits of fixed gate arity. It also proves infinitely-often superlinear sorting lower bounds and worst-case superlinear lower bounds for solving sparse linear systems.",
+  "key_assumptions": "The main lower bound is unconditional within the specified circuit models and uses only standard Lean axioms. The exponent and threshold are unspecified in Lean, and the numerical estimates, encryption application, average-case linear-system result and key-exchange remark are outside this formalization.",
+  "surviving_gaps": [],
+  "headline_for_x": "Lean verified an unconditional superlinear circuit lower bound for an explicit problem in P at every sufficiently large input length, with all 368 modules passing and no undisclosed proof gaps found.",
+  "elapsed_sec": 904.7
+}

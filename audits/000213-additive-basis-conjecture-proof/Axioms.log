@@ -1,0 +1,1365 @@
+<local_path> d13f23b723b8a846827a245b89c10fc7d3f11612 True
+<local_path> 118aa17ee84656b8bd727fef7c458ee8c833385c True
+<local_path> ddf04cf3949fa556442341e87d47f9f6e6074707 True
+<local_path> e928b72544873815af278d38681b31c0293588e3 True
+<local_path> 106ff4fafc74ef4ac99d81dbf3ab399118f497a5 True
+<local_path> 355695d523e41d0554926416cba2a2b3544fbbc9 True
+<local_path> 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259 True
+<local_path> f2effa3d803fda822b1f97b806c47cf2adfbcbc2 True
+<local_path> e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204 True
+$ lake -d <audit_root>/megaswarm/000213-additive-basis-conjecture-proof/results/env env lean --tstack=65536 -DautoImplicit=false -DrelaxedAutoImplicit=false -Dlinter.all=false <audit_root>/megaswarm/000213-additive-basis-conjecture-proof/results/Audit.lean 
+AdditiveBases.exists_family.{u_2} {α : Type u_2} (B : Multiset.{u_2} α) :
+  ∃ k v, Eq.{u_2 + 1} B (Multiset.map.{u_2, 0} v (Finset.val.{0} Finset.univ.{0}))
+'AdditiveBases.exists_family' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_subset_of_le.{u_1, u_2} {E : Type u_1} {α : Type u_2} {v : E → α} {T : Finset.{u_1} E}
+  {B : Multiset.{u_2} α} (h : LE.le.{u_2} B (Multiset.map.{u_2, u_1} v (Finset.val.{u_1} T))) :
+  ∃ U ⊆ T, Eq.{u_2 + 1} B (Multiset.map.{u_2, u_1} v (Finset.val.{u_1} U))
+'AdditiveBases.exists_subset_of_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.sum_singleton_eq_map.{u_1, u_2} {E : Type u_1} {α : Type u_2} (v : E → α) (T : Finset.{u_1} E) :
+  Eq.{u_2 + 1} (∑ e ∈ T, singleton.{u_2, u_2} (v e)) (Multiset.map.{u_2, u_1} v (Finset.val.{u_1} T))
+'AdditiveBases.sum_singleton_eq_map' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.pool_eq_map.{u_4} {R : Type u_4} [CommRing.{u_4} R] {n k : ℕ}
+  (b : Fin k → Module.Basis.{0, u_4, u_4} (Fin n) R (Fin n → R)) :
+  Eq.{u_4 + 1} (AdditiveBases.pool.{u_4} b)
+    (Multiset.map.{u_4, 0} (fun e => (b e.1) e.2) (Finset.val.{0} Finset.univ.{0}))
+'AdditiveBases.pool_eq_map' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.outside_map.{u_1, u_2} {E : Type u_1} {α : Type u_2} (H : Set.{u_2} α) (v : E → α) (T : Finset.{u_1} E) :
+  Eq.{1} (AdditiveBases.outside.{u_2} H (Multiset.map.{u_2, u_1} v (Finset.val.{u_1} T)))
+    (Finset.card.{u_1} ({e ∈ T | v e ∉ H}))
+'AdditiveBases.outside_map' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.outside_sum.{u_2, u_4} {α : Type u_2} {ι : Type u_4} (H : Set.{u_2} α) (A : ι → Multiset.{u_2} α)
+  (s : Finset.{u_4} ι) :
+  Eq.{1} (AdditiveBases.outside.{u_2} H (∑ i ∈ s, A i)) (∑ i ∈ s, AdditiveBases.outside.{u_2} H (A i))
+'AdditiveBases.outside_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.outside_le_outside_erase.{u_2} {α : Type u_2} [DecidableEq.{u_2 + 1} α] (H : Set.{u_2} α)
+  (B : Multiset.{u_2} α) (g : α) :
+  LE.le.{0} (AdditiveBases.outside.{u_2} H B)
+    (HAdd.hAdd.{0, 0, 0} (AdditiveBases.outside.{u_2} H (Multiset.erase.{u_2} B g)) 1)
+'AdditiveBases.outside_le_outside_erase' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.outside_le_card_compl.{u_1, u_2} {E : Type u_1} {α : Type u_2} [Fintype.{u_1} E] [DecidableEq.{u_1 + 1} E]
+  {H : Set.{u_2} α} {v : E → α} {S : Finset.{u_1} E}
+  (h : ∀ (e : E), Membership.mem.{u_1, u_1} S e → Membership.mem.{u_2, u_2} H (v e)) :
+  LE.le.{0} (AdditiveBases.outside.{u_2} H (Multiset.map.{u_2, u_1} v (Finset.val.{u_1} Finset.univ.{u_1})))
+    (Finset.card.{u_1} (compl.{u_1} S))
+'AdditiveBases.outside_le_card_compl' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.subsetSums.{u_1, u_3} {E : Type u_1} {Γ : Type u_3} [AddCommGroup.{u_3} Γ] (v : E → Γ)
+  (T : Finset.{u_1} E) : Set.{u_3} Γ
+'AdditiveBases.subsetSums' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.isAdditiveBasis_map.{u_1, u_3} {E : Type u_1} {Γ : Type u_3} [AddCommGroup.{u_3} Γ] {v : E → Γ}
+  {T : Finset.{u_1} E} :
+  AdditiveBases.IsAdditiveBasis.{u_3} (Multiset.map.{u_3, u_1} v (Finset.val.{u_1} T)) ↔
+    ∀ (g : Γ), Membership.mem.{u_3, u_3} (AdditiveBases.subsetSums.{u_1, u_3} v T) g
+'AdditiveBases.isAdditiveBasis_map' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.add_mem_subsetSums.{u_1, u_3} {E : Type u_1} {Γ : Type u_3} [AddCommGroup.{u_3} Γ] {v : E → Γ}
+  {S T T' : Finset.{u_1} E} {g h : Γ} (hg : Membership.mem.{u_3, u_3} (AdditiveBases.subsetSums.{u_1, u_3} v T) g)
+  (hh : Membership.mem.{u_3, u_3} (AdditiveBases.subsetSums.{u_1, u_3} v T') h) (disjoint : Disjoint.{u_1} T T')
+  (hT : T ⊆ S) (hT' : T' ⊆ S) :
+  Membership.mem.{u_3, u_3} (AdditiveBases.subsetSums.{u_1, u_3} v S) (HAdd.hAdd.{u_3, u_3, u_3} g h)
+'AdditiveBases.add_mem_subsetSums' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_sub_mem_of_mem_subsetSums.{u_1, u_3} {E : Type u_1} {Γ : Type u_3} [AddCommGroup.{u_3} Γ]
+  {v : E → Γ} {T : Finset.{u_1} E} {H : AddSubgroup.{u_3} Γ} {g : Γ}
+  (h : Membership.mem.{u_3, u_3} (AdditiveBases.subsetSums.{u_1, u_3} (fun e => ↑(v e)) T) ↑g) :
+  ∃ s,
+    Membership.mem.{u_3, u_3} (AdditiveBases.subsetSums.{u_1, u_3} v T) s ∧
+      Membership.mem.{u_3, u_3} H (HSub.hSub.{u_3, u_3, u_3} g s)
+'AdditiveBases.exists_sub_mem_of_mem_subsetSums' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.IsAdditiveBasis.mono.{u_3} {Γ : Type u_3} [AddCommGroup.{u_3} Γ] {B B' : Multiset.{u_3} Γ}
+  (h : AdditiveBases.IsAdditiveBasis.{u_3} B) (le : LE.le.{u_3} B B') : AdditiveBases.IsAdditiveBasis.{u_3} B'
+'AdditiveBases.IsAdditiveBasis.mono' depends on axioms: [propext, Quot.sound.{u}]
+AdditiveBases.closure_eq_top_of_span.{u_4} {q : ℕ} {V : Type u_4} [AddCommGroup.{u_4} V] [Module.{0, u_4} (ZMod q) V]
+  {A : Set.{u_4} V} (spans : Eq.{u_4 + 1} (Submodule.span.{0, u_4} (ZMod q) A) Top.top.{u_4}) :
+  Eq.{u_4 + 1} (AddSubgroup.closure.{u_4} A) Top.top.{u_4}
+'AdditiveBases.closure_eq_top_of_span' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_basis_of_isUnit.{u_4} {R : Type u_4} [CommRing.{u_4} R] {n : ℕ}
+  {M : Matrix.{0, 0, u_4} (Fin n) (Fin n) R} (h : IsUnit.{u_4} M) : ∃ b, ∀ (i j : Fin n), Eq.{u_4 + 1} (b j i) (M i j)
+'AdditiveBases.exists_basis_of_isUnit' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.span_pow_eq_zero.{u_1, u_2, u_3} {R : Type u_1} {A : Type u_2} {ι : Type u_3} [CommRing.{u_1} R]
+  [CommRing.{u_2} A] [Algebra.{u_1, u_2} R A] [Fintype.{u_3} ι] {x : ι → A} {r : ι → ℕ}
+  (h : ∀ (i : ι), Eq.{u_2 + 1} (HPow.hPow.{u_2, 0, u_2} (x i) (HAdd.hAdd.{0, 0, 0} (r i) 1)) 0) :
+  Eq.{u_2 + 1}
+    (HPow.hPow.{u_2, 0, u_2} (Submodule.span.{u_1, u_2} R (Set.range.{u_2, u_3 + 1} x))
+      (HAdd.hAdd.{0, 0, 0} (∑ i, r i) 1))
+    0
+'AdditiveBases.span_pow_eq_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.range_pow_eq_zero.{u_2, u_4, u_5} {A : Type u_2} [CommRing.{u_2} A] {F : Type u_4} {V : Type u_5}
+  [Field.{u_4} F] [Algebra.{u_4, u_2} F A] [AddCommGroup.{u_5} V] [Module.{u_4, u_5} F V]
+  [FiniteDimensional.{u_4, u_5} F V] (φ : LinearMap.{u_4, u_4, u_5, u_2} (RingHom.id.{u_4} F) V A) {r : ℕ}
+  (h : ∀ (a : V), Eq.{u_2 + 1} (HPow.hPow.{u_2, 0, u_2} (φ a) (HAdd.hAdd.{0, 0, 0} r 1)) 0)
+  {W : Submodule.{u_4, u_5} F V} (hW : LE.le.{u_5} W (LinearMap.ker.{u_4, u_4, u_5, u_2} φ)) :
+  Eq.{u_2 + 1}
+    (HPow.hPow.{u_2, 0, u_2} (LinearMap.range.{u_4, u_4, u_5, u_2} φ)
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} r (Module.finrank.{u_4, u_5} F (HasQuotient.Quotient.{u_5, u_5} V W)))
+        1))
+    0
+'AdditiveBases.range_pow_eq_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.prod_mem_pow.{u_1, u_2, u_3} {R : Type u_1} {A : Type u_2} {ι : Type u_3} [CommRing.{u_1} R]
+  [CommRing.{u_2} A] [Algebra.{u_1, u_2} R A] {M : Submodule.{u_1, u_2} R A} {a : ι → A} {T : Finset.{u_3} ι}
+  (ha : ∀ (e : ι), Membership.mem.{u_3, u_3} T e → Membership.mem.{u_2, u_2} M (a e)) :
+  Membership.mem.{u_2, u_2} (HPow.hPow.{u_2, 0, u_2} M (Finset.card.{u_3} T)) (∏ e ∈ T, a e)
+'AdditiveBases.prod_mem_pow' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.eq_zero_of_mem_pow.{u_1, u_2} {R : Type u_1} {A : Type u_2} [CommRing.{u_1} R] [CommRing.{u_2} A]
+  [Algebra.{u_1, u_2} R A] {M : Submodule.{u_1, u_2} R A} {d k : ℕ}
+  (nil : Eq.{u_2 + 1} (HPow.hPow.{u_2, 0, u_2} M (HAdd.hAdd.{0, 0, 0} d 1)) 0) (long : LT.lt.{0} d k) {a : A}
+  (ha : Membership.mem.{u_2, u_2} (HPow.hPow.{u_2, 0, u_2} M k) a) : Eq.{u_2 + 1} a 0
+'AdditiveBases.eq_zero_of_mem_pow' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mem_ideal_of_mem_pow.{u_2, u_4, u_5} {A : Type u_2} [CommRing.{u_2} A] {F : Type u_4} {V : Type u_5}
+  [Field.{u_4} F] [Algebra.{u_4, u_2} F A] [AddCommGroup.{u_5} V] [Module.{u_4, u_5} F V]
+  [FiniteDimensional.{u_4, u_5} F V] (φ : LinearMap.{u_4, u_4, u_5, u_2} (RingHom.id.{u_4} F) V A) (J : Ideal.{u_2} A)
+  {r d : ℕ} (h : ∀ (a : V), Membership.mem.{u_2, u_2} J (HPow.hPow.{u_2, 0, u_2} (φ a) (HAdd.hAdd.{0, 0, 0} r 1)))
+  {S : Set.{u_5} V} (hS : ∀ (a : V), Membership.mem.{u_5, u_5} S a → Membership.mem.{u_2, u_2} J (φ a))
+  (long :
+    LT.lt.{0}
+      (HMul.hMul.{0, 0, 0} r
+        (Module.finrank.{u_4, u_5} F (HasQuotient.Quotient.{u_5, u_5} V (Submodule.span.{u_4, u_5} F S))))
+      d)
+  {f : A} (hf : Membership.mem.{u_2, u_2} (HPow.hPow.{u_2, 0, u_2} (LinearMap.range.{u_4, u_4, u_5, u_2} φ) d) f) :
+  Membership.mem.{u_2, u_2} J f
+'AdditiveBases.mem_ideal_of_mem_pow' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.prod_sub_prod_mem_pow.{u_1, u_2, u_3} {R : Type u_1} {A : Type u_2} {ι : Type u_3} [CommRing.{u_1} R]
+  [CommRing.{u_2} A] [Algebra.{u_1, u_2} R A] {M : Submodule.{u_1, u_2} R A} {a b : ι → A}
+  (ha : ∀ (e : ι), Membership.mem.{u_2, u_2} M (a e)) (hb : ∀ (e : ι), Membership.mem.{u_2, u_2} M (b e))
+  (close : ∀ (e : ι), Membership.mem.{u_2, u_2} (HPow.hPow.{u_2, 0, u_2} M 2) (HSub.hSub.{u_2, u_2, u_2} (a e) (b e)))
+  (T : Finset.{u_3} ι) :
+  Membership.mem.{u_2, u_2} (HPow.hPow.{u_2, 0, u_2} M (HAdd.hAdd.{0, 0, 0} (Finset.card.{u_3} T) 1))
+    (HSub.hSub.{u_2, u_2, u_2} (∏ e ∈ T, a e) (∏ e ∈ T, b e))
+'AdditiveBases.prod_sub_prod_mem_pow' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_stuck.{u_1, u_2, u_3} {R : Type u_1} {A : Type u_2} {ι : Type u_3} [CommRing.{u_1} R]
+  [CommRing.{u_2} A] [Algebra.{u_1, u_2} R A] {M : Submodule.{u_1, u_2} R A} (P : A → Prop) {x : ι → A}
+  (hx : ∀ (i : ι), Membership.mem.{u_2, u_2} M (x i)) {a : A} (start : P a) {k : ℕ}
+  (ends : ∀ (m : A), Membership.mem.{u_2, u_2} (HPow.hPow.{u_2, 0, u_2} M k) m → ¬P (HMul.hMul.{u_2, u_2, u_2} m a)) :
+  ∃ b, P b ∧ ∀ (i : ι), ¬P (HMul.hMul.{u_2, u_2, u_2} (x i) b)
+'AdditiveBases.exists_stuck' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.GroupRing.{u_1} (p : ℕ) (Γ : Type u_1) : Type u_1
+'AdditiveBases.GroupRing' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.factor.{u_2} (p : ℕ) {Γ : Type u_2} [AddCommGroup.{u_2} Γ] (g : Γ) : AdditiveBases.GroupRing.{u_2} p Γ
+'AdditiveBases.factor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.factor_zero.{u_2} {p : ℕ} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] :
+  Eq.{u_2 + 1} (AdditiveBases.factor.{u_2} p 0) 0
+'AdditiveBases.factor_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.factor_add.{u_2} {p : ℕ} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] (g h : Γ) :
+  Eq.{u_2 + 1} (AdditiveBases.factor.{u_2} p (HAdd.hAdd.{u_2, u_2, u_2} g h))
+    (HAdd.hAdd.{u_2, u_2, u_2}
+      (HAdd.hAdd.{u_2, u_2, u_2} (AdditiveBases.factor.{u_2} p g) (AdditiveBases.factor.{u_2} p h))
+      (HMul.hMul.{u_2, u_2, u_2} (AdditiveBases.factor.{u_2} p g) (AdditiveBases.factor.{u_2} p h)))
+'AdditiveBases.factor_add' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.coeff_factor_mul.{u_2} {p : ℕ} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] (g x : Γ)
+  (f : AdditiveBases.GroupRing.{u_2} p Γ) :
+  Eq.{1} ((AddMonoidAlgebra.coeff.{0, u_2} (HMul.hMul.{u_2, u_2, u_2} (AdditiveBases.factor.{u_2} p g) f)) x)
+    (HSub.hSub.{0, 0, 0} ((AddMonoidAlgebra.coeff.{0, u_2} f) (HAdd.hAdd.{u_2, u_2, u_2} (Neg.neg.{u_2} g) x))
+      ((AddMonoidAlgebra.coeff.{0, u_2} f) x))
+'AdditiveBases.coeff_factor_mul' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.factor_pow.{u_2} {p : ℕ} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] [Fact (Nat.Prime p)] (g : Γ) (k : ℕ) :
+  Eq.{u_2 + 1} (HPow.hPow.{u_2, 0, u_2} (AdditiveBases.factor.{u_2} p g) (HPow.hPow.{0, 0, 0} p k))
+    (AdditiveBases.factor.{u_2} p (HSMul.hSMul.{0, u_2, u_2} (HPow.hPow.{0, 0, 0} p k) g))
+'AdditiveBases.factor_pow' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.map_factor.{u_2, u_3} {p : ℕ} {Γ : Type u_2} {Δ : Type u_3} [AddCommGroup.{u_2} Γ] [AddCommGroup.{u_3} Δ]
+  (φ : AddMonoidHom.{u_2, u_3} Γ Δ) (g : Γ) :
+  Eq.{u_3 + 1} ((AddMonoidAlgebra.mapDomainRingHom.{0, u_2, u_3} (ZMod p) φ) (AdditiveBases.factor.{u_2} p g))
+    (AdditiveBases.factor.{u_3} p (φ g))
+'AdditiveBases.map_factor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.map_product.{u_1, u_2, u_3} {p : ℕ} {E : Type u_1} {Γ : Type u_2} {Δ : Type u_3} [AddCommGroup.{u_2} Γ]
+  [AddCommGroup.{u_3} Δ] {v : E → Γ} {T : Finset.{u_1} E} (φ : AddMonoidHom.{u_2, u_3} Γ Δ) :
+  Eq.{u_3 + 1}
+    ((AddMonoidAlgebra.mapDomainRingHom.{0, u_2, u_3} (ZMod p) φ) (∏ e ∈ T, AdditiveBases.factor.{u_2} p (v e)))
+    (∏ e ∈ T, AdditiveBases.factor.{u_3} p (φ (v e)))
+'AdditiveBases.map_product' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.product_ne_zero_of_map.{u_1, u_2, u_3} {p : ℕ} {E : Type u_1} {Γ : Type u_2} {Δ : Type u_3}
+  [AddCommGroup.{u_2} Γ] [AddCommGroup.{u_3} Δ] {v : E → Γ} {T : Finset.{u_1} E} (φ : AddMonoidHom.{u_2, u_3} Γ Δ)
+  (h : Ne.{u_3 + 1} (∏ e ∈ T, AdditiveBases.factor.{u_3} p (φ (v e))) 0) :
+  Ne.{u_2 + 1} (∏ e ∈ T, AdditiveBases.factor.{u_2} p (v e)) 0
+'AdditiveBases.product_ne_zero_of_map' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.coeff_product.{u_1, u_2} {p : ℕ} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] {v : E → Γ}
+  {T : Finset.{u_1} E} [DecidableEq.{u_1 + 1} E] [DecidableEq.{u_2 + 1} Γ] (g : Γ) :
+  Eq.{1} ((AddMonoidAlgebra.coeff.{0, u_2} (∏ e ∈ T, AdditiveBases.factor.{u_2} p (v e))) g)
+    (∑ U ∈ Finset.powerset.{u_1} T,
+      ite.{1} (Eq.{u_2 + 1} (∑ e ∈ U, v e) g) (HPow.hPow.{0, 0, 0} (-1) (Finset.card.{u_1} (sdiff.{u_1} T U))) 0)
+'AdditiveBases.coeff_product' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mem_subsetSums_of_covered.{u_1, u_2} {p : ℕ} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ]
+  {v : E → Γ} {T : Finset.{u_1} E} {g : Γ}
+  (h : Ne.{1} ((AddMonoidAlgebra.coeff.{0, u_2} (∏ e ∈ T, AdditiveBases.factor.{u_2} p (v e))) g) 0) :
+  Membership.mem.{u_2, u_2} (AdditiveBases.subsetSums.{u_1, u_2} v T) g
+'AdditiveBases.mem_subsetSums_of_covered' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.product_ne_zero_of_zeroSumFree.{u_1, u_2} {p : ℕ} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ]
+  {v : E → Γ} {T : Finset.{u_1} E} [Fact (Nat.Prime p)]
+  (free : ∀ U ⊆ T, Eq.{u_2 + 1} (∑ e ∈ U, v e) 0 → Eq.{u_1 + 1} U EmptyCollection.emptyCollection.{u_1}) :
+  Ne.{u_2 + 1} (∏ e ∈ T, AdditiveBases.factor.{u_2} p (v e)) 0
+'AdditiveBases.product_ne_zero_of_zeroSumFree' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.periods.{u_2} {p : ℕ} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] (f : AdditiveBases.GroupRing.{u_2} p Γ) :
+  AddSubgroup.{u_2} Γ
+'AdditiveBases.periods' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mem_periods.{u_2} {p : ℕ} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] {g : Γ}
+  {f : AdditiveBases.GroupRing.{u_2} p Γ}
+  (h : Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (AdditiveBases.factor.{u_2} p g) f) 0) :
+  Membership.mem.{u_2, u_2} (AdditiveBases.periods.{u_2} f) g
+'AdditiveBases.mem_periods' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.covers_coset.{u_1, u_2} {p : ℕ} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] {v : E → Γ}
+  {T : Finset.{u_1} E} {H : AddSubgroup.{u_2} Γ} {A : Set.{u_2} Γ}
+  (nonzero : Ne.{u_2 + 1} (∏ e ∈ T, AdditiveBases.factor.{u_2} p ↑(v e)) 0)
+  (stuck :
+    ∀ (a : Γ),
+      Membership.mem.{u_2, u_2} A a →
+        Eq.{u_2 + 1}
+          (HMul.hMul.{u_2, u_2, u_2} (AdditiveBases.factor.{u_2} p ↑a) (∏ e ∈ T, AdditiveBases.factor.{u_2} p ↑(v e)))
+          0) :
+  ∃ c,
+    ∀ (h : Γ),
+      Membership.mem.{u_2, u_2} (AddSubgroup.closure.{u_2} A) h →
+        ∃ s,
+          Membership.mem.{u_2, u_2} (AdditiveBases.subsetSums.{u_1, u_2} v T) s ∧
+            Membership.mem.{u_2, u_2} H (HSub.hSub.{u_2, u_2, u_2} (HAdd.hAdd.{u_2, u_2, u_2} c h) s)
+'AdditiveBases.covers_coset' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.augmentation.{u_3} (p : ℕ) (K : Type u_3) [AddCommGroup.{u_3} K] :
+  Ideal.{u_3} (AdditiveBases.GroupRing.{u_3} p K)
+'AdditiveBases.augmentation' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.factor_mem_augmentation.{u_3} {p : ℕ} {K : Type u_3} [AddCommGroup.{u_3} K] (g : K) :
+  Membership.mem.{u_3, u_3} (AdditiveBases.augmentation.{u_3} p K) (AdditiveBases.factor.{u_3} p g)
+'AdditiveBases.factor_mem_augmentation' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.augmentation_eq_span.{u_1, u_3} {p : ℕ} {ι : Type u_1} {K : Type u_3} [AddCommGroup.{u_3} K] {g : ι → K}
+  (generates : Eq.{u_3 + 1} (AddSubgroup.closure.{u_3} (Set.range.{u_3, u_1 + 1} g)) Top.top.{u_3}) :
+  Eq.{u_3 + 1} (AdditiveBases.augmentation.{u_3} p K)
+    (Ideal.span.{u_3} (Set.range.{u_3, u_1 + 1} fun i => AdditiveBases.factor.{u_3} p (g i)))
+'AdditiveBases.augmentation_eq_span' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.factor_pow_eq_zero.{u_3} {p : ℕ} {K : Type u_3} [AddCommGroup.{u_3} K] [Fact (Nat.Prime p)]
+  (hK : IsPGroup.{u_3} p (Multiplicative.{u_3} K)) {g : K} {r : ℕ}
+  (h : Eq.{u_3 + 1} (HSMul.hSMul.{0, u_3, u_3} (HAdd.hAdd.{0, 0, 0} r 1) g) 0) :
+  Eq.{u_3 + 1} (HPow.hPow.{u_3, 0, u_3} (AdditiveBases.factor.{u_3} p g) (HAdd.hAdd.{0, 0, 0} r 1)) 0
+'AdditiveBases.factor_pow_eq_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.augmentation_pow_of_generators.{u_1, u_3} {p : ℕ} {ι : Type u_1} {K : Type u_3} [AddCommGroup.{u_3} K]
+  [Fact (Nat.Prime p)] [Fintype.{u_1} ι] (hK : IsPGroup.{u_3} p (Multiplicative.{u_3} K)) {g : ι → K} {r : ι → ℕ}
+  (generates : Eq.{u_3 + 1} (AddSubgroup.closure.{u_3} (Set.range.{u_3, u_1 + 1} g)) Top.top.{u_3})
+  (order : ∀ (i : ι), Eq.{u_3 + 1} (HSMul.hSMul.{0, u_3, u_3} (HAdd.hAdd.{0, 0, 0} (r i) 1) (g i)) 0) :
+  Eq.{u_3 + 1} (HPow.hPow.{u_3, 0, u_3} (AdditiveBases.augmentation.{u_3} p K) (HAdd.hAdd.{0, 0, 0} (∑ i, r i) 1)) 0
+'AdditiveBases.augmentation_pow_of_generators' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.generator {s : ℕ} (q : Fin s → ℕ) (i i✝ : Fin s) : ZMod (q i✝)
+'AdditiveBases.generator' depends on axioms: [propext, Quot.sound.{u}]
+AdditiveBases.closure_generator {s : ℕ} (q : Fin s → ℕ) :
+  Eq.{1} (AddSubgroup.closure.{0} (Set.range.{0, 1} (AdditiveBases.generator q))) Top.top.{0}
+'AdditiveBases.closure_generator' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.nsmul_generator {s : ℕ} (q : Fin s → ℕ) {i : Fin s} (pos : LT.lt.{0} 0 (q i)) :
+  Eq.{1} (HSMul.hSMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} (q i) 1) 1) (AdditiveBases.generator q i)) 0
+'AdditiveBases.nsmul_generator' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.eq_empty_of_sum_generator {s : ℕ} (q : Fin s → ℕ)
+  {U : Finset.{0} ((i : Fin s) × Fin (HSub.hSub.{0, 0, 0} (q i) 1))}
+  (sum : Eq.{1} (∑ e ∈ U, AdditiveBases.generator q (Sigma.fst.{0, 0} e)) 0) :
+  Eq.{1} U EmptyCollection.emptyCollection.{0}
+'AdditiveBases.eq_empty_of_sum_generator' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.standard_product_ne_zero {p : ℕ} [Fact (Nat.Prime p)] {s : ℕ} (q : Fin s → ℕ) :
+  Ne.{1}
+    (∏ i, HPow.hPow.{0, 0, 0} (AdditiveBases.factor.{0} p (AdditiveBases.generator q i)) (HSub.hSub.{0, 0, 0} (q i) 1))
+    0
+'AdditiveBases.standard_product_ne_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_cyclic_decomposition.{u_3} (K : Type u_3) [AddCommGroup.{u_3} K] [Finite.{u_3 + 1} K] :
+  ∃ s q, Nonempty.{u_3 + 1} (AddEquiv.{u_3, 0} K ((i : Fin s) → ZMod (q i)))
+'AdditiveBases.exists_cyclic_decomposition' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.augmentation_pow_of_decomposition.{u_3} {p : ℕ} {K : Type u_3} [AddCommGroup.{u_3} K] [Fact (Nat.Prime p)]
+  [Finite.{u_3 + 1} K] (hK : IsPGroup.{u_3} p (Multiplicative.{u_3} K)) {s : ℕ} {q : Fin s → ℕ}
+  (e : AddEquiv.{u_3, 0} K ((i : Fin s) → ZMod (q i))) (d : ℕ) :
+  Eq.{u_3 + 1} (HPow.hPow.{u_3, 0, u_3} (AdditiveBases.augmentation.{u_3} p K) (HAdd.hAdd.{0, 0, 0} d 1)) 0 ↔
+    LE.le.{0} (∑ i, HSub.hSub.{0, 0, 0} (q i) 1) d
+'AdditiveBases.augmentation_pow_of_decomposition' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.davenport_eq.{u_3} {p : ℕ} {K : Type u_3} [AddCommGroup.{u_3} K] [Fact (Nat.Prime p)] [Finite.{u_3 + 1} K]
+  (hK : IsPGroup.{u_3} p (Multiplicative.{u_3} K)) {s : ℕ} {q : Fin s → ℕ}
+  (e : AddEquiv.{u_3, 0} K ((i : Fin s) → ZMod (q i))) :
+  Eq.{1} (AdditiveBases.davenport.{u_3} K) (∑ i, HSub.hSub.{0, 0, 0} (q i) 1)
+'AdditiveBases.davenport_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.davenport_well_defined : AdditiveBases.DavenportWellDefined
+'AdditiveBases.davenport_well_defined' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.augmentation_pow_eq_zero_iff.{u_3} {p : ℕ} {K : Type u_3} [AddCommGroup.{u_3} K] [Fact (Nat.Prime p)]
+  [Finite.{u_3 + 1} K] (hK : IsPGroup.{u_3} p (Multiplicative.{u_3} K)) {d : ℕ} :
+  Eq.{u_3 + 1} (HPow.hPow.{u_3, 0, u_3} (AdditiveBases.augmentation.{u_3} p K) (HAdd.hAdd.{0, 0, 0} d 1)) 0 ↔
+    LE.le.{0} (AdditiveBases.davenport.{u_3} K) d
+'AdditiveBases.augmentation_pow_eq_zero_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.davenport_le.{u_1, u_3} {p : ℕ} {ι : Type u_1} {K : Type u_3} [AddCommGroup.{u_3} K] [Fact (Nat.Prime p)]
+  [Finite.{u_3 + 1} K] [Fintype.{u_1} ι] (hK : IsPGroup.{u_3} p (Multiplicative.{u_3} K)) {g : ι → K} {r : ι → ℕ}
+  (generates : Eq.{u_3 + 1} (AddSubgroup.closure.{u_3} (Set.range.{u_3, u_1 + 1} g)) Top.top.{u_3})
+  (order : ∀ (i : ι), Eq.{u_3 + 1} (HSMul.hSMul.{0, u_3, u_3} (HAdd.hAdd.{0, 0, 0} (r i) 1) (g i)) 0) :
+  LE.le.{0} (AdditiveBases.davenport.{u_3} K) (∑ i, r i)
+'AdditiveBases.davenport_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.olson.{u_3} {p : ℕ} {K : Type u_3} [AddCommGroup.{u_3} K] [Fact (Nat.Prime p)] [Finite.{u_3 + 1} K]
+  (hK : IsPGroup.{u_3} p (Multiplicative.{u_3} K)) (B : Multiset.{u_3} K)
+  (long : LT.lt.{0} (AdditiveBases.davenport.{u_3} K) (Multiset.card.{u_3} B)) :
+  Eq.{u_3 + 1} (Multiset.prod.{u_3} (Multiset.map.{u_3, u_3} (AdditiveBases.factor.{u_3} p) B)) 0
+'AdditiveBases.olson' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.covers_all.{u_2, u_3} {p : ℕ} {E : Type u_2} {K : Type u_3} [AddCommGroup.{u_3} K] [Fact (Nat.Prime p)]
+  [Finite.{u_3 + 1} K] (hK : IsPGroup.{u_3} p (Multiplicative.{u_3} K)) {v : E → K} {T : Finset.{u_2} E}
+  (nonzero : Ne.{u_3 + 1} (∏ e ∈ T, AdditiveBases.factor.{u_3} p (v e)) 0)
+  (full : LE.le.{0} (AdditiveBases.davenport.{u_3} K) (Finset.card.{u_2} T)) (g : K) :
+  Membership.mem.{u_3, u_3} (AdditiveBases.subsetSums.{u_2, u_3} v T) g
+'AdditiveBases.covers_all' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mul_ne_zero_of_supported.{u_3, u_4} {p : ℕ} {K : Type u_3} {Δ : Type u_4} [AddCommGroup.{u_3} K]
+  [AddCommGroup.{u_4} Δ] [Fact (Nat.Prime p)] [Finite.{u_3 + 1} K] (hK : IsPGroup.{u_3} p (Multiplicative.{u_3} K))
+  (φ : AddMonoidHom.{u_3, u_4} K Δ) {f f' : AdditiveBases.GroupRing.{u_3} p K} (nonzero : Ne.{u_3 + 1} f 0)
+  (supported : ∀ (x : K), Ne.{u_4 + 1} (φ x) 0 → Eq.{1} ((AddMonoidAlgebra.coeff.{0, u_3} f) x) 0)
+  (image : Ne.{u_4 + 1} ((AddMonoidAlgebra.mapDomainRingHom.{0, u_3, u_4} (ZMod p) φ) f') 0) :
+  Ne.{u_3 + 1} (HMul.hMul.{u_3, u_3, u_3} f f') 0
+'AdditiveBases.mul_ne_zero_of_supported' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.isPGroup_quotient.{u_2} {p : ℕ} {Γ : Type u_2} [AddCommGroup.{u_2} Γ]
+  (hΓ : IsPGroup.{u_2} p (Multiplicative.{u_2} Γ)) (H : AddSubgroup.{u_2} Γ) :
+  IsPGroup.{u_2} p (Multiplicative.{u_2} (HasQuotient.Quotient.{u_2, u_2} Γ H))
+'AdditiveBases.isPGroup_quotient' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.generated.{u_1, u_2} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] (v : E → Γ)
+  (S : Finset.{u_1} E) : AddSubgroup.{u_2} Γ
+'AdditiveBases.generated' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mem_generated.{u_1, u_2} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] {v : E → Γ}
+  {S : Finset.{u_1} E} {e : E} (h : Membership.mem.{u_1, u_1} S e) :
+  Membership.mem.{u_2, u_2} (AdditiveBases.generated.{u_1, u_2} v S) (v e)
+'AdditiveBases.mem_generated' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.subsetSums_subset_generated.{u_1, u_2} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] {v : E → Γ}
+  {S T : Finset.{u_1} E} (h : T ⊆ S) :
+  AdditiveBases.subsetSums.{u_1, u_2} v T ⊆ ↑(AdditiveBases.generated.{u_1, u_2} v S)
+'AdditiveBases.subsetSums_subset_generated' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.project.{u_1, u_2} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] (v : E → Γ)
+  {S S' : Finset.{u_1} E} (h : S ⊆ S') :
+  AddMonoidHom.{u_2, u_2} (HasQuotient.Quotient.{u_2, u_2} Γ (AdditiveBases.generated.{u_1, u_2} v S))
+    (HasQuotient.Quotient.{u_2, u_2} Γ (AdditiveBases.generated.{u_1, u_2} v S'))
+'AdditiveBases.project' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.NonzeroProduct.{u_1, u_2} (p : ℕ) {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] (v : E → Γ)
+  (S T : Finset.{u_1} E) : Prop
+'AdditiveBases.NonzeroProduct' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.isIndependence_nonzeroProduct.{u_1, u_2} {p : ℕ} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ]
+  {v : E → Γ} [DecidableEq.{u_1 + 1} E] [Fact (Nat.Prime p)] [Finite.{u_2 + 1} Γ]
+  (hΓ : IsPGroup.{u_2} p (Multiplicative.{u_2} Γ)) :
+  AdditiveBases.IsIndependence.{u_1} (AdditiveBases.NonzeroProduct.{u_1, u_2} p v)
+'AdditiveBases.isIndependence_nonzeroProduct' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.AtRest.coset.{u_1, u_2} {p : ℕ} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] {v : E → Γ}
+  [DecidableEq.{u_1 + 1} E] [Fintype.{u_1} E] {lev : E → ℕ} {t : ℕ}
+  (rest : AdditiveBases.AtRest.{u_1} (AdditiveBases.NonzeroProduct.{u_1, u_2} p v) lev t) {j : ℕ} (hj : LE.le.{0} j t) :
+  ∃ c,
+    ∀ (h : Γ),
+      Membership.mem.{u_2, u_2} (AdditiveBases.generated.{u_1, u_2} v (AdditiveBases.below.{u_1} lev j)) h →
+        Membership.mem.{u_2, u_2}
+          (AdditiveBases.subsetSums.{u_1, u_2} v (AdditiveBases.below.{u_1} lev (HAdd.hAdd.{0, 0, 0} j 1)))
+          (HAdd.hAdd.{u_2, u_2, u_2} c h)
+'AdditiveBases.AtRest.coset' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.three_parts.{u_1, u_2} {p : ℕ} {E : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ]
+  [DecidableEq.{u_1 + 1} E] [Fintype.{u_1} E] [Fact (Nat.Prime p)] [Finite.{u_2 + 1} Γ]
+  (hΓ : IsPGroup.{u_2} p (Multiplicative.{u_2} Γ)) (v : E → Γ) :
+  ∃ S,
+    Eq.{u_2 + 1} (AdditiveBases.subsetSums.{u_1, u_2} v S) ↑(AdditiveBases.generated.{u_1, u_2} v S) ∧
+      ∃ R R',
+        Disjoint.{u_1} R R' ∧
+          Eq.{u_1 + 1} (Union.union.{u_1} R R') (compl.{u_1} S) ∧
+            AdditiveBases.NonzeroProduct.{u_1, u_2} p v S R ∧ AdditiveBases.NonzeroProduct.{u_1, u_2} p v S R'
+'AdditiveBases.three_parts' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.criterion_by_subgroups : AdditiveBases.CriterionBySubgroups
+'AdditiveBases.criterion_by_subgroups' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.davenport_le_outside.{u_1} {p r : ℕ} [Fact (Nat.Prime p)] {Γ : Type u_1} [AddCommGroup.{u_1} Γ]
+  [Finite.{u_1 + 1} Γ] (hΓ : IsPGroup.{u_1} p (Multiplicative.{u_1} Γ))
+  (exponent : Dvd.dvd.{0} (AddMonoid.exponent.{u_1} Γ) (HAdd.hAdd.{0, 0, 0} r 1)) {A : Multiset.{u_1} Γ}
+  (generates :
+    Eq.{u_1 + 1} (AddSubgroup.closure.{u_1} (Set.ofPred.{u_1} fun g => Membership.mem.{u_1, u_1} A g)) Top.top.{u_1})
+  (H : AddSubgroup.{u_1} Γ) :
+  LE.le.{0} (AdditiveBases.davenport.{u_1} (HasQuotient.Quotient.{u_1, u_1} Γ H))
+    (HMul.hMul.{0, 0, 0} r (AdditiveBases.outside.{u_1} (↑H) A))
+'AdditiveBases.davenport_le_outside' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.union_of_generating_sets : AdditiveBases.UnionOfGeneratingSets
+'AdditiveBases.union_of_generating_sets' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.union_of_bases : AdditiveBases.UnionOfBases
+'AdditiveBases.union_of_bases' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.additive_basis_conjecture : AdditiveBases.AdditiveBasisConjecture
+'AdditiveBases.additive_basis_conjecture' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.permanent_lemma.{u_1, u_2, u_3} {κ : Type u_1} {σ : Type u_2} {F : Type u_3} [Fintype.{u_1} κ]
+  [DecidableEq.{u_1 + 1} κ] [Fintype.{u_2} σ] [Field.{u_3} F] {ρ : κ → σ} {a : κ → σ → F}
+  (nonzero : Ne.{u_3 + 1} (Matrix.permanent.{u_1, u_3} (Matrix.of.{u_3, u_1, u_1} fun i j => a j (ρ i))) 0)
+  {L : σ → Finset.{u_3} F}
+  (large : ∀ (s : σ), LT.lt.{0} ((AdditiveBases.multiplicities.{u_1, u_2} ρ) s) (Finset.card.{u_3} (L s)))
+  (avoid : κ → F) :
+  ∃ c,
+    (∀ (s : σ), Membership.mem.{u_3, u_3} (L s) (c s)) ∧
+      ∀ (j : κ), Ne.{u_3 + 1} (∑ s, HMul.hMul.{u_3, u_3, u_3} (a j s) (c s)) (avoid j)
+'AdditiveBases.permanent_lemma' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_combination.{u_1} {ι : Type u_1} [Fintype.{u_1} ι] {p n : ℕ} [hp : Fact (Nat.Prime p)]
+  {v : ι → Fin n → ZMod p} {L : ι → Finset.{0} (ZMod p)} (nonempty : ∀ (i : ι), Finset.Nonempty.{0} (L i))
+  (many :
+    ∀ (W : Submodule.{0, 0} (ZMod p) (Fin n → ZMod p)),
+      Ne.{1} W Top.top.{0} →
+        LE.le.{0}
+          (HSub.hSub.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1)) (AdditiveBases.codim.{0, 0} W)) 1)
+          (∑ i with v i ∉ W, HSub.hSub.{0, 0, 0} (Finset.card.{0} (L i)) 1))
+  (w : Fin n → ZMod p) :
+  ∃ c, (∀ (i : ι), Membership.mem.{0, 0} (L i) (c i)) ∧ Eq.{1} (∑ i, HSMul.hSMul.{0, 0, 0} (c i) (v i)) w
+'AdditiveBases.exists_combination' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.coefficient_sets : AdditiveBases.CoefficientSets
+'AdditiveBases.coefficient_sets' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.bases_with_coefficient_sets : AdditiveBases.BasesWithCoefficientSets
+'AdditiveBases.bases_with_coefficient_sets' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.three_bases_nowhere_zero : AdditiveBases.ThreeBasesNowhereZero
+'AdditiveBases.three_bases_nowhere_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Detour.{u_1} (V : Type u_1) : Type u_1
+'AdditiveBases.Detour' does not depend on any axioms
+AdditiveBases.Detour.verts.{u_1} {V : Type u_1} [DecidableEq.{u_1 + 1} V] (d : AdditiveBases.Detour.{u_1} V) :
+  Finset.{u_1} V
+'AdditiveBases.Detour.verts' depends on axioms: [propext, Quot.sound.{u}]
+AdditiveBases.Detour.gain.{u_1, u_2} {V : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] (w : V → V → Γ)
+  (d : AdditiveBases.Detour.{u_1} V) : Γ
+'AdditiveBases.Detour.gain' does not depend on any axioms
+AdditiveBases.HasPath.{u_1, u_2} {V : Type u_1} {Γ : Type u_2} [DecidableEq.{u_1 + 1} V] [AddCommGroup.{u_2} Γ]
+  (w : V → V → Γ) : Finset.{u_1} V → V → V → Γ → Prop
+'AdditiveBases.HasPath' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.HasPath.mono.{u_1, u_2} {V : Type u_1} {Γ : Type u_2} [DecidableEq.{u_1 + 1} V] [AddCommGroup.{u_2} Γ]
+  {w : V → V → Γ} {S S' : Finset.{u_1} V} {x z : V} {g : Γ} (path : AdditiveBases.HasPath.{u_1, u_2} w S x z g)
+  (le : S ⊆ S') : AdditiveBases.HasPath.{u_1, u_2} w S' x z g
+'AdditiveBases.HasPath.mono' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.HasPath.hasZeroSumCycle.{u_1, u_2} {V : Type u_1} {Γ : Type u_2} [DecidableEq.{u_1 + 1} V]
+  [AddCommGroup.{u_2} Γ] {w : V → V → Γ} {S : Finset.{u_1} V} {x z : V} {g : Γ}
+  (path : AdditiveBases.HasPath.{u_1, u_2} w S x z g) (zero : Eq.{u_2 + 1} (HAdd.hAdd.{u_2, u_2, u_2} g (w z x)) 0) :
+  AdditiveBases.HasZeroSumCycle.{u_1, u_2} w
+'AdditiveBases.HasPath.hasZeroSumCycle' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.HasPath.cycle_mem.{u_1, u_2} {V : Type u_1} {Γ : Type u_2} [DecidableEq.{u_1 + 1} V]
+  [AddCommGroup.{u_2} Γ] {w : V → V → Γ} {S : Finset.{u_1} V} {x z : V} {g : Γ}
+  (path : AdditiveBases.HasPath.{u_1, u_2} w S x z g) (three : LE.le.{0} 3 (Finset.card.{u_1} S))
+  {W : AddSubgroup.{u_2} Γ}
+  (gains :
+    ∀ (d : AdditiveBases.Detour.{u_1} V),
+      AdditiveBases.Detour.verts.{u_1} d ⊆ S → Membership.mem.{u_2, u_2} W (AdditiveBases.Detour.gain.{u_1, u_2} w d)) :
+  Membership.mem.{u_2, u_2} W (HAdd.hAdd.{u_2, u_2, u_2} g (w z x))
+'AdditiveBases.HasPath.cycle_mem' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_path.{u_1, u_2, u_3} {V : Type u_1} {Γ : Type u_2} [DecidableEq.{u_1 + 1} V] [AddCommGroup.{u_2} Γ]
+  {w : V → V → Γ} {S : Finset.{u_1} V} {ε : Type u_3} {d : ε → AdditiveBases.Detour.{u_1} V} {N : Finset.{u_3} ε}
+  (matching : AdditiveBases.IsMatching.{u_1, u_3} (fun e => AdditiveBases.Detour.verts.{u_1} (d e)) S N)
+  (two : LT.lt.{0} 1 (Finset.card.{u_1} S)) :
+  ∃ x z g,
+    ∀ U ⊆ N,
+      AdditiveBases.HasPath.{u_1, u_2} w S x z
+        (HAdd.hAdd.{u_2, u_2, u_2} g (∑ e ∈ U, AdditiveBases.Detour.gain.{u_1, u_2} w (d e)))
+'AdditiveBases.exists_path' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.zero_sum_cycles : AdditiveBases.ZeroSumCycles
+'AdditiveBases.zero_sum_cycles' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_det_ne_zero.{u_1, u_2, u_3} {ι : Type u_1} {τ : Type u_2} {F : Type u_3} [Fintype.{u_1} ι]
+  [DecidableEq.{u_1 + 1} ι] [Fintype.{u_2} τ] [CommRing.{u_3} F] {a : ι → τ → F} {s : ι → τ → ι → F}
+  (nonzero :
+    Ne.{u_3 + 1}
+      (Matrix.det.{u_3, u_1}
+        (Matrix.of.{u_3, u_1, u_1} fun e => ∑ t, HSMul.hSMul.{u_3, max u_1 u_3, max u_1 u_3} (a e t) (s e t)))
+      0) :
+  ∃ t, Ne.{u_3 + 1} (Matrix.det.{u_3, u_1} (Matrix.of.{u_3, u_1, u_1} fun e => s e (t e))) 0
+'AdditiveBases.exists_det_ne_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_multipliers.{u_1, u_2} {K : Type u_1} {F : Type u_2} [Field.{u_1} K] [Field.{u_2} F]
+  [Finite.{u_2 + 1} F] [Algebra.{u_1, u_2} K F] {α n : ℕ} (r : Module.Basis.{0, u_1, u_2} (Fin α) K F)
+  (b : Fin α → Module.Basis.{0, u_2, u_2} (Fin n) F (Fin n → F)) :
+  ∃ t,
+    Eq.{u_2 + 1}
+      (Submodule.span.{u_1, u_2} K (Set.range.{u_2, 1} fun e => HSMul.hSMul.{u_2, u_2, u_2} (r (t e)) ((b e.2) e.1)))
+      Top.top.{u_2}
+'AdditiveBases.exists_multipliers' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.bases_over_finite_fields : AdditiveBases.BasesOverFiniteFields
+'AdditiveBases.bases_over_finite_fields' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.IsMatching.{u_1, u_2} {V : Type u_1} {ε : Type u_2} (verts : ε → Finset.{u_1} V) (A : Finset.{u_1} V)
+  (N : Finset.{u_2} ε) : Prop
+'AdditiveBases.IsMatching' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.IsMatching.mono.{u_1, u_2} {V : Type u_1} {ε : Type u_2} {verts : ε → Finset.{u_1} V}
+  {A A' : Finset.{u_1} V} {N N' : Finset.{u_2} ε} (h : AdditiveBases.IsMatching.{u_1, u_2} verts A N) (hA : A ⊆ A')
+  (hN : N' ⊆ N) : AdditiveBases.IsMatching.{u_1, u_2} verts A' N'
+'AdditiveBases.IsMatching.mono' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.IsMatching.union.{u_1, u_2} {V : Type u_1} {ε : Type u_2} {verts : ε → Finset.{u_1} V}
+  {A : Finset.{u_1} V} {N N' : Finset.{u_2} ε} [DecidableEq.{u_2 + 1} ε]
+  (h : AdditiveBases.IsMatching.{u_1, u_2} verts A N) (h' : AdditiveBases.IsMatching.{u_1, u_2} verts A N')
+  (apart :
+    ∀ (e : ε),
+      Membership.mem.{u_2, u_2} N e → ∀ (f : ε), Membership.mem.{u_2, u_2} N' f → Disjoint.{u_1} (verts e) (verts f)) :
+  AdditiveBases.IsMatching.{u_1, u_2} verts A (Union.union.{u_2} N N')
+'AdditiveBases.IsMatching.union' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.labels.{u_2, u_3, u_4} {ε : Type u_2} (F : Type u_3) {M : Type u_4} [Field.{u_3} F] [AddCommGroup.{u_4} M]
+  [Module.{u_3, u_4} F M] (γ : ε → M) (N : Finset.{u_2} ε) : Submodule.{u_3, u_4} F M
+'AdditiveBases.labels' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mem_labels.{u_2, u_3, u_4} {ε : Type u_2} {F : Type u_3} {M : Type u_4} [Field.{u_3} F]
+  [AddCommGroup.{u_4} M] [Module.{u_3, u_4} F M] {γ : ε → M} {N : Finset.{u_2} ε} {e : ε}
+  (h : Membership.mem.{u_2, u_2} N e) : Membership.mem.{u_4, u_4} (AdditiveBases.labels.{u_2, u_3, u_4} F γ N) (γ e)
+'AdditiveBases.mem_labels' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.labels_union.{u_2, u_3, u_4} {ε : Type u_2} {F : Type u_3} {M : Type u_4} [Field.{u_3} F]
+  [AddCommGroup.{u_4} M] [Module.{u_3, u_4} F M] {γ : ε → M} {N N' : Finset.{u_2} ε} [DecidableEq.{u_2 + 1} ε] :
+  Eq.{u_4 + 1} (AdditiveBases.labels.{u_2, u_3, u_4} F γ (Union.union.{u_2} N N'))
+    (AdditiveBases.labels.{u_2, u_3, u_4} F γ N ⊔ AdditiveBases.labels.{u_2, u_3, u_4} F γ N')
+'AdditiveBases.labels_union' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.IsMaximal.{u_1, u_2, u_3, u_4} {V : Type u_1} {ε : Type u_2} (F : Type u_3) {M : Type u_4} [Field.{u_3} F]
+  [AddCommGroup.{u_4} M] [Module.{u_3, u_4} F M] (verts : ε → Finset.{u_1} V) (γ : ε → M) (A : Finset.{u_1} V)
+  (N : Finset.{u_2} ε) : Prop
+'AdditiveBases.IsMaximal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.IsMatching.exists_maximal.{u_1, u_2, u_3, u_4} {V : Type u_1} {ε : Type u_2} {F : Type u_3} {M : Type u_4}
+  [Field.{u_3} F] [AddCommGroup.{u_4} M] [Module.{u_3, u_4} F M] {verts : ε → Finset.{u_1} V} {γ : ε → M}
+  {A : Finset.{u_1} V} {N : Finset.{u_2} ε} [Finite.{u_2 + 1} ε] (h : AdditiveBases.IsMatching.{u_1, u_2} verts A N) :
+  ∃ N',
+    AdditiveBases.IsMaximal.{u_1, u_2, u_3, u_4} F verts γ A N' ∧
+      LE.le.{u_4} (AdditiveBases.labels.{u_2, u_3, u_4} F γ N) (AdditiveBases.labels.{u_2, u_3, u_4} F γ N')
+'AdditiveBases.IsMatching.exists_maximal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_independent_subset.{u_2, u_3, u_4} {ε : Type u_2} {F : Type u_3} {M : Type u_4} [Field.{u_3} F]
+  [AddCommGroup.{u_4} M] [Module.{u_3, u_4} F M] {γ : ε → M} [FiniteDimensional.{u_3, u_4} F M]
+  (U : Submodule.{u_3, u_4} F M) (N : Finset.{u_2} ε) :
+  ∃ T ⊆ N,
+    LE.le.{u_4} (AdditiveBases.labels.{u_2, u_3, u_4} F γ N) (U ⊔ AdditiveBases.labels.{u_2, u_3, u_4} F γ T) ∧
+      Eq.{1} (Module.finrank.{u_3, u_4} F ↥(U ⊔ AdditiveBases.labels.{u_2, u_3, u_4} F γ T))
+        (HAdd.hAdd.{0, 0, 0} (Module.finrank.{u_3, u_4} F ↥U) (Finset.card.{u_2} T))
+'AdditiveBases.exists_independent_subset' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.IsMaximal.shrink.{u_1, u_2, u_3, u_4} {V : Type u_1} {ε : Type u_2} {F : Type u_3} {M : Type u_4}
+  [Field.{u_3} F] [AddCommGroup.{u_4} M] [Module.{u_3, u_4} F M] {verts : ε → Finset.{u_1} V} {γ : ε → M}
+  {A : Finset.{u_1} V} {N : Finset.{u_2} ε} [FiniteDimensional.{u_3, u_4} F M] [Finite.{u_2 + 1} ε]
+  (h : AdditiveBases.IsMaximal.{u_1, u_2, u_3, u_4} F verts γ A N)
+  (small : ∀ (e : ε), LE.le.{0} (Finset.card.{u_1} (verts e)) 3) {e : ε} (he : verts e ⊆ A)
+  (missing : γ e ∉ AdditiveBases.labels.{u_2, u_3, u_4} F γ N) :
+  ∃ k,
+    GT.gt.{0} k 0 ∧
+      ∃ A' N',
+        AdditiveBases.IsMaximal.{u_1, u_2, u_3, u_4} F verts γ A' N' ∧
+          LE.le.{0} (Finset.card.{u_1} A) (HAdd.hAdd.{0, 0, 0} (Finset.card.{u_1} A') (HMul.hMul.{0, 0, 0} 5 k)) ∧
+            LE.le.{0}
+              (HAdd.hAdd.{0, 0, 0} (Module.finrank.{u_3, u_4} F ↥(AdditiveBases.labels.{u_2, u_3, u_4} F γ N')) k)
+              (Module.finrank.{u_3, u_4} F ↥(AdditiveBases.labels.{u_2, u_3, u_4} F γ N))
+'AdditiveBases.IsMaximal.shrink' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_spanning_matching.{u_1, u_2, u_3, u_4} {V : Type u_1} {ε : Type u_2} {F : Type u_3} {M : Type u_4}
+  [Field.{u_3} F] [AddCommGroup.{u_4} M] [Module.{u_3, u_4} F M] {verts : ε → Finset.{u_1} V}
+  [FiniteDimensional.{u_3, u_4} F M] [Finite.{u_2 + 1} ε] [Fintype.{u_1} V]
+  (small : ∀ (e : ε), LE.le.{0} (Finset.card.{u_1} (verts e)) 3) (γ : ε → M) :
+  ∃ A N,
+    LE.le.{0} (Fintype.card.{u_1} V)
+        (HAdd.hAdd.{0, 0, 0} (Finset.card.{u_1} A) (HMul.hMul.{0, 0, 0} 5 (Module.finrank.{u_3, u_4} F M))) ∧
+      AdditiveBases.IsMatching.{u_1, u_2} verts A N ∧
+        ∀ (e : ε), verts e ⊆ A → Membership.mem.{u_4, u_4} (AdditiveBases.labels.{u_2, u_3, u_4} F γ N) (γ e)
+'AdditiveBases.exists_spanning_matching' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.reversal.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} (R : Type u_3) [DecidableEq.{u_1 + 1} V]
+  [CommRing.{u_3} R] (tail head : E → V) (e : E) : V → R
+'AdditiveBases.reversal' does not depend on any axioms
+AdditiveBases.mem_span_reversal.{u_1, u_2, u_3} {V : Type u_1} {E : Type u_2} {R : Type u_3} [DecidableEq.{u_1 + 1} V]
+  [CommRing.{u_3} R] {tail head : E → V} [Fintype.{u_1} V] {T : Set.{u_2} E}
+  (connected :
+    SimpleGraph.Connected.{u_1} (SimpleGraph.fromEdgeSet.{u_1} (Set.image.{u_2, u_1} (fun e => s(tail e, head e)) T)))
+  {f : V → R} (zero : Eq.{u_3 + 1} (∑ x, f x) 0) :
+  Membership.mem.{max u_1 u_3, max u_3 u_1}
+    (Submodule.span.{u_3, max u_3 u_1} R
+      (Set.image.{u_2, max u_3 u_1} (AdditiveBases.reversal.{u_1, u_2, u_3} R tail head) T))
+    f
+'AdditiveBases.mem_span_reversal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.orientations : AdditiveBases.Orientations
+'AdditiveBases.orientations' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.multiplicities.{u_1, u_2} {κ : Type u_1} {σ : Type u_2} [Fintype.{u_1} κ] (ρ : κ → σ) :
+  Finsupp.{u_2, 0} σ ℕ
+'AdditiveBases.multiplicities' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.multiplicities_apply.{u_1, u_2} {κ : Type u_1} {σ : Type u_2} [Fintype.{u_1} κ] [DecidableEq.{u_2 + 1} σ]
+  (ρ : κ → σ) (s : σ) :
+  Eq.{1} ((AdditiveBases.multiplicities.{u_1, u_2} ρ) s) (Finset.card.{u_1} {i | Eq.{u_2 + 1} (ρ i) s})
+'AdditiveBases.multiplicities_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.sum_multiplicities_smul.{u_1, u_2, u_4} {κ : Type u_1} {σ : Type u_2} [Fintype.{u_1} κ] [Fintype.{u_2} σ]
+  {M : Type u_4} [AddCommMonoid.{u_4} M] (ρ : κ → σ) (f : σ → M) :
+  Eq.{u_4 + 1} (∑ s, HSMul.hSMul.{0, u_4, u_4} ((AdditiveBases.multiplicities.{u_1, u_2} ρ) s) (f s)) (∑ i, f (ρ i))
+'AdditiveBases.sum_multiplicities_smul' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.scaledCoeff.{u_2, u_3} {σ : Type u_2} {R : Type u_3} [Fintype.{u_2} σ] [CommRing.{u_3} R]
+  (α : Finsupp.{u_2, 0} σ ℕ) (f : MvPolynomial.{u_2, u_3} σ R) : R
+'AdditiveBases.scaledCoeff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.scaledCoeff_linearForm_mul.{u_2, u_3} {σ : Type u_2} {R : Type u_3} [Fintype.{u_2} σ] [CommRing.{u_3} R]
+  (α : Finsupp.{u_2, 0} σ ℕ) (a : σ → R) (f : MvPolynomial.{u_2, u_3} σ R) :
+  Eq.{u_3 + 1}
+    (AdditiveBases.scaledCoeff.{u_2, u_3} α
+      (HMul.hMul.{max u_2 u_3, max u_2 u_3, max u_2 u_3} (AdditiveBases.linearForm.{u_2, u_3} a) f))
+    (∑ s,
+      HSMul.hSMul.{0, u_3, u_3} (α s)
+        (HMul.hMul.{u_3, u_3, u_3} (a s)
+          (AdditiveBases.scaledCoeff.{u_2, u_3} (HSub.hSub.{u_2, u_2, u_2} α (Finsupp.single.{u_2, 0} s 1)) f)))
+'AdditiveBases.scaledCoeff_linearForm_mul' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.permanent_eq_scaledCoeff.{u_1, u_2, u_3} {κ : Type u_1} {σ : Type u_2} {R : Type u_3} [Fintype.{u_1} κ]
+  [Fintype.{u_2} σ] [CommRing.{u_3} R] [DecidableEq.{u_1 + 1} κ] (ρ : κ → σ) (a : κ → σ → R) :
+  Eq.{u_3 + 1} (Matrix.permanent.{u_1, u_3} (Matrix.of.{u_3, u_1, u_1} fun i j => a j (ρ i)))
+    (AdditiveBases.scaledCoeff.{u_2, u_3} (AdditiveBases.multiplicities.{u_1, u_2} ρ)
+      (AdditiveBases.formProduct.{u_1, u_2, u_3} a Finset.univ.{u_1}))
+'AdditiveBases.permanent_eq_scaledCoeff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_permanent_ne_zero.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Fintype.{u_1} E] [Field.{u_2} F]
+  {p n : ℕ} [hp : Fact (Nat.Prime p)] [CharP.{u_2} F p] {v : E → Fin n → F}
+  (many :
+    ∀ (W : Submodule.{u_2, u_2} F (Fin n → F)),
+      Ne.{u_2 + 1} W Top.top.{u_2} →
+        LE.le.{0}
+          (HSub.hSub.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1)) (AdditiveBases.codim.{u_2, u_2} W))
+            1)
+          (AdditiveBases.outside.{u_2} (↑W) (Multiset.map.{u_2, u_1} v (Finset.val.{u_1} Finset.univ.{u_1})))) :
+  ∃ columns,
+    Function.Injective.{1, u_1 + 1} columns ∧
+      Ne.{u_2 + 1} (Matrix.permanent.{0, u_2} (Matrix.of.{u_2, 0, 0} fun i j => v (columns j) i.1)) 0
+'AdditiveBases.exists_permanent_ne_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.nonzero_permanent : AdditiveBases.NonzeroPermanent
+'AdditiveBases.nonzero_permanent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.aeval_of_top_degree.{u_1, u_2} {R : Type u_1} {A : Type u_2} [CommRing.{u_1} R] [CommRing.{u_2} A]
+  [Algebra.{u_1, u_2} R A] {n r : ℕ} {x : Fin n → A}
+  (nil : ∀ (i : Fin n), Eq.{u_2 + 1} (HPow.hPow.{u_2, 0, u_2} (x i) (HAdd.hAdd.{0, 0, 0} r 1)) 0)
+  {f : MvPolynomial.{0, u_1} (Fin n) R} (hf : MvPolynomial.IsHomogeneous.{0, u_1} f (HMul.hMul.{0, 0, 0} r n)) :
+  Eq.{u_2 + 1} ((MvPolynomial.aeval.{u_1, u_2, 0} x) f)
+    (HSMul.hSMul.{u_1, u_2, u_2} ((AddMonoidAlgebra.coeff.{u_1, 0} f) (AdditiveBases.allExponents n r))
+      (∏ i, HPow.hPow.{u_2, 0, u_2} (x i) r))
+'AdditiveBases.aeval_of_top_degree' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.reduce {p q n : ℕ} (divides : Dvd.dvd.{0} p q) : AddMonoidHom.{0, 0} (Fin n → ZMod q) (Fin n → ZMod p)
+'AdditiveBases.reduce' depends on axioms: [propext, Quot.sound.{u}]
+AdditiveBases.span_reduce {p q n : ℕ} (divides : Dvd.dvd.{0} p q)
+  (b : Module.Basis.{0, 0, 0} (Fin n) (ZMod q) (Fin n → ZMod q)) :
+  Eq.{1} (Submodule.span.{0, 0} (ZMod p) (Set.range.{0, 1} fun j => (AdditiveBases.reduce divides) (b j))) Top.top.{0}
+'AdditiveBases.span_reduce' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.coordinate (p q : ℕ) {n : ℕ} (i : Fin n) : AdditiveBases.GroupRing.{0} p (Fin n → ZMod q)
+'AdditiveBases.coordinate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.aeval_linearForm_mem {p q n : ℕ} (a : Fin n → ZMod p) :
+  Membership.mem.{0, 0} (AdditiveBases.augmentation.{0} p (Fin n → ZMod q))
+    ((MvPolynomial.aeval.{0, 0, 0} (AdditiveBases.coordinate p q)) (AdditiveBases.linearForm.{0, 0} a))
+'AdditiveBases.aeval_linearForm_mem' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.factor_sub_linearForm {p q n : ℕ} (divides : Dvd.dvd.{0} p q) (v : Fin n → ZMod q) :
+  Membership.mem.{0, 0} (HPow.hPow.{0, 0, 0} (AdditiveBases.augmentation.{0} p (Fin n → ZMod q)) 2)
+    (HSub.hSub.{0, 0, 0} (AdditiveBases.factor.{0} p v)
+      ((MvPolynomial.aeval.{0, 0, 0} (AdditiveBases.coordinate p q))
+        (AdditiveBases.linearForm.{0, 0} ((AdditiveBases.reduce divides) v))))
+'AdditiveBases.factor_sub_linearForm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.isPGroup_zmod {p q n k : ℕ} (hq : Eq.{1} q (HPow.hPow.{0, 0, 0} p k)) :
+  IsPGroup.{0} p (Multiplicative.{0} (Fin n → ZMod q))
+'AdditiveBases.isPGroup_zmod' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.product_of_full_length.{u_1} {p q n : ℕ} (divides : Dvd.dvd.{0} p q) [hp : Fact (Nat.Prime p)] {k : ℕ}
+  {E : Type u_1} (hq : Eq.{1} q (HPow.hPow.{0, 0, 0} p k)) (v : E → Fin n → ZMod q) {U : Finset.{u_1} E}
+  (size : Eq.{1} (Finset.card.{u_1} U) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q 1) n)) :
+  Eq.{1} (∏ e ∈ U, AdditiveBases.factor.{0} p (v e))
+    (HSMul.hSMul.{0, 0, 0}
+      ((AddMonoidAlgebra.coeff.{0, 0}
+          (AdditiveBases.formProduct.{u_1, 0, 0} (fun e => (AdditiveBases.reduce divides) (v e)) U))
+        (AdditiveBases.allExponents n (HSub.hSub.{0, 0, 0} q 1)))
+      (∏ i, HPow.hPow.{0, 0, 0} (AdditiveBases.coordinate p q i) (HSub.hSub.{0, 0, 0} q 1)))
+'AdditiveBases.product_of_full_length' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_nonzero_product {p q n : ℕ} [hp : Fact (Nat.Prime p)] {k : ℕ} (hk : LT.lt.{0} 0 k)
+  (hq : Eq.{1} q (HPow.hPow.{0, 0, 0} p k))
+  (b :
+    Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} q 1)) → Module.Basis.{0, 0, 0} (Fin n) (ZMod q) (Fin n → ZMod q)) :
+  ∃ U,
+    Eq.{1} (Finset.card.{0} U) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q 1) n) ∧
+      Ne.{1} (∏ e ∈ U, AdditiveBases.factor.{0} p ((b e.1) e.2)) 0
+'AdditiveBases.exists_nonzero_product' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.small_additive_bases : AdditiveBases.SmallAdditiveBases
+'AdditiveBases.small_additive_bases' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mem_subsetSums_of_spanning.{u_1} {E : Type u_1} {M : Type} {p : ℕ} [hp : Fact (Nat.Prime p)]
+  [AddCommGroup.{0} M] [Module.{0, 0} (ZMod p) M] [Finite.{1} M] {v : E → M} {N : Finset.{u_1} E}
+  {W : Submodule.{0, 0} (ZMod p) M} (inside : ∀ (e : E), Membership.mem.{u_1, u_1} N e → Membership.mem.{0, 0} W (v e))
+  {T : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1)) → Finset.{u_1} E}
+  (spans :
+    ∀ (i : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1))),
+      LE.le.{0} W (Submodule.span.{0, 0} (ZMod p) (Set.image.{u_1, 0} v ↑(T i))))
+  (within : ∀ (i : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1))), T i ⊆ N)
+  (disjoint : Pairwise.{0} (Function.onFun.{1, u_1 + 1, 1} Disjoint.{u_1} T)) {g : M} (hg : Membership.mem.{0, 0} W g) :
+  Membership.mem.{0, 0} (AdditiveBases.subsetSums.{u_1, 0} v N) g
+'AdditiveBases.mem_subsetSums_of_spanning' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.IsAdditiveBasis.{u_1} {Γ : Type u_1} [AddCommGroup.{u_1} Γ] (B : Multiset.{u_1} Γ) : Prop
+'AdditiveBases.IsAdditiveBasis' depends on axioms: [propext, Quot.sound.{u}]
+AdditiveBases.pool.{u_1} {R : Type u_1} [CommRing.{u_1} R] {n k : ℕ}
+  (b : Fin k → Module.Basis.{0, u_1, u_1} (Fin n) R (Fin n → R)) : Multiset.{u_1} (Fin n → R)
+'AdditiveBases.pool' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.BasesSuffice.{u_1} (R : Type u_1) [CommRing.{u_1} R] (n k : ℕ) : Prop
+'AdditiveBases.BasesSuffice' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.outside.{u_1} {α : Type u_1} (H : Set.{u_1} α) (B : Multiset.{u_1} α) : ℕ
+'AdditiveBases.outside' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.davenport.{u_1} (K : Type u_1) [AddCommGroup.{u_1} K] : ℕ
+'AdditiveBases.davenport' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.codim.{u_1, u_2} {F : Type u_1} {V : Type u_2} [Field.{u_1} F] [AddCommGroup.{u_2} V]
+  [Module.{u_1, u_2} F V] (W : Submodule.{u_1, u_2} F V) : ℕ
+'AdditiveBases.codim' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.linearForm.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [Fintype.{u_1} σ] [CommRing.{u_2} R] :
+  LinearMap.{u_2, u_2, max u_1 u_2, max u_2 u_1} (RingHom.id.{u_2} R) (σ → R) (MvPolynomial.{u_1, u_2} σ R)
+'AdditiveBases.linearForm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.allExponents (n r : ℕ) : Finsupp.{0, 0} (Fin n) ℕ
+'AdditiveBases.allExponents' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.HasZeroSumCycle.{u_1, u_2} {V : Type u_1} {Γ : Type u_2} [AddCommGroup.{u_2} Γ] (w : V → V → Γ) : Prop
+'AdditiveBases.HasZeroSumCycle' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.IsIndependence.{u_1} {E : Type u_1} [DecidableEq.{u_1 + 1} E]
+  (I : Finset.{u_1} E → Finset.{u_1} E → Prop) : Prop
+'AdditiveBases.IsIndependence' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.level.{u_1} {E : Type u_1} [Fintype.{u_1} E] (lev : E → ℕ) (j : ℕ) : Finset.{u_1} E
+'AdditiveBases.level' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.below.{u_1} {E : Type u_1} [Fintype.{u_1} E] (lev : E → ℕ) (j : ℕ) : Finset.{u_1} E
+'AdditiveBases.below' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mem_level.{u_1} {E : Type u_1} [Fintype.{u_1} E] {lev : E → ℕ} {e : E} {j : ℕ} :
+  Membership.mem.{u_1, u_1} (AdditiveBases.level.{u_1} lev j) e ↔ Eq.{1} (lev e) j
+'AdditiveBases.mem_level' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mem_below.{u_1} {E : Type u_1} [Fintype.{u_1} E] {lev : E → ℕ} {e : E} {j : ℕ} :
+  Membership.mem.{u_1, u_1} (AdditiveBases.below.{u_1} lev j) e ↔ LT.lt.{0} (lev e) j
+'AdditiveBases.mem_below' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.below_zero.{u_1} {E : Type u_1} [Fintype.{u_1} E] {lev : E → ℕ} :
+  Eq.{u_1 + 1} (AdditiveBases.below.{u_1} lev 0) EmptyCollection.emptyCollection.{u_1}
+'AdditiveBases.below_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Admissible.{u_1} {E : Type u_1} [Fintype.{u_1} E] (I : Finset.{u_1} E → Finset.{u_1} E → Prop)
+  (lev : E → ℕ) : Prop
+'AdditiveBases.Admissible' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Admissible.climb.{u_1} {E : Type u_1} [DecidableEq.{u_1 + 1} E] [Fintype.{u_1} E]
+  {I : Finset.{u_1} E → Finset.{u_1} E → Prop} {lev : E → ℕ} (hI : AdditiveBases.IsIndependence.{u_1} I)
+  (rule : AdditiveBases.Admissible.{u_1} I lev) {e : E} {j : ℕ} (he : LE.le.{0} (lev e) j)
+  (takes :
+    I (AdditiveBases.below.{u_1} lev j)
+      (insert.{u_1, u_1} e (AdditiveBases.level.{u_1} lev (HAdd.hAdd.{0, 0, 0} j 1)))) :
+  AdditiveBases.Admissible.{u_1} I (Function.update.{u_1 + 1, 1} lev e (HAdd.hAdd.{0, 0, 0} j 1))
+'AdditiveBases.Admissible.climb' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.everySecond.{u_1} {E : Type u_1} [Fintype.{u_1} E] (lev : E → ℕ) (j : ℕ) : Finset.{u_1} E
+'AdditiveBases.everySecond' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mem_everySecond.{u_1} {E : Type u_1} [Fintype.{u_1} E] {lev : E → ℕ} {e : E} {j : ℕ} :
+  Membership.mem.{u_1, u_1} (AdditiveBases.everySecond.{u_1} lev j) e ↔
+    LT.lt.{0} j (lev e) ∧ Ne.{1} (HMod.hMod.{0, 0, 0} (lev e) 2) (HMod.hMod.{0, 0, 0} j 2)
+'AdditiveBases.mem_everySecond' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Admissible.combine.{u_1} {E : Type u_1} [DecidableEq.{u_1 + 1} E] [Fintype.{u_1} E]
+  {I : Finset.{u_1} E → Finset.{u_1} E → Prop} {lev : E → ℕ} (hI : AdditiveBases.IsIndependence.{u_1} I)
+  (rule : AdditiveBases.Admissible.{u_1} I lev) (j : ℕ) :
+  I (AdditiveBases.below.{u_1} lev j) (AdditiveBases.everySecond.{u_1} lev j)
+'AdditiveBases.Admissible.combine' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.AtRest.{u_1} {E : Type u_1} [DecidableEq.{u_1 + 1} E] [Fintype.{u_1} E]
+  (I : Finset.{u_1} E → Finset.{u_1} E → Prop) (lev : E → ℕ) (t : ℕ) : Prop
+'AdditiveBases.AtRest' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.choose_levels.{u_1} {E : Type u_1} [DecidableEq.{u_1 + 1} E] [Fintype.{u_1} E]
+  {I : Finset.{u_1} E → Finset.{u_1} E → Prop} (hI : AdditiveBases.IsIndependence.{u_1} I) :
+  ∃ lev t, AdditiveBases.AtRest.{u_1} I lev t
+'AdditiveBases.choose_levels' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_large_half.{u_1} {E : Type u_1} [DecidableEq.{u_1 + 1} E] {P : Finset.{u_1} E → Prop}
+  {A : Finset.{u_1} E} {d : ℕ}
+  (split : ∃ R R', Disjoint.{u_1} R R' ∧ Eq.{u_1 + 1} (Union.union.{u_1} R R') A ∧ P R ∧ P R')
+  (many : LE.le.{0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 d) 1) (Finset.card.{u_1} A)) :
+  ∃ R ⊆ A, LE.le.{0} d (Finset.card.{u_1} R) ∧ P R
+'AdditiveBases.exists_large_half' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.isAdditiveBasis_pool_iff.{u_1} {R : Type u_1} [CommRing.{u_1} R] {n k : ℕ}
+  {b : Fin k → Module.Basis.{0, u_1, u_1} (Fin n) R (Fin n → R)} :
+  AdditiveBases.IsAdditiveBasis.{u_1} (AdditiveBases.pool.{u_1} b) ↔
+    ∀ (w : Fin n → R),
+      ∃ ε,
+        (∀ (i : Fin k) (j : Fin n), LE.le.{0} (ε i j) 1) ∧
+          Eq.{u_1 + 1} (∑ i, ∑ j, HSMul.hSMul.{u_1, u_1, u_1} (↑(ε i j)) ((b i) j)) w
+'AdditiveBases.isAdditiveBasis_pool_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.BasesSuffice.mono.{u_1} {R : Type u_1} [CommRing.{u_1} R] {n k k' : ℕ}
+  (h : AdditiveBases.BasesSuffice.{u_1} R n k) (le : LE.le.{0} k k') : AdditiveBases.BasesSuffice.{u_1} R n k'
+'AdditiveBases.BasesSuffice.mono' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.le_of_cast_eq_neg_one {q m : ℕ} (h : Eq.{1} (↑m) (-1)) : LE.le.{0} (HSub.hSub.{0, 0, 0} q 1) m
+'AdditiveBases.le_of_cast_eq_neg_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.small_additive_bases_sharp : AdditiveBases.SmallAdditiveBasesSharp
+'AdditiveBases.small_additive_bases_sharp' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.equal_bases : AdditiveBases.EqualBases
+'AdditiveBases.equal_bases' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.fails_over_other_fields : AdditiveBases.FailsOverOtherFields
+'AdditiveBases.fails_over_other_fields' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.butterfly.{u_1} {R : Type u_1} [CommRing.{u_1} R] {half : R}
+  (h : Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} 2 half) 1) (m : ℕ) :
+  LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} R) (Fin (HAdd.hAdd.{0, 0, 0} m 2) → R)
+    (Fin (HAdd.hAdd.{0, 0, 0} m 2) → R)
+'AdditiveBases.butterfly' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.lower_bound : AdditiveBases.LowerBound
+'AdditiveBases.lower_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.least_constant : AdditiveBases.LeastConstant
+'AdditiveBases.least_constant' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.olson_fails_modulo_six : AdditiveBases.OlsonFailsModuloSix
+'AdditiveBases.olson_fails_modulo_six' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.linearForm_apply.{u_2, u_3} {σ : Type u_2} {R : Type u_3} [Fintype.{u_2} σ] [CommRing.{u_3} R]
+  (a : σ → R) :
+  Eq.{max (u_2 + 1) (u_3 + 1)} (AdditiveBases.linearForm.{u_2, u_3} a)
+    (∑ i,
+      HMul.hMul.{max u_3 u_2, max u_2 u_3, max u_2 u_3} (MvPolynomial.C.{u_3, u_2} (a i)) (MvPolynomial.X.{u_3, u_2} i))
+'AdditiveBases.linearForm_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.linearForm_single.{u_2, u_3} {σ : Type u_2} {R : Type u_3} [Fintype.{u_2} σ] [CommRing.{u_3} R]
+  [DecidableEq.{u_2 + 1} σ] (i : σ) :
+  Eq.{max (u_2 + 1) (u_3 + 1)} (AdditiveBases.linearForm.{u_2, u_3} (Pi.single.{u_2, u_3} i 1))
+    (MvPolynomial.X.{u_3, u_2} i)
+'AdditiveBases.linearForm_single' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.eval_linearForm.{u_2, u_3} {σ : Type u_2} {R : Type u_3} [Fintype.{u_2} σ] [CommRing.{u_3} R]
+  (a x : σ → R) :
+  Eq.{u_3 + 1} ((MvPolynomial.eval.{u_3, u_2} x) (AdditiveBases.linearForm.{u_2, u_3} a))
+    (∑ i, HMul.hMul.{u_3, u_3, u_3} (a i) (x i))
+'AdditiveBases.eval_linearForm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.range_linearForm.{u_2, u_3} {σ : Type u_2} {R : Type u_3} [Fintype.{u_2} σ] [CommRing.{u_3} R] :
+  Eq.{max (u_2 + 1) (u_3 + 1)}
+    (LinearMap.range.{u_3, u_3, max u_3 u_2, max u_3 u_2} AdditiveBases.linearForm.{u_2, u_3})
+    (MvPolynomial.homogeneousSubmodule.{u_2, u_3} σ R 1)
+'AdditiveBases.range_linearForm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.isHomogeneous_linearForm.{u_2, u_3} {σ : Type u_2} {R : Type u_3} [Fintype.{u_2} σ] [CommRing.{u_3} R]
+  (a : σ → R) : MvPolynomial.IsHomogeneous.{u_2, u_3} (AdditiveBases.linearForm.{u_2, u_3} a) 1
+'AdditiveBases.isHomogeneous_linearForm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.formProduct.{u_1, u_2, u_3} {E : Type u_1} {σ : Type u_2} {R : Type u_3} [Fintype.{u_2} σ]
+  [CommRing.{u_3} R] (v : E → σ → R) (T : Finset.{u_1} E) : MvPolynomial.{u_2, u_3} σ R
+'AdditiveBases.formProduct' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.formProduct_empty.{u_1, u_2, u_3} {E : Type u_1} {σ : Type u_2} {R : Type u_3} [Fintype.{u_2} σ]
+  [CommRing.{u_3} R] (v : E → σ → R) :
+  Eq.{max (u_2 + 1) (u_3 + 1)} (AdditiveBases.formProduct.{u_1, u_2, u_3} v EmptyCollection.emptyCollection.{u_1}) 1
+'AdditiveBases.formProduct_empty' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.isHomogeneous_formProduct.{u_1, u_2, u_3} {E : Type u_1} {σ : Type u_2} {R : Type u_3} [Fintype.{u_2} σ]
+  [CommRing.{u_3} R] (v : E → σ → R) (T : Finset.{u_1} E) :
+  MvPolynomial.IsHomogeneous.{u_2, u_3} (AdditiveBases.formProduct.{u_1, u_2, u_3} v T) (Finset.card.{u_1} T)
+'AdditiveBases.isHomogeneous_formProduct' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.allExponents_apply {n : ℕ} (r : ℕ) (i : Fin n) : Eq.{1} ((AdditiveBases.allExponents n r) i) r
+'AdditiveBases.allExponents_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.degree_allExponents (n r : ℕ) :
+  Eq.{1} (Finsupp.degree.{0, 0} (AdditiveBases.allExponents n r)) (HMul.hMul.{0, 0, 0} r n)
+'AdditiveBases.degree_allExponents' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.codim_top.{u_2, u_3} {F : Type u_2} {V : Type u_3} [Field.{u_2} F] [AddCommGroup.{u_3} V]
+  [Module.{u_2, u_3} F V] : Eq.{1} (AdditiveBases.codim.{u_2, u_3} Top.top.{u_3}) 0
+'AdditiveBases.codim_top' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.codim_le_outside.{u_1, u_2, u_3} {ι : Type u_1} {F : Type u_2} {V : Type u_3} [Fintype.{u_1} ι]
+  [Field.{u_2} F] [AddCommGroup.{u_3} V] [Module.{u_2, u_3} F V] {v : ι → V}
+  (spans : Eq.{u_3 + 1} (Submodule.span.{u_2, u_3} F (Set.range.{u_3, u_1 + 1} v)) Top.top.{u_3})
+  (W : Submodule.{u_2, u_3} F V) :
+  LE.le.{0} (AdditiveBases.codim.{u_2, u_3} W)
+    (AdditiveBases.outside.{u_3} (↑W) (Multiset.map.{u_3, u_1} v (Finset.val.{u_1} Finset.univ.{u_1})))
+'AdditiveBases.codim_le_outside' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mul_codim_le_outside.{u_1, u_2, u_3} {ι : Type u_1} {F : Type u_2} {V : Type u_3} [Fintype.{u_1} ι]
+  [Field.{u_2} F] [AddCommGroup.{u_3} V] [Module.{u_2, u_3} F V] {k : ℕ} {v : Fin k → ι → V}
+  (spans : ∀ (i : Fin k), Eq.{u_3 + 1} (Submodule.span.{u_2, u_3} F (Set.range.{u_3, u_1 + 1} (v i))) Top.top.{u_3})
+  (W : Submodule.{u_2, u_3} F V) :
+  LE.le.{0} (HMul.hMul.{0, 0, 0} k (AdditiveBases.codim.{u_2, u_3} W))
+    (AdditiveBases.outside.{u_3} (↑W)
+      (Multiset.map.{u_3, u_1} (fun e => v e.1 e.2) (Finset.val.{u_1} Finset.univ.{u_1})))
+'AdditiveBases.mul_codim_le_outside' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.twist.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ} (g : MvPolynomial.{0, u_2} (Fin n) F)
+  (θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)) :
+  Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)
+'AdditiveBases.twist' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.twist_apply.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} {f g : MvPolynomial.{0, u_2} (Fin n) F} :
+  Eq.{u_2 + 1} ((AdditiveBases.twist.{u_2} g θ) f) (θ (HMul.hMul.{u_2, u_2, u_2} g f))
+'AdditiveBases.twist_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.twist_one.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} : Eq.{u_2 + 1} (AdditiveBases.twist.{u_2} 1 θ) θ
+'AdditiveBases.twist_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.twist_mul.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} {f g : MvPolynomial.{0, u_2} (Fin n) F} :
+  Eq.{u_2 + 1} (AdditiveBases.twist.{u_2} (HMul.hMul.{u_2, u_2, u_2} f g) θ)
+    (AdditiveBases.twist.{u_2} g (AdditiveBases.twist.{u_2} f θ))
+'AdditiveBases.twist_mul' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.annihilator.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  (θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)) : Ideal.{u_2} (MvPolynomial.{0, u_2} (Fin n) F)
+'AdditiveBases.annihilator' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.twist_eq_zero.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} {g : MvPolynomial.{0, u_2} (Fin n) F} :
+  Eq.{u_2 + 1} (AdditiveBases.twist.{u_2} g θ) 0 ↔ Membership.mem.{u_2, u_2} (AdditiveBases.annihilator.{u_2} θ) g
+'AdditiveBases.twist_eq_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.le_annihilator.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} {J : Ideal.{u_2} (MvPolynomial.{0, u_2} (Fin n) F)} :
+  LE.le.{u_2} J (AdditiveBases.annihilator.{u_2} θ) ↔
+    ∀ (f : MvPolynomial.{0, u_2} (Fin n) F), Membership.mem.{u_2, u_2} J f → Eq.{u_2 + 1} (θ f) 0
+'AdditiveBases.le_annihilator' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.annihilator_le_twist.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} {g : MvPolynomial.{0, u_2} (Fin n) F} :
+  LE.le.{u_2} (AdditiveBases.annihilator.{u_2} θ) (AdditiveBases.annihilator.{u_2} (AdditiveBases.twist.{u_2} g θ))
+'AdditiveBases.annihilator_le_twist' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.shift.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ} :
+  RingHom.{u_2, u_2} (MvPolynomial.{0, u_2} (Fin n) F) (MvPolynomial.{0, u_2} (Fin n) (MvPolynomial.{0, u_2} (Fin n) F))
+'AdditiveBases.shift' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.shift_linearForm.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ} (a : Fin n → F) :
+  Eq.{u_2 + 1} (AdditiveBases.shift.{u_2} (AdditiveBases.linearForm.{0, u_2} a))
+    (HAdd.hAdd.{u_2, u_2, u_2} (MvPolynomial.C.{u_2, 0} (AdditiveBases.linearForm.{0, u_2} a))
+      ((MvPolynomial.map.{u_2, u_2, 0} MvPolynomial.C.{u_2, 0}) (AdditiveBases.linearForm.{0, u_2} a)))
+'AdditiveBases.shift_linearForm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.contract.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  (θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)) (f : MvPolynomial.{0, u_2} (Fin n) F) :
+  MvPolynomial.{0, u_2} (Fin n) F
+'AdditiveBases.contract' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.coeff_contract.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} {f : MvPolynomial.{0, u_2} (Fin n) F}
+  (α : Finsupp.{0, 0} (Fin n) ℕ) :
+  Eq.{u_2 + 1} ((AddMonoidAlgebra.coeff.{u_2, 0} (AdditiveBases.contract.{u_2} θ f)) α)
+    (θ ((AddMonoidAlgebra.coeff.{u_2, 0} (AdditiveBases.shift.{u_2} f)) α))
+'AdditiveBases.coeff_contract' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.contract_zero_left.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ} {f : MvPolynomial.{0, u_2} (Fin n) F} :
+  Eq.{u_2 + 1} (AdditiveBases.contract.{u_2} 0 f) 0
+'AdditiveBases.contract_zero_left' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.contract_add.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} {f g : MvPolynomial.{0, u_2} (Fin n) F} :
+  Eq.{u_2 + 1} (AdditiveBases.contract.{u_2} θ (HAdd.hAdd.{u_2, u_2, u_2} f g))
+    (HAdd.hAdd.{u_2, u_2, u_2} (AdditiveBases.contract.{u_2} θ f) (AdditiveBases.contract.{u_2} θ g))
+'AdditiveBases.contract_add' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.contract_mul.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} {f g : MvPolynomial.{0, u_2} (Fin n) F}
+  (additive :
+    Eq.{u_2 + 1} (AdditiveBases.shift.{u_2} g)
+      (HAdd.hAdd.{u_2, u_2, u_2} (MvPolynomial.C.{u_2, 0} g)
+        ((MvPolynomial.map.{u_2, u_2, 0} MvPolynomial.C.{u_2, 0}) g))) :
+  Eq.{u_2 + 1} (AdditiveBases.contract.{u_2} θ (HMul.hMul.{u_2, u_2, u_2} g f))
+    (HAdd.hAdd.{u_2, u_2, u_2} (AdditiveBases.contract.{u_2} (AdditiveBases.twist.{u_2} g θ) f)
+      (HMul.hMul.{u_2, u_2, u_2} g (AdditiveBases.contract.{u_2} θ f)))
+'AdditiveBases.contract_mul' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.contract_formProduct.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} [DecidableEq.{u_1 + 1} E] (v : E → Fin n → F)
+  (T : Finset.{u_1} E) :
+  Eq.{u_2 + 1} (AdditiveBases.contract.{u_2} θ (AdditiveBases.formProduct.{u_1, 0, u_2} v T))
+    (∑ U ∈ Finset.powerset.{u_1} T,
+      HSMul.hSMul.{u_2, u_2, u_2} (θ (AdditiveBases.formProduct.{u_1, 0, u_2} v U))
+        (AdditiveBases.formProduct.{u_1, 0, u_2} v (sdiff.{u_1} T U)))
+'AdditiveBases.contract_formProduct' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.contract_mem_relations.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} {f : MvPolynomial.{0, u_2} (Fin n) F} {p k : ℕ}
+  [Fact (Nat.Prime p)] [CharP.{u_2} F p] {A : Set.{u_2} (Fin n → F)}
+  (hθ : LE.le.{u_2} (AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A) (AdditiveBases.annihilator.{u_2} θ))
+  (hf : Membership.mem.{u_2, u_2} (AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A) f) :
+  Membership.mem.{u_2, u_2} (AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A)
+    (AdditiveBases.contract.{u_2} θ f)
+'AdditiveBases.contract_mem_relations' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.formProduct_mul_notMem.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n p k : ℕ}
+  [Fact (Nat.Prime p)] [CharP.{u_2} F p] {A A' : Set.{u_2} (Fin n → F)} {v : E → Fin n → F} {T T' : Finset.{u_1} E}
+  (le : A ⊆ A') (inside : ∀ (e : E), Membership.mem.{u_1, u_1} T e → Membership.mem.{u_2, u_2} A' (v e))
+  (first : AdditiveBases.formProduct.{u_1, 0, u_2} v T ∉ AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A)
+  (second : AdditiveBases.formProduct.{u_1, 0, u_2} v T' ∉ AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A') :
+  HMul.hMul.{u_2, u_2, u_2} (AdditiveBases.formProduct.{u_1, 0, u_2} v T)
+      (AdditiveBases.formProduct.{u_1, 0, u_2} v T') ∉
+    AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A
+'AdditiveBases.formProduct_mul_notMem' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.apply_eq_zero_of_stuck.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)} {p k : ℕ} [Fact (Nat.Prime p)] [CharP.{u_2} F p]
+  {A A' : Set.{u_2} (Fin n → F)} {v : E → Fin n → F} {T : Finset.{u_1} E}
+  (nonzero : AdditiveBases.formProduct.{u_1, 0, u_2} v T ∉ AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A)
+  (stuck :
+    ∀ (a : Fin n → F),
+      Membership.mem.{u_2, u_2} A' a →
+        Membership.mem.{u_2, u_2} (AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A)
+          (HMul.hMul.{u_2, u_2, u_2} (AdditiveBases.linearForm.{0, u_2} a)
+            (AdditiveBases.formProduct.{u_1, 0, u_2} v T)))
+  (hθ : LE.le.{u_2} (AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A) (AdditiveBases.annihilator.{u_2} θ))
+  (vanishes : ∀ U ⊆ T, Eq.{u_2 + 1} (θ (AdditiveBases.formProduct.{u_1, 0, u_2} v U)) 0)
+  {m : MvPolynomial.{0, u_2} (Fin n) F}
+  (hm :
+    Membership.mem.{u_2, u_2} (Submonoid.closure.{u_2} (Set.image.{u_2, u_2} (⇑AdditiveBases.linearForm.{0, u_2}) A'))
+      m) :
+  Eq.{u_2 + 1} (θ m) 0
+'AdditiveBases.apply_eq_zero_of_stuck' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.relations.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ} (q : ℕ) (A : Set.{u_2} (Fin n → F)) :
+  Ideal.{u_2} (MvPolynomial.{0, u_2} (Fin n) F)
+'AdditiveBases.relations' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.relations_le.{u_2} {F : Type u_2} [Field.{u_2} F] {n q : ℕ} {A : Set.{u_2} (Fin n → F)}
+  {J : Ideal.{u_2} (MvPolynomial.{0, u_2} (Fin n) F)} :
+  LE.le.{u_2} (AdditiveBases.relations.{u_2} q A) J ↔
+    (∀ (a : Fin n → F),
+        Membership.mem.{u_2, u_2} A a → Membership.mem.{u_2, u_2} J (AdditiveBases.linearForm.{0, u_2} a)) ∧
+      ∀ (i : Fin n), Membership.mem.{u_2, u_2} J (HPow.hPow.{u_2, 0, u_2} (MvPolynomial.X.{u_2, 0} i) q)
+'AdditiveBases.relations_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.linearForm_mem_relations.{u_2} {F : Type u_2} [Field.{u_2} F] {n q : ℕ} {A : Set.{u_2} (Fin n → F)}
+  {a : Fin n → F} (h : Membership.mem.{u_2, u_2} A a) :
+  Membership.mem.{u_2, u_2} (AdditiveBases.relations.{u_2} q A) (AdditiveBases.linearForm.{0, u_2} a)
+'AdditiveBases.linearForm_mem_relations' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.X_pow_mem_relations.{u_2} {F : Type u_2} [Field.{u_2} F] {n q : ℕ} {A : Set.{u_2} (Fin n → F)}
+  (i : Fin n) :
+  Membership.mem.{u_2, u_2} (AdditiveBases.relations.{u_2} q A) (HPow.hPow.{u_2, 0, u_2} (MvPolynomial.X.{u_2, 0} i) q)
+'AdditiveBases.X_pow_mem_relations' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.relations_mono.{u_2} {F : Type u_2} [Field.{u_2} F] {n q : ℕ} {A A' : Set.{u_2} (Fin n → F)}
+  (h : A ⊆ A') : LE.le.{u_2} (AdditiveBases.relations.{u_2} q A) (AdditiveBases.relations.{u_2} q A')
+'AdditiveBases.relations_mono' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.one_notMem_relations.{u_2} {F : Type u_2} [Field.{u_2} F] {n q : ℕ} {A : Set.{u_2} (Fin n → F)}
+  (hq : Ne.{1} q 0) : 1 ∉ AdditiveBases.relations.{u_2} q A
+'AdditiveBases.one_notMem_relations' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.homogeneousComponent_mem_relations.{u_2} {F : Type u_2} [Field.{u_2} F] {n q : ℕ}
+  {A : Set.{u_2} (Fin n → F)} {f : MvPolynomial.{0, u_2} (Fin n) F}
+  (hf : Membership.mem.{u_2, u_2} (AdditiveBases.relations.{u_2} q A) f) (d : ℕ) :
+  Membership.mem.{u_2, u_2} (AdditiveBases.relations.{u_2} q A) ((MvPolynomial.homogeneousComponent.{0, u_2} d) f)
+'AdditiveBases.homogeneousComponent_mem_relations' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.linearForm_pow_mem_relations.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ} {A : Set.{u_2} (Fin n → F)}
+  {p k : ℕ} [Fact (Nat.Prime p)] [CharP.{u_2} F p] (a : Fin n → F) :
+  Membership.mem.{u_2, u_2} (AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A)
+    (HPow.hPow.{u_2, 0, u_2} (AdditiveBases.linearForm.{0, u_2} a) (HPow.hPow.{0, 0, 0} p k))
+'AdditiveBases.linearForm_pow_mem_relations' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.mem_relations_of_long.{u_2} {F : Type u_2} [Field.{u_2} F] {n : ℕ} {A : Set.{u_2} (Fin n → F)} {p k : ℕ}
+  [Fact (Nat.Prime p)] [CharP.{u_2} F p] {d : ℕ}
+  (long :
+    LT.lt.{0}
+      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} p k) 1)
+        (AdditiveBases.codim.{u_2, u_2} (Submodule.span.{u_2, u_2} F A)))
+      d)
+  {f : MvPolynomial.{0, u_2} (Fin n) F} (hf : MvPolynomial.IsHomogeneous.{0, u_2} f d) :
+  Membership.mem.{u_2, u_2} (AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A) f
+'AdditiveBases.mem_relations_of_long' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.SubproductsSpan.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n : ℕ} (q : ℕ)
+  (v : E → Fin n → F) (A : Set.{u_2} (Fin n → F)) (T : Finset.{u_1} E) : Prop
+'AdditiveBases.SubproductsSpan' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.subproductsSpan_iff.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n q : ℕ} {v : E → Fin n → F}
+  {A : Set.{u_2} (Fin n → F)} {T : Finset.{u_1} E} :
+  AdditiveBases.SubproductsSpan.{u_1, u_2} q v A T ↔
+    ∀ (θ : Module.Dual.{u_2, u_2} F (MvPolynomial.{0, u_2} (Fin n) F)),
+      LE.le.{u_2} (AdditiveBases.relations.{u_2} q A) (AdditiveBases.annihilator.{u_2} θ) →
+        (∀ U ⊆ T, Eq.{u_2 + 1} (θ (AdditiveBases.formProduct.{u_1, 0, u_2} v U)) 0) → Eq.{u_2 + 1} θ 0
+'AdditiveBases.subproductsSpan_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.SubproductsSpan.mono.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n q : ℕ}
+  {v : E → Fin n → F} {A : Set.{u_2} (Fin n → F)} {T T' : Finset.{u_1} E}
+  (spans : AdditiveBases.SubproductsSpan.{u_1, u_2} q v A T) (le : T ⊆ T') :
+  AdditiveBases.SubproductsSpan.{u_1, u_2} q v A T'
+'AdditiveBases.SubproductsSpan.mono' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.subproductsSpan_of_full_length.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {v : E → Fin n → F} {A : Set.{u_2} (Fin n → F)} {T : Finset.{u_1} E} {p k : ℕ} [hp : Fact (Nat.Prime p)]
+  [CharP.{u_2} F p]
+  (nonzero : AdditiveBases.formProduct.{u_1, 0, u_2} v T ∉ AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A)
+  (full :
+    LE.le.{0}
+      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} p k) 1)
+        (AdditiveBases.codim.{u_2, u_2} (Submodule.span.{u_2, u_2} F A)))
+      (Finset.card.{u_1} T)) :
+  AdditiveBases.SubproductsSpan.{u_1, u_2} (HPow.hPow.{0, 0, 0} p k) v A T
+'AdditiveBases.subproductsSpan_of_full_length' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.SubproductsSpan.descend.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n : ℕ}
+  {v : E → Fin n → F} {A A' : Set.{u_2} (Fin n → F)} {T T' : Finset.{u_1} E} {p k : ℕ} [hp : Fact (Nat.Prime p)]
+  [CharP.{u_2} F p] [DecidableEq.{u_1 + 1} E]
+  (spans : AdditiveBases.SubproductsSpan.{u_1, u_2} (HPow.hPow.{0, 0, 0} p k) v A' T') (disjoint : Disjoint.{u_1} T' T)
+  (nonzero : AdditiveBases.formProduct.{u_1, 0, u_2} v T ∉ AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A)
+  (stuck :
+    ∀ (a : Fin n → F),
+      Membership.mem.{u_2, u_2} A' a →
+        Membership.mem.{u_2, u_2} (AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) A)
+          (HMul.hMul.{u_2, u_2, u_2} (AdditiveBases.linearForm.{0, u_2} a)
+            (AdditiveBases.formProduct.{u_1, 0, u_2} v T))) :
+  AdditiveBases.SubproductsSpan.{u_1, u_2} (HPow.hPow.{0, 0, 0} p k) v A (Union.union.{u_1} T' T)
+'AdditiveBases.SubproductsSpan.descend' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.isIndependence_formProduct.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n p k : ℕ}
+  [hp : Fact (Nat.Prime p)] [CharP.{u_2} F p] [DecidableEq.{u_1 + 1} E] (v : E → Fin n → F) :
+  AdditiveBases.IsIndependence.{u_1} fun S T =>
+    AdditiveBases.formProduct.{u_1, 0, u_2} v T ∉
+      AdditiveBases.relations.{u_2} (HPow.hPow.{0, 0, 0} p k) (Set.image.{u_1, u_2} v ↑S)
+'AdditiveBases.isIndependence_formProduct' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.subproductsSpan_univ.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n : ℕ} {v : E → Fin n → F}
+  {p k : ℕ} [hp : Fact (Nat.Prime p)] [CharP.{u_2} F p] [DecidableEq.{u_1 + 1} E] [Fintype.{u_1} E]
+  (many :
+    ∀ (W : Submodule.{u_2, u_2} F (Fin n → F)),
+      Ne.{u_2 + 1} W Top.top.{u_2} →
+        LE.le.{0}
+          (HSub.hSub.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} p k) 1))
+              (AdditiveBases.codim.{u_2, u_2} W))
+            1)
+          (AdditiveBases.outside.{u_2} (↑W) (Multiset.map.{u_2, u_1} v (Finset.val.{u_1} Finset.univ.{u_1})))) :
+  AdditiveBases.SubproductsSpan.{u_1, u_2} (HPow.hPow.{0, 0, 0} p k) v EmptyCollection.emptyCollection.{u_2}
+    Finset.univ.{u_1}
+'AdditiveBases.subproductsSpan_univ' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.exists_full_product.{u_1, u_2} {E : Type u_1} {F : Type u_2} [Field.{u_2} F] {n q : ℕ} {v : E → Fin n → F}
+  {p k : ℕ} [hp : Fact (Nat.Prime p)] [CharP.{u_2} F p] [DecidableEq.{u_1 + 1} E] [Fintype.{u_1} E]
+  (hq : Eq.{1} q (HPow.hPow.{0, 0, 0} p k))
+  (many :
+    ∀ (W : Submodule.{u_2, u_2} F (Fin n → F)),
+      Ne.{u_2 + 1} W Top.top.{u_2} →
+        LE.le.{0}
+          (HSub.hSub.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} q 1)) (AdditiveBases.codim.{u_2, u_2} W))
+            1)
+          (AdditiveBases.outside.{u_2} (↑W) (Multiset.map.{u_2, u_1} v (Finset.val.{u_1} Finset.univ.{u_1})))) :
+  ∃ U,
+    Eq.{1} (Finset.card.{u_1} U) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q 1) n) ∧
+      Ne.{u_2 + 1}
+        ((AddMonoidAlgebra.coeff.{u_2, 0} (AdditiveBases.formProduct.{u_1, 0, u_2} v U))
+          (AdditiveBases.allExponents n (HSub.hSub.{0, 0, 0} q 1)))
+        0
+'AdditiveBases.exists_full_product' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.products_of_linear_forms : AdditiveBases.ProductsOfLinearForms
+'AdditiveBases.products_of_linear_forms' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.bases_contain_full_product : AdditiveBases.BasesContainFullProduct
+'AdditiveBases.bases_contain_full_product' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.in_integers {p m n : ℕ} (hp : Nat.Prime p) (hm : Ne.{1} m 0)
+  (M :
+    Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} p m) 1)) → Matrix.{0, 0, 0} (Fin n) (Fin n) ℤ)
+  (coprime :
+    ∀ (k : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} p m) 1))),
+      ¬Dvd.dvd.{0} (↑p) (Matrix.det.{0, 0} (M k)))
+  (w : Fin n → ℤ) : ∃ U, ∀ (i : Fin n), ∑ e ∈ U, M e.1 i e.2 ≡ w i [ZMOD HPow.hPow.{0, 0, 0} (↑p) m]
+'AdditiveBases.Sanity.in_integers' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.a : Fin 2 → ZMod 3
+'AdditiveBases.Sanity.a' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.b : Fin 2 → ZMod 3
+'AdditiveBases.Sanity.b' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.c : Fin 2 → ZMod 3
+'AdditiveBases.Sanity.c' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.d : Fin 2 → ZMod 3
+'AdditiveBases.Sanity.d' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.subset_sums :
+  (¬∃ U,
+        LE.le.{0} U
+            (insert.{0, 0} AdditiveBases.Sanity.a
+              (insert.{0, 0} AdditiveBases.Sanity.b
+                (insert.{0, 0} AdditiveBases.Sanity.c (singleton.{0, 0} AdditiveBases.Sanity.d)))) ∧
+          Eq.{1} (Multiset.sum.{0} U) (Matrix.vecCons.{0} 0 (Matrix.vecCons.{0} (-1) Matrix.vecEmpty.{0}))) ∧
+    AdditiveBases.IsAdditiveBasis.{0}
+      (insert.{0, 0} AdditiveBases.Sanity.a
+        (insert.{0, 0} AdditiveBases.Sanity.d
+          (insert.{0, 0} AdditiveBases.Sanity.b
+            (insert.{0, 0} AdditiveBases.Sanity.d
+              (insert.{0, 0} AdditiveBases.Sanity.c (singleton.{0, 0} AdditiveBases.Sanity.d))))))
+'AdditiveBases.Sanity.subset_sums' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.product_with_period :
+  Ne.{1}
+      (∏ i,
+        AdditiveBases.factor.{0} 3
+          (Matrix.vecCons.{0} AdditiveBases.Sanity.a
+            (Matrix.vecCons.{0} AdditiveBases.Sanity.b (Matrix.vecCons.{0} AdditiveBases.Sanity.c Matrix.vecEmpty.{0}))
+            i))
+      0 ∧
+    Eq.{1}
+      (∏ i,
+        AdditiveBases.factor.{0} 3
+          (Matrix.vecCons.{0} AdditiveBases.Sanity.a
+            (Matrix.vecCons.{0} AdditiveBases.Sanity.b
+              (Matrix.vecCons.{0} AdditiveBases.Sanity.c
+                (Matrix.vecCons.{0} AdditiveBases.Sanity.d Matrix.vecEmpty.{0})))
+            i))
+      0
+'AdditiveBases.Sanity.product_with_period' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.top_coefficient :
+  Ne.{1}
+      ((AddMonoidAlgebra.coeff.{0, 0}
+          (Multiset.prod.{0}
+            (Multiset.map.{0, 0} (⇑AdditiveBases.linearForm.{0, 0})
+              (insert.{0, 0} AdditiveBases.Sanity.a
+                (insert.{0, 0} AdditiveBases.Sanity.b
+                  (insert.{0, 0} AdditiveBases.Sanity.d (singleton.{0, 0} AdditiveBases.Sanity.d)))))))
+        (AdditiveBases.allExponents 2 2))
+      0 ∧
+    Eq.{1}
+      ((AddMonoidAlgebra.coeff.{0, 0}
+          (Multiset.prod.{0}
+            (Multiset.map.{0, 0} (⇑AdditiveBases.linearForm.{0, 0})
+              (insert.{0, 0} AdditiveBases.Sanity.a
+                (insert.{0, 0} AdditiveBases.Sanity.b
+                  (insert.{0, 0} AdditiveBases.Sanity.c (singleton.{0, 0} AdditiveBases.Sanity.d)))))))
+        (AdditiveBases.allExponents 2 2))
+      0
+'AdditiveBases.Sanity.top_coefficient' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.outside_zero :
+  Eq.{1}
+    (AdditiveBases.outside.{0} (singleton.{0, 0} 0)
+      (insert.{0, 0} 0
+        (insert.{0, 0} AdditiveBases.Sanity.c
+          (insert.{0, 0} AdditiveBases.Sanity.c (singleton.{0, 0} AdditiveBases.Sanity.d)))))
+    3
+'AdditiveBases.Sanity.outside_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.codim_bot.{u_1} {F : Type u_1} [Field.{u_1} F] (n : ℕ) :
+  Eq.{1} (AdditiveBases.codim.{u_1, u_1} Bot.bot.{u_1}) n
+'AdditiveBases.Sanity.codim_bot' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.davenport_isGreatest.{u_1} {p : ℕ} [Fact (Nat.Prime p)] {K : Type u_1} [AddCommGroup.{u_1} K]
+  [Finite.{u_1 + 1} K] (hK : IsPGroup.{u_1} p (Multiplicative.{u_1} K)) :
+  IsGreatest.{0}
+    (Set.ofPred.{0} fun m =>
+      ∃ B,
+        Eq.{1} (Multiset.card.{u_1} B) m ∧
+          ∀ (U : Multiset.{u_1} K), LE.le.{u_1} U B → Eq.{u_1 + 1} (Multiset.sum.{u_1} U) 0 → Eq.{u_1 + 1} U 0)
+    (AdditiveBases.davenport.{u_1} K)
+'AdditiveBases.Sanity.davenport_isGreatest' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.parallel_edges {p : ℕ} (hp : Nat.Prime p) (d : Fin 2 → ZMod p)
+  (total : Eq.{1} (∑ x, d x) ↑(HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1))) :
+  ∃ tail, ∀ (x : Fin 2), Eq.{1} (d x) ↑(Nat.card.{0} (Subtype.{1} fun e => Eq.{1} (tail e) x))
+'AdditiveBases.Sanity.parallel_edges' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.single_edge :
+  Eq.{1} (∑ x, 2) ↑(Nat.card.{0} (Fin 1)) ∧
+    ¬∃ tail, ∀ (x : Fin 2), Eq.{1} 2 ↑(Nat.card.{0} (Subtype.{1} fun e => Eq.{1} (tail e) x))
+'AdditiveBases.Sanity.single_edge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.short_cycles :
+  (AdditiveBases.HasZeroSumCycle.{0, 0} fun x x_1 =>
+      Matrix.vecCons.{0} 1 (Matrix.vecCons.{0} 2 Matrix.vecEmpty.{0}) x) ∧
+    AdditiveBases.HasZeroSumCycle.{0, 0} fun x y => ite.{1} (Eq.{1} y (HAdd.hAdd.{0, 0, 0} x 1)) 0 1
+'AdditiveBases.Sanity.short_cycles' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.no_zero_sum_cycle (q n : ℕ) :
+  ∃ w,
+    (∀ (x : Fin (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q 1) n)), Eq.{1} (w x x) 0) ∧
+      ¬AdditiveBases.HasZeroSumCycle.{0, 0} w
+'AdditiveBases.Sanity.no_zero_sum_cycle' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Sanity.galois_field (p : ℕ) [Fact (Nat.Prime p)] {α : ℕ} (pos : Ne.{1} α 0) :
+  Nonempty.{1} (Module.Basis.{0, 0, 0} (Fin α) (ZMod p) (GaloisField p α))
+'AdditiveBases.Sanity.galois_field' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.AdditiveBasisConjecture : Prop
+'AdditiveBases.AdditiveBasisConjecture' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.UnionOfBases : Prop
+'AdditiveBases.UnionOfBases' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.EqualBases : Prop
+'AdditiveBases.EqualBases' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.FailsOverOtherFields : Prop
+'AdditiveBases.FailsOverOtherFields' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.BasesOverFiniteFields : Prop
+'AdditiveBases.BasesOverFiniteFields' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.Orientations : Prop
+'AdditiveBases.Orientations' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.LowerBound : Prop
+'AdditiveBases.LowerBound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.LeastConstant : Prop
+'AdditiveBases.LeastConstant' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.OlsonFailsModuloSix : Prop
+'AdditiveBases.OlsonFailsModuloSix' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.UnionOfGeneratingSets : Prop
+'AdditiveBases.UnionOfGeneratingSets' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.DavenportWellDefined : Prop
+'AdditiveBases.DavenportWellDefined' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.CriterionBySubgroups : Prop
+'AdditiveBases.CriterionBySubgroups' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.ProductsOfLinearForms : Prop
+'AdditiveBases.ProductsOfLinearForms' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.BasesContainFullProduct : Prop
+'AdditiveBases.BasesContainFullProduct' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.SmallAdditiveBases : Prop
+'AdditiveBases.SmallAdditiveBases' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.SmallAdditiveBasesSharp : Prop
+'AdditiveBases.SmallAdditiveBasesSharp' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.NonzeroPermanent : Prop
+'AdditiveBases.NonzeroPermanent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.CoefficientSets : Prop
+'AdditiveBases.CoefficientSets' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.BasesWithCoefficientSets : Prop
+'AdditiveBases.BasesWithCoefficientSets' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.ThreeBasesNowhereZero : Prop
+'AdditiveBases.ThreeBasesNowhereZero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+AdditiveBases.ZeroSumCycles : Prop
+'AdditiveBases.ZeroSumCycles' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def AdditiveBases.AdditiveBasisConjecture : Prop :=
+∀ (p : ℕ), Nat.Prime p → ∃ c, ∀ (n : ℕ), AdditiveBases.BasesSuffice.{0} (ZMod p) n c
+def AdditiveBases.UnionOfBases : Prop :=
+∀ (q n : ℕ),
+  IsPrimePow.{0} q → AdditiveBases.BasesSuffice.{0} (ZMod q) n (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} q 1))
+def AdditiveBases.EqualBases : Prop :=
+∀ (q n k : ℕ),
+  LE.le.{0} 2 q →
+    LE.le.{0} 1 n →
+      ∀ (b : Module.Basis.{0, 0, 0} (Fin n) (ZMod q) (Fin n → ZMod q)),
+        AdditiveBases.IsAdditiveBasis.{0} (AdditiveBases.pool.{0} fun x => b) ↔ LE.le.{0} (HSub.hSub.{0, 0, 0} q 1) k
+def AdditiveBases.FailsOverOtherFields : Prop :=
+∀ (F : Type) [inst : Field.{0} F] [inst_1 : Fintype.{0} F],
+  ¬Nat.Prime (Fintype.card.{0} F) → ∀ (n k : ℕ), LE.le.{0} 1 n → ¬AdditiveBases.BasesSuffice.{0} F n k
+def AdditiveBases.BasesOverFiniteFields : Prop :=
+∀ (p α n : ℕ) (F : Type) [inst : Field.{0} F] [inst_1 : Algebra.{0, 0} (ZMod p) F],
+  Nat.Prime p →
+    ∀ (r : Module.Basis.{0, 0, 0} (Fin α) (ZMod p) F)
+      (b :
+        Fin (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1)) α) →
+          Module.Basis.{0, 0, 0} (Fin n) F (Fin n → F))
+      (w : Fin n → F),
+      ∃ c,
+        (∀ (i : Fin (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1)) α)) (j : Fin n),
+            Eq.{1} (c i j) 0 ∨ Membership.mem.{0, 0} (Set.range.{0, 1} ⇑r) (c i j)) ∧
+          Eq.{1} (∑ i, ∑ j, HSMul.hSMul.{0, 0, 0} (c i j) ((b i) j)) w
+def AdditiveBases.Orientations : Prop :=
+∀ (p : ℕ) (V E : Type) [inst : Fintype.{0} V] [Finite.{1} E] (ends : E → Sym2.{0} V),
+  Nat.Prime p →
+    ∀ (T : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1)) → Finset.{0} E),
+      Pairwise.{0} (Function.onFun.{1, 1, 1} Disjoint.{0} T) →
+        (∀ (i : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1))),
+            SimpleGraph.Connected.{0} (SimpleGraph.fromEdgeSet.{0} (Set.image.{0, 0} ends ↑(T i)))) →
+          ∀ (d : V → ZMod p),
+            Eq.{1} (∑ x, d x) ↑(Nat.card.{0} E) →
+              ∃ tail,
+                (∀ (e : E), Membership.mem.{0, 0} (ends e) (tail e)) ∧
+                  ∀ (x : V), Eq.{1} (d x) ↑(Nat.card.{0} (Subtype.{1} fun e => Eq.{1} (tail e) x))
+def AdditiveBases.LowerBound : Prop :=
+∀ (q n : ℕ),
+  Odd.{0} q → LE.le.{0} 3 q → LE.le.{0} 2 n → ¬AdditiveBases.BasesSuffice.{0} (ZMod q) n (HSub.hSub.{0, 0, 0} q 1)
+def AdditiveBases.LeastConstant : Prop :=
+∀ (p : ℕ),
+  Nat.Prime p →
+    Odd.{0} p →
+      ∃ c,
+        IsLeast.{0} (Set.ofPred.{0} fun k => ∀ (n : ℕ), AdditiveBases.BasesSuffice.{0} (ZMod p) n k) c ∧
+          LE.le.{0} p c ∧ LE.le.{0} c (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1))
+def AdditiveBases.OlsonFailsModuloSix : Prop :=
+∀ (p k : ℕ), Nat.Prime p → Ne.{1} (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} (AddMonoidAlgebra.single.{0, 0} 1 1) 1) k) 0
+def AdditiveBases.UnionOfGeneratingSets : Prop :=
+∀ (q : ℕ) (Γ : Type) [inst : AddCommGroup.{0} Γ] [Finite.{1} Γ] [inst_2 : DecidableEq.{1} Γ],
+  IsPrimePow.{0} q →
+    Dvd.dvd.{0} (AddMonoid.exponent.{0} Γ) q →
+      ∀ (A : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} q 1)) → Multiset.{0} Γ),
+        (∀ (i : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} q 1))),
+            Eq.{1} (AddSubgroup.closure.{0} (Set.ofPred.{0} fun g => Membership.mem.{0, 0} (A i) g)) Top.top.{0}) →
+          AdditiveBases.IsAdditiveBasis.{0} (∑ i, A i) ∧
+            ∀ (g : Γ), AdditiveBases.IsAdditiveBasis.{0} (Multiset.erase.{0} (∑ i, A i) g)
+def AdditiveBases.DavenportWellDefined : Prop :=
+∀ (p : ℕ) (K : Type) [inst : AddCommGroup.{0} K] [Finite.{1} K],
+  Nat.Prime p →
+    IsPGroup.{0} p (Multiplicative.{0} K) →
+      (∃ s q, Nonempty.{1} (AddEquiv.{0, 0} K ((i : Fin s) → ZMod (q i)))) ∧
+        ∀ (s : ℕ) (q : Fin s → ℕ) (a : AddEquiv.{0, 0} K ((i : Fin s) → ZMod (q i))),
+          Eq.{1} (AdditiveBases.davenport.{0} K) (∑ i, HSub.hSub.{0, 0, 0} (q i) 1)
+def AdditiveBases.CriterionBySubgroups : Prop :=
+∀ (p : ℕ) (Γ : Type) [inst : AddCommGroup.{0} Γ] [Finite.{1} Γ],
+  Nat.Prime p →
+    IsPGroup.{0} p (Multiplicative.{0} Γ) →
+      ∀ (B : Multiset.{0} Γ),
+        (∀ (H : AddSubgroup.{0} Γ),
+            Ne.{1} H Top.top.{0} →
+              LE.le.{0}
+                (HSub.hSub.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} 2 (AdditiveBases.davenport.{0} (HasQuotient.Quotient.{0, 0} Γ H))) 1)
+                (AdditiveBases.outside.{0} (↑H) B)) →
+          AdditiveBases.IsAdditiveBasis.{0} B
+def AdditiveBases.ProductsOfLinearForms : Prop :=
+∀ (F : Type) [inst : Field.{0} F] (p k q n : ℕ) [CharP.{0} F p],
+  Nat.Prime p →
+    Eq.{1} q (HPow.hPow.{0, 0, 0} p k) →
+      ∀ (B : Multiset.{0} (Fin n → F)),
+        (∀ (W : Submodule.{0, 0} F (Fin n → F)),
+            Ne.{1} W Top.top.{0} →
+              LE.le.{0}
+                (HSub.hSub.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} q 1)) (AdditiveBases.codim.{0, 0} W))
+                  1)
+                (AdditiveBases.outside.{0} (↑W) B)) →
+          ∃ U,
+            LE.le.{0} U B ∧
+              Eq.{1} (Multiset.card.{0} U) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q 1) n) ∧
+                Ne.{1}
+                  ((AddMonoidAlgebra.coeff.{0, 0}
+                      (Multiset.prod.{0} (Multiset.map.{0, 0} (⇑AdditiveBases.linearForm.{0, 0}) U)))
+                    (AdditiveBases.allExponents n (HSub.hSub.{0, 0, 0} q 1)))
+                  0
+def AdditiveBases.BasesContainFullProduct : Prop :=
+∀ (F : Type) [inst : Field.{0} F] (p k q n : ℕ) [CharP.{0} F p],
+  Nat.Prime p →
+    Eq.{1} q (HPow.hPow.{0, 0, 0} p k) →
+      ∀ (b : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} q 1)) → Module.Basis.{0, 0, 0} (Fin n) F (Fin n → F)),
+        ∃ U,
+          LE.le.{0} U (AdditiveBases.pool.{0} b) ∧
+            Eq.{1} (Multiset.card.{0} U) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q 1) n) ∧
+              Ne.{1}
+                ((AddMonoidAlgebra.coeff.{0, 0}
+                    (Multiset.prod.{0} (Multiset.map.{0, 0} (⇑AdditiveBases.linearForm.{0, 0}) U)))
+                  (AdditiveBases.allExponents n (HSub.hSub.{0, 0, 0} q 1)))
+                0
+def AdditiveBases.SmallAdditiveBases : Prop :=
+∀ (q n : ℕ),
+  IsPrimePow.{0} q →
+    ∀
+      (b :
+        Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} q 1)) →
+          Module.Basis.{0, 0, 0} (Fin n) (ZMod q) (Fin n → ZMod q)),
+      ∃ B,
+        LE.le.{0} B (AdditiveBases.pool.{0} b) ∧
+          AdditiveBases.IsAdditiveBasis.{0} B ∧
+            LE.le.{0} (Multiset.card.{0} B) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q 1) n)
+def AdditiveBases.SmallAdditiveBasesSharp : Prop :=
+∀ (q n k : ℕ),
+  LE.le.{0} 2 q →
+    ∀ (b : Module.Basis.{0, 0, 0} (Fin n) (ZMod q) (Fin n → ZMod q)) (B : Multiset.{0} (Fin n → ZMod q)),
+      LE.le.{0} B (AdditiveBases.pool.{0} fun x => b) →
+        AdditiveBases.IsAdditiveBasis.{0} B →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q 1) n) (Multiset.card.{0} B)
+def AdditiveBases.NonzeroPermanent : Prop :=
+∀ (F : Type) [inst : Field.{0} F] (p n : ℕ) [CharP.{0} F p],
+  Nat.Prime p →
+    ∀ (M : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1)) → Matrix.{0, 0, 0} (Fin n) (Fin n) F),
+      (∀ (k : Fin (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1))), IsUnit.{0} (M k)) →
+        have wide :=
+          Matrix.of.{0, 0, 0} fun x x_1 =>
+            match x with
+            | Prod.mk.{0, 0} i snd =>
+              match x_1 with
+              | Prod.mk.{0, 0} k j => M k i j;
+        ∃ columns,
+          Function.Injective.{1, 1} columns ∧
+            Ne.{1} (Matrix.permanent.{0, 0} (Matrix.submatrix.{0, 0, 0, 0, 0} wide id.{1} columns)) 0
+def AdditiveBases.CoefficientSets : Prop :=
+∀ (p n k : ℕ) [inst : Fact (Nat.Prime p)] (v : Fin k → Fin n → ZMod p) (L : Fin k → Finset.{0} (ZMod p)),
+  (∀ (i : Fin k), Finset.Nonempty.{0} (L i)) →
+    (∀ (W : Submodule.{0, 0} (ZMod p) (Fin n → ZMod p)),
+        Ne.{1} W Top.top.{0} →
+          LE.le.{0}
+            (HSub.hSub.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1)) (AdditiveBases.codim.{0, 0} W)) 1)
+            (∑ i with v i ∉ W, HSub.hSub.{0, 0, 0} (Finset.card.{0} (L i)) 1)) →
+      ∀ (w : Fin n → ZMod p),
+        ∃ c, (∀ (i : Fin k), Membership.mem.{0, 0} (L i) (c i)) ∧ Eq.{1} (∑ i, HSMul.hSMul.{0, 0, 0} (c i) (v i)) w
+def AdditiveBases.BasesWithCoefficientSets : Prop :=
+∀ (p n k s : ℕ),
+  Nat.Prime p →
+    LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} p 1)) (HMul.hMul.{0, 0, 0} k (HSub.hSub.{0, 0, 0} s 1)) →
+      ∀ (b : Fin k → Module.Basis.{0, 0, 0} (Fin n) (ZMod p) (Fin n → ZMod p))
+        (L : Fin k → Fin n → Finset.{0} (ZMod p)),
+        (∀ (i : Fin k) (j : Fin n), LE.le.{0} s (Finset.card.{0} (L i j))) →
+          ∀ (w : Fin n → ZMod p),
+            ∃ c,
+              (∀ (i : Fin k) (j : Fin n), Membership.mem.{0, 0} (L i j) (c i j)) ∧
+                Eq.{1} (∑ i, ∑ j, HSMul.hSMul.{0, 0, 0} (c i j) ((b i) j)) w
+def AdditiveBases.ThreeBasesNowhereZero : Prop :=
+∀ (p n : ℕ),
+  Nat.Prime p →
+    LE.le.{0} 5 p →
+      ∀ (b : Fin 3 → Module.Basis.{0, 0, 0} (Fin n) (ZMod p) (Fin n → ZMod p)) (w : Fin n → ZMod p),
+        ∃ c,
+          (∀ (i : Fin 3) (j : Fin n), Ne.{1} (c i j) 0) ∧ Eq.{1} (∑ i, ∑ j, HSMul.hSMul.{0, 0, 0} (c i j) ((b i) j)) w
+def AdditiveBases.ZeroSumCycles : Prop :=
+∀ (p n N : ℕ),
+  Nat.Prime p →
+    LE.le.{0} 1 n →
+      LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 10 p) n) N →
+        ∀ (w : Fin N → Fin N → Fin n → ZMod p), AdditiveBases.HasZeroSumCycle.{0, 0} w
+exit=0

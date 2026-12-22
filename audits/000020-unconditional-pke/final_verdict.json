@@ -1,0 +1,10 @@
+{
+  "note": "000020-unconditional-pke",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean proves an unconditional public-key encryption construction with perfect correctness and honest circuit size at most n. For sufficiently large n, Boolean and quantum circuits of up to n(log\u2082 n)\u1d9c gates have distinguishing advantage at most 2^(\u2212n/log\u2082 n), for some c > 0.",
+  "key_assumptions": "The theorem requires no unproved computational hardness assumption, but its security guarantee covers one key and one ciphertext against fixed-arity circuits with a specified gate budget. The construction has explicitly disclosed RAM and key-reuse limitations, with no practical security parameters.",
+  "surviving_gaps": [],
+  "headline_for_x": "Anthropic\u2019s Lean-verified unconditional public-key encryption achieves a genuine growing circuit-size security gap, with substantial and openly disclosed limits on practicality and adversary power.",
+  "elapsed_sec": 1233.0
+}

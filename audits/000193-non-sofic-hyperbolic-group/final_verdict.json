@@ -1,0 +1,10 @@
+{
+  "note": "000193-non-sofic-hyperbolic-group",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean verifies an explicit family of finitely presented word-hyperbolic groups that are neither sofic nor residually finite, with a nontrivial central involution killed by every finite quotient. It also proves the strict one-ninth obstruction on every finite nonempty cover and separately constructs an infinite hyperbolic group with no nontrivial finite quotients.",
+  "key_assumptions": "Only Lean's three standard foundational axioms are used. The construction fixes a field of size 2^16 and requires a half-field subset and spanning tree, whose existence is formally proved.",
+  "surviving_gaps": [],
+  "headline_for_x": "Anthropic's non-sofic hyperbolic group survives independent Lean kernel replay, with all 49 checked exports relying only on standard foundational axioms and no undisclosed proof gaps found.",
+  "elapsed_sec": 612.2
+}

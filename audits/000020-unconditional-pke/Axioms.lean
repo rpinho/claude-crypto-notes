@@ -1,0 +1,114 @@
+import UnconditionalEncryption.Main
+import UnconditionalEncryption.Unavoidable
+import UnconditionalEncryption.Sanity
+import UnconditionalEncryption.Example
+import UnconditionalEncryption.Attack
+import UnconditionalEncryption.Channels
+import UnconditionalEncryption.Wires
+
+#check UnconditionalEncryption.main_theorem
+#print axioms UnconditionalEncryption.main_theorem
+#check UnconditionalEncryption.tradeoff
+#print axioms UnconditionalEncryption.tradeoff
+#check UnconditionalEncryption.lower_bound_is_unavoidable
+#print axioms UnconditionalEncryption.lower_bound_is_unavoidable
+#check UnconditionalEncryption.key_defeats_low_degree
+#print axioms UnconditionalEncryption.key_defeats_low_degree
+#check UnconditionalEncryption.few_lookups_are_cheap
+#print axioms UnconditionalEncryption.few_lookups_are_cheap
+#check UnconditionalEncryption.construction_is_small
+#print axioms UnconditionalEncryption.construction_is_small
+#check UnconditionalEncryption.construction_is_secure
+#print axioms UnconditionalEncryption.construction_is_secure
+#check UnconditionalEncryption.Protocol.keys_agree
+#print axioms UnconditionalEncryption.Protocol.keys_agree
+#check UnconditionalEncryption.Example.execution
+#print axioms UnconditionalEncryption.Example.execution
+#check UnconditionalEncryption.exists_good
+#print axioms UnconditionalEncryption.exists_good
+#check UnconditionalEncryption.Protocol.exists_isStandard
+#print axioms UnconditionalEncryption.Protocol.exists_isStandard
+#check UnconditionalEncryption.key_needs_high_degree
+#print axioms UnconditionalEncryption.key_needs_high_degree
+#check UnconditionalEncryption.exists_slope_formula
+#print axioms UnconditionalEncryption.exists_slope_formula
+#check UnconditionalEncryption.PuzzleSystem.Good.planted_looksUniform
+#print axioms UnconditionalEncryption.PuzzleSystem.Good.planted_looksUniform
+#check UnconditionalEncryption.one_execution_to_parity
+#print axioms UnconditionalEncryption.one_execution_to_parity
+#check UnconditionalEncryption.fetch_bits
+#print axioms UnconditionalEncryption.fetch_bits
+#check UnconditionalEncryption.permuting_is_expensive
+#print axioms UnconditionalEncryption.permuting_is_expensive
+#check UnconditionalEncryption.exists_pad
+#print axioms UnconditionalEncryption.exists_pad
+#check UnconditionalEncryption.adversary_to_parity
+#print axioms UnconditionalEncryption.adversary_to_parity
+#check UnconditionalEncryption.Design.parity_to_permutation
+#print axioms UnconditionalEncryption.Design.parity_to_permutation
+#check UnconditionalEncryption.adversary_to_predictor
+#print axioms UnconditionalEncryption.adversary_to_predictor
+#check UnconditionalEncryption.secure_of_noPredictor
+#print axioms UnconditionalEncryption.secure_of_noPredictor
+#check UnconditionalEncryption.Scheme.not_secure_of_guess
+#print axioms UnconditionalEncryption.Scheme.not_secure_of_guess
+#check UnconditionalEncryption.quantum_probabilities_sum_to_one
+#print axioms UnconditionalEncryption.quantum_probabilities_sum_to_one
+#check UnconditionalEncryption.quantum_simulates_boolean
+#print axioms UnconditionalEncryption.quantum_simulates_boolean
+#check UnconditionalEncryption.BooleanAdversary.exists_swapped
+#print axioms UnconditionalEncryption.BooleanAdversary.exists_swapped
+#check UnconditionalEncryption.QuantumAdversary.exists_swapped
+#print axioms UnconditionalEncryption.QuantumAdversary.exists_swapped
+#check UnconditionalEncryption.ForLargeRatios.eventually
+#print axioms UnconditionalEncryption.ForLargeRatios.eventually
+#check UnconditionalEncryption.MainTheorem.superlinear
+#print axioms UnconditionalEncryption.MainTheorem.superlinear
+#check UnconditionalEncryption.Protocol.alice_reads
+#print axioms UnconditionalEncryption.Protocol.alice_reads
+#check UnconditionalEncryption.Protocol.bob_reads
+#print axioms UnconditionalEncryption.Protocol.bob_reads
+#check UnconditionalEncryption.Protocol.exists_predictor
+#print axioms UnconditionalEncryption.Protocol.exists_predictor
+#check UnconditionalEncryption.Example.not_good
+#print axioms UnconditionalEncryption.Example.not_good
+#check UnconditionalEncryption.broken_by_circuits
+#print axioms UnconditionalEncryption.broken_by_circuits
+#check UnconditionalEncryption.exponent_at_most
+#print axioms UnconditionalEncryption.exponent_at_most
+#check UnconditionalEncryption.reuse_closes_the_gap
+#print axioms UnconditionalEncryption.reuse_closes_the_gap
+#check UnconditionalEncryption.starting_size
+#print axioms UnconditionalEncryption.starting_size
+#check UnconditionalEncryption.broken_by_RAM
+#print axioms UnconditionalEncryption.broken_by_RAM
+#check UnconditionalEncryption.Protocol.eveKey_eq
+#print axioms UnconditionalEncryption.Protocol.eveKey_eq
+#check UnconditionalEncryption.Implementation.le_gates_enc
+#print axioms UnconditionalEncryption.Implementation.le_gates_enc
+#check UnconditionalEncryption.RAM.attack_prints
+#print axioms UnconditionalEncryption.RAM.attack_prints
+#check UnconditionalEncryption.Design.IsStandard.exists_padCircuit
+#print axioms UnconditionalEncryption.Design.IsStandard.exists_padCircuit
+#check UnconditionalEncryption.words_message
+#print axioms UnconditionalEncryption.words_message
+#check UnconditionalEncryption.channels_add_no_power
+#print axioms UnconditionalEncryption.channels_add_no_power
+#check UnconditionalEncryption.channels_simulate_unitaries
+#print axioms UnconditionalEncryption.channels_simulate_unitaries
+#check UnconditionalEncryption.wires_add_no_power
+#print axioms UnconditionalEncryption.wires_add_no_power
+#check UnconditionalEncryption.main_theorem_for_wires
+#print axioms UnconditionalEncryption.main_theorem_for_wires
+#check UnconditionalEncryption.tradeoff_for_wires
+#print axioms UnconditionalEncryption.tradeoff_for_wires
+#check UnconditionalEncryption.WiredAdversary.exists_channels
+#print axioms UnconditionalEncryption.WiredAdversary.exists_channels
+#check UnconditionalEncryption.wires_simulate_boolean
+#print axioms UnconditionalEncryption.wires_simulate_boolean
+#check UnconditionalEncryption.Design.decrypt_encrypt
+#print axioms UnconditionalEncryption.Design.decrypt_encrypt
+#check UnconditionalEncryption.Implementation.perfectlyCorrect
+#print axioms UnconditionalEncryption.Implementation.perfectlyCorrect
+#check Superlinear.guessing_is_hard
+#print axioms Superlinear.guessing_is_hard

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T21:53:54Z",
+  "updated_at": "2026-12-22T22:22:34Z",
   "results": [
     {
       "note": "000011-bitcoin-upgrade",
@@ -94,6 +94,46 @@
       "surviving_gaps": [],
       "headline_for_x": "Lean verifies an unconditional refutation of tight KRW: one carefully chosen total inner function makes every outer function nearly free, even the hardest ones.",
       "elapsed_sec": 760.5
+    },
+    {
+      "note": "000139-p-needs-superlinear-circuits",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean proves that an explicit language in P requires more than n(log\u2082 n)^c gates for some fixed c > 0 at every sufficiently large input length, including against bounded-error quantum circuits of fixed gate arity. It also proves infinitely-often superlinear sorting lower bounds and worst-case superlinear lower bounds for solving sparse linear systems.",
+      "key_assumptions": "The main lower bound is unconditional within the specified circuit models and uses only standard Lean axioms. The exponent and threshold are unspecified in Lean, and the numerical estimates, encryption application, average-case linear-system result and key-exchange remark are outside this formalization.",
+      "surviving_gaps": [],
+      "headline_for_x": "Lean verified an unconditional superlinear circuit lower bound for an explicit problem in P at every sufficiently large input length, with all 368 modules passing and no undisclosed proof gaps found.",
+      "elapsed_sec": 904.7
+    },
+    {
+      "note": "000020-unconditional-pke",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean proves an unconditional public-key encryption construction with perfect correctness and honest circuit size at most n. For sufficiently large n, Boolean and quantum circuits of up to n(log\u2082 n)\u1d9c gates have distinguishing advantage at most 2^(\u2212n/log\u2082 n), for some c > 0.",
+      "key_assumptions": "The theorem requires no unproved computational hardness assumption, but its security guarantee covers one key and one ciphertext against fixed-arity circuits with a specified gate budget. The construction has explicitly disclosed RAM and key-reuse limitations, with no practical security parameters.",
+      "surviving_gaps": [],
+      "headline_for_x": "Anthropic\u2019s Lean-verified unconditional public-key encryption achieves a genuine growing circuit-size security gap, with substantial and openly disclosed limits on practicality and adversary power.",
+      "elapsed_sec": 1233.0
+    },
+    {
+      "note": "000193-non-sofic-hyperbolic-group",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean verifies an explicit family of finitely presented word-hyperbolic groups that are neither sofic nor residually finite, with a nontrivial central involution killed by every finite quotient. It also proves the strict one-ninth obstruction on every finite nonempty cover and separately constructs an infinite hyperbolic group with no nontrivial finite quotients.",
+      "key_assumptions": "Only Lean's three standard foundational axioms are used. The construction fixes a field of size 2^16 and requires a half-field subset and spanning tree, whose existence is formally proved.",
+      "surviving_gaps": [],
+      "headline_for_x": "Anthropic's non-sofic hyperbolic group survives independent Lean kernel replay, with all 49 checked exports relying only on standard foundational axioms and no undisclosed proof gaps found.",
+      "elapsed_sec": 612.2
+    },
+    {
+      "note": "000213-additive-basis-conjecture-proof",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean proves that for every prime power q and every dimension n, any 2(q\u22121) bases over \u2124/q\u2124 suffice to represent every vector as a subset sum, counting repeated occurrences separately. This establishes the additive basis conjecture with a dimension-independent bound.",
+      "key_assumptions": "The proof uses standard Lean foundational axioms, Mathlib, and shared formalized lemmas. The prime-power restriction is explicit, and no additional conjectural assumptions are required.",
+      "surviving_gaps": [],
+      "headline_for_x": "Anthropic\u2019s additive basis proof passes all 21 audited Lean checks, establishing a dimension-independent bound within a factor of two of optimal for prime fields.",
+      "elapsed_sec": 486.3
     }
   ]
 }

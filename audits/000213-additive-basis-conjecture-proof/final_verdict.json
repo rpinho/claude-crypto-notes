@@ -1,0 +1,10 @@
+{
+  "note": "000213-additive-basis-conjecture-proof",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean proves that for every prime power q and every dimension n, any 2(q\u22121) bases over \u2124/q\u2124 suffice to represent every vector as a subset sum, counting repeated occurrences separately. This establishes the additive basis conjecture with a dimension-independent bound.",
+  "key_assumptions": "The proof uses standard Lean foundational axioms, Mathlib, and shared formalized lemmas. The prime-power restriction is explicit, and no additional conjectural assumptions are required.",
+  "surviving_gaps": [],
+  "headline_for_x": "Anthropic\u2019s additive basis proof passes all 21 audited Lean checks, establishing a dimension-independent bound within a factor of two of optimal for prime fields.",
+  "elapsed_sec": 486.3
+}

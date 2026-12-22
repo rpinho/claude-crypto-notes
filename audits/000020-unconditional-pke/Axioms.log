@@ -1,0 +1,253 @@
+UnconditionalEncryption.main_theorem : UnconditionalEncryption.MainTheorem
+'UnconditionalEncryption.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.tradeoff : UnconditionalEncryption.Tradeoff
+'UnconditionalEncryption.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.lower_bound_is_unavoidable : UnconditionalEncryption.LowerBoundIsUnavoidable
+'UnconditionalEncryption.lower_bound_is_unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.key_defeats_low_degree : UnconditionalEncryption.KeyDefeatsLowDegree
+'UnconditionalEncryption.key_defeats_low_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.few_lookups_are_cheap : UnconditionalEncryption.FewLookupsAreCheap
+'UnconditionalEncryption.few_lookups_are_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.construction_is_small : UnconditionalEncryption.ConstructionIsSmall
+'UnconditionalEncryption.construction_is_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.construction_is_secure : UnconditionalEncryption.ConstructionIsSecure
+'UnconditionalEncryption.construction_is_secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Protocol.keys_agree (P : UnconditionalEncryption.Protocol) (b : P.Table) (α : P.AliceCoins)
+  (γ : P.BobCoins) :
+  P.aliceKey (P.aliceSecret b α) (P.bobMessage b (P.aliceMessage b α) γ) = P.bobKey b (P.aliceMessage b α) γ
+'UnconditionalEncryption.Protocol.keys_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Example.execution :
+  UnconditionalEncryption.Example.protocol.hiddenBits UnconditionalEncryption.Example.table
+        UnconditionalEncryption.Example.coins.1 =
+      UnconditionalEncryption.Example.inBlocks ![1, 0, 0, 1, 0, 1] ∧
+    (UnconditionalEncryption.Example.protocol.transcript UnconditionalEncryption.Example.table
+            UnconditionalEncryption.Example.coins).1 =
+        (UnconditionalEncryption.Example.inBlocks ![![0, 0], ![0, 1], ![1, 1], ![1, 0], ![1, 1], ![0, 1]], 0) ∧
+      (UnconditionalEncryption.Example.protocol.transcript UnconditionalEncryption.Example.table
+              UnconditionalEncryption.Example.coins).2 =
+          (![0, 0], 0) ∧
+        UnconditionalEncryption.Example.protocol.key UnconditionalEncryption.Example.table
+            UnconditionalEncryption.Example.coins =
+          1
+'UnconditionalEncryption.Example.execution' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.exists_good {h L m q : ℕ} (large : (L + 1) * 2 ^ m + h + 1 ≤ q) :
+  ∃ pos vec, { m := m, blocks := 16 * q, pos := pos, vec := vec }.Good
+'UnconditionalEncryption.exists_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Protocol.exists_isStandard (h : ℕ) : ∃ P, P.IsStandard h
+'UnconditionalEncryption.Protocol.exists_isStandard' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.key_needs_high_degree {P : UnconditionalEncryption.Protocol} {h : ℕ} (std : P.IsStandard h) :
+  UnconditionalEncryption.NeedsDegree (UnconditionalEncryption.keyBias P.transcript P.key) (1 / 16) (↑P.N / 256)
+'UnconditionalEncryption.key_needs_high_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.exists_slope_formula {H : ℕ} (pos : 0 < H) :
+  ∃ s ω ρ,
+    (∀ j ∈ s, 0 ≤ ρ j ∧ ρ j ≤ 1) ∧
+      ∑ j ∈ s, |ω j| ≤ 12 * ↑H ^ 3 ∧ ∀ (d : ℕ), 1 ≤ d → d ≤ H → ∑ j ∈ s, ω j * ρ j ^ d = if d = 1 then 1 else 0
+'UnconditionalEncryption.exists_slope_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.PuzzleSystem.Good.planted_looksUniform {H L : ℕ} {S : UnconditionalEncryption.PuzzleSystem H L}
+  (v : UnconditionalEncryption.Str (L + 1)) (good : S.Good) (pos : 0 < H) :
+  ∃ Q,
+    UnconditionalEncryption.LooksUniform Q ∧
+      ((unif (S.Place → Complexity.F2)).ex fun b => |S.planted v b - Q b|) ≤ 24 * ↑H ^ 3 / 2 ^ S.m
+'UnconditionalEncryption.PuzzleSystem.Good.planted_looksUniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+UnconditionalEncryption.one_execution_to_parity {P : UnconditionalEncryption.Protocol} {h : ℕ} {X : Type} [Finite X]
+  [Nonempty X] (std : P.IsStandard h) (F : X → P.Table) (E : X → P.Table → P.Transcript → Complexity.F2)
+  (guesses :
+    ↑3 / ↑5 <
+      (unif (X × P.Table × P.Coins)).pr fun x =>
+        match x with
+        | (x, o, ω) => E x o (P.transcript (o + F x) ω) = P.key (o + F x) ω) :
+  ∃ o t ξ, ↑P.N / 256 ≤ ↑(hammingNorm ξ) ∧ 1 / 2 ^ (P.N + 4) ≤ |(unif X).ex fun x => bitSign (E x o t + ξ ⬝ᵥ F x)|
+'UnconditionalEncryption.one_execution_to_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.fetch_bits :
+  Complexity.UCircO (fun a => Complexity.enc (↑a, 2 ^ (↑a).1)) (fun a x i => x.1 (x.2 i)) fun a => 2 ^ (↑a).1
+'UnconditionalEncryption.fetch_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.permuting_is_expensive : Superlinear.GuessingIsHard
+'UnconditionalEncryption.permuting_is_expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.exists_pad :
+  ∃ c₀ k G,
+    Complexity.PTime Complexity.enc k ∧
+      (Complexity.UCirc Complexity.enc (fun ℓ κ => (G ℓ).mulVec κ) fun ℓ => c₀ * max ℓ 1) ∧
+        ∀ (ℓ : ℕ),
+          1 ≤ ℓ →
+            (k ℓ).isPowerOfTwo ∧
+              k ℓ ≤ c₀ * ℓ ∧ ∀ (a : UnconditionalEncryption.Str ℓ), a ≠ 0 → 3 * ℓ ≤ hammingNorm (Matrix.vecMul a (G ℓ))
+'UnconditionalEncryption.exists_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.adversary_to_parity {ℓ h : ℕ} {D : UnconditionalEncryption.Design ℓ} (pos : 0 < ℓ)
+  (std : D.protocol.IsStandard h)
+  (resilient : ∀ (a : UnconditionalEncryption.Str ℓ), a ≠ 0 → 3 * ℓ ≤ hammingNorm (Matrix.vecMul a D.G))
+  (E : UnconditionalEncryption.Behavior D) (breaks : 2 / 2 ^ ℓ ≤ E.correlation) :
+  ∃ β r o y z ξ,
+    ℓ * D.protocol.N ≤ 256 * hammingNorm ξ ∧
+      1 / 2 ^ (2 * (D.k * D.protocol.N)) ≤
+        |(unif D.Description).ex fun x => E.guess β r (x, o, y) z * bitSign (ξ ⬝ᵥ D.F x)|
+'UnconditionalEncryption.adversary_to_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Design.parity_to_permutation {ℓ : ℕ} (D : UnconditionalEncryption.Design ℓ)
+  (ξ : D.Cells → Complexity.F2) (j : Fin D.lengths) {g t : ℕ} (shape : (D.layout j).HasShape D.protocol.N g t)
+  (heavy : 4 * (D.k * D.protocol.N) ≤ 2 ^ g * hammingNorm ξ) {e : D.Description → ℝ}
+  (bounded : ∀ (x : D.Description), |e x| ≤ 1) {ε : ℝ} (nonneg : 0 ≤ ε)
+  (correlated : ε + 1 / 2 ^ (t * 2 ^ (D.layout j).w) < |(unif D.Description).ex fun x => e x * bitSign (ξ ⬝ᵥ D.F x)|) :
+  ∃ labels φ,
+    Complexity.HasCirc φ (Complexity.len D.Description) ∧ ε < Superlinear.meanCorrelation labels fun z => e (φ z)
+'UnconditionalEncryption.Design.parity_to_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.adversary_to_predictor {ℓ c₀ n p t : ℕ} {D : UnconditionalEncryption.Design ℓ}
+  {S : UnconditionalEncryption.Scheme ℓ} {j : Fin D.lengths} (std : D.IsStandard c₀ n p) (pos : 0 < ℓ)
+  (I : UnconditionalEncryption.Implementation D S)
+  (shape : (D.layout j).HasShape D.protocol.N (UnconditionalEncryption.extraAddressBits c₀) t)
+  (words : 3 * (D.k * D.protocol.N) ≤ t * 2 ^ (D.layout j).w) (A : UnconditionalEncryption.Strategy S)
+  (breaks : 1 / 2 ^ ℓ ≤ A.advantage) :
+  ∃ labels key challenge,
+    Complexity.HasCirc key S.pkLength ∧
+      UnconditionalEncryption.ReadsOneBit challenge ∧
+        1 / 2 ^ (3 * (D.k * D.protocol.N)) <
+          Superlinear.meanCorrelation labels fun z => (A.answer (key z) challenge).ex bitSign
+'UnconditionalEncryption.adversary_to_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.secure_of_noPredictor {ℓ c₀ n p t : ℕ} {D : UnconditionalEncryption.Design ℓ}
+  {S : UnconditionalEncryption.Scheme ℓ} {j : Fin D.lengths} (std : D.IsStandard c₀ n p) (pos : 0 < ℓ)
+  (I : UnconditionalEncryption.Implementation D S) (short : D.bits ≤ n)
+  (shape : (D.layout j).HasShape D.protocol.N (UnconditionalEncryption.extraAddressBits c₀) t)
+  (words : 3 * (D.k * D.protocol.N) ≤ t * 2 ^ (D.layout j).w) {arity κ : ℕ} {T ε : ℝ}
+  (hard : Superlinear.NoPredictor (max arity 3) t (D.layout j).w κ ε) (weak : ε ≤ 1 / 2 ^ (3 * (D.k * D.protocol.N)))
+  (fits : ∀ (s : ℕ), ↑s ≤ T → s + 2 * n ≤ κ * (t * (D.layout j).w * 2 ^ (D.layout j).w)) :
+  S.Secure T (1 / 2 ^ ℓ) ∧ S.QuantumSecure arity T (1 / 2 ^ ℓ)
+'UnconditionalEncryption.secure_of_noPredictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Scheme.not_secure_of_guess {ℓ s : ℕ} {S : UnconditionalEncryption.Scheme ℓ} (i : Fin ℓ)
+  {f : UnconditionalEncryption.Str S.pkLength × UnconditionalEncryption.Str S.ctLength → Complexity.F2}
+  (circuit : Complexity.HasCirc f s)
+  (right :
+    ∀ (x : UnconditionalEncryption.Str S.genCoins) (m : UnconditionalEncryption.Str ℓ)
+      (y : UnconditionalEncryption.Str S.encCoins), f (S.publicKey x, S.encrypt (S.publicKey x) m y) = m i)
+  {T ε : ℝ} (fits : ↑s ≤ T) (small : ε < 1 / 2) : ¬S.Secure T ε
+'UnconditionalEncryption.Scheme.not_secure_of_guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.quantum_probabilities_sum_to_one {ℓ : ℕ} {S : UnconditionalEncryption.Scheme ℓ} {arity : ℕ}
+  (A : UnconditionalEncryption.QuantumAdversary S arity) (pk : UnconditionalEncryption.Str S.pkLength)
+  (challenge : (Complexity.F2 → UnconditionalEncryption.Str ℓ) → UnconditionalEncryption.Str S.ctLength) :
+  ∑ m, ∑ β, A.prob pk m (challenge m) β = 1
+'UnconditionalEncryption.quantum_probabilities_sum_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.quantum_simulates_boolean {ℓ : ℕ} {S : UnconditionalEncryption.Scheme ℓ}
+  (A : UnconditionalEncryption.BooleanAdversary S) : ∃ Q, Q.size ≤ A.size ∧ Q.advantage = A.advantage
+'UnconditionalEncryption.quantum_simulates_boolean' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.BooleanAdversary.exists_swapped {ℓ : ℕ} {S : UnconditionalEncryption.Scheme ℓ}
+  (A : UnconditionalEncryption.BooleanAdversary S) : ∃ A', A'.size = A.size ∧ A'.advantage = -A.advantage
+'UnconditionalEncryption.BooleanAdversary.exists_swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.QuantumAdversary.exists_swapped {ℓ : ℕ} {S : UnconditionalEncryption.Scheme ℓ} {arity : ℕ}
+  (A : UnconditionalEncryption.QuantumAdversary S arity) : ∃ A', A'.size = A.size ∧ A'.advantage = -A.advantage
+'UnconditionalEncryption.QuantumAdversary.exists_swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.ForLargeRatios.eventually {P : ℕ → ℕ → Prop} (h : UnconditionalEncryption.ForLargeRatios P) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, P n ⌈↑n / Real.logb 2 ↑n⌉₊
+'UnconditionalEncryption.ForLargeRatios.eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.MainTheorem.superlinear (main : UnconditionalEncryption.MainTheorem) :
+  ∃ L ∈ Complexity.NP,
+    ∃ c > 0,
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (s : ℕ),
+          Complexity.InSize Complexity.GateSet.binary (Complexity.atLength L n) s → ↑n * Real.logb 2 ↑n ^ c < ↑s
+'UnconditionalEncryption.MainTheorem.superlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Protocol.alice_reads (P : UnconditionalEncryption.Protocol) {b b' : P.Table} {α : P.AliceCoins}
+  (agree : ∀ (u : P.Row) (j : Fin P.inner.blocks), b (u, j, P.inner.pos (α u) j) = b' (u, j, P.inner.pos (α u) j)) :
+  P.aliceMessage b α = P.aliceMessage b' α ∧ P.aliceSecret b α = P.aliceSecret b' α
+'UnconditionalEncryption.Protocol.alice_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Protocol.bob_reads (P : UnconditionalEncryption.Protocol) {b b' : P.Table} {γ : P.BobCoins}
+  (agree :
+    ∀ (j : Fin P.outer.blocks),
+      UnconditionalEncryption.Protocol.row b (j, P.outer.pos γ j) =
+        UnconditionalEncryption.Protocol.row b' (j, P.outer.pos γ j))
+  (y : P.AliceMessage) : P.bobMessage b y γ = P.bobMessage b' y γ ∧ P.bobKey b y γ = P.bobKey b' y γ
+'UnconditionalEncryption.Protocol.bob_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Protocol.exists_predictor (P : UnconditionalEncryption.Protocol) :
+  ∃ A,
+    (∀ (t : P.Transcript) (b : P.Table), |A t b| ≤ 1) ∧
+      ((unif (P.Table × P.Coins)).ex fun x =>
+          match x with
+          | (b, ω) => A (P.transcript b ω) b * bitSign (P.key b ω)) =
+        1
+'UnconditionalEncryption.Protocol.exists_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Example.not_good : ¬UnconditionalEncryption.Example.system.Good
+'UnconditionalEncryption.Example.not_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.broken_by_circuits : UnconditionalEncryption.BrokenByCircuits
+'UnconditionalEncryption.broken_by_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.exponent_at_most : UnconditionalEncryption.ExponentAtMost
+'UnconditionalEncryption.exponent_at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.reuse_closes_the_gap : UnconditionalEncryption.ReuseClosesTheGap
+'UnconditionalEncryption.reuse_closes_the_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.starting_size : UnconditionalEncryption.StartingSize
+'UnconditionalEncryption.starting_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.broken_by_RAM : UnconditionalEncryption.BrokenByRAM
+'UnconditionalEncryption.broken_by_RAM' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Protocol.eveKey_eq (P : UnconditionalEncryption.Protocol) (b : P.Table) (α : P.AliceCoins)
+  (γ : P.BobCoins) :
+  P.eveKey b (P.aliceMessage b α) (P.bobMessage b (P.aliceMessage b α) γ) = P.bobKey b (P.aliceMessage b α) γ
+'UnconditionalEncryption.Protocol.eveKey_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Implementation.le_gates_enc {ℓ h : ℕ} {D : UnconditionalEncryption.Design ℓ}
+  {S : UnconditionalEncryption.Scheme ℓ} (I : UnconditionalEncryption.Implementation D S)
+  (std : D.protocol.IsStandard h) (sparse : 5 ≤ h) (j : Fin D.lengths)
+  {E : Complexity.Netlist (Fin S.pkLength ⊕ Fin ℓ ⊕ Fin S.encCoins) (Fin S.ctLength)}
+  (computes :
+    ∀ (x : UnconditionalEncryption.Str S.genCoins) (m : Fin ℓ → Complexity.F2) (y : Fin S.encCoins → Complexity.F2),
+      E.run (Sum.elim (S.publicKey x) (Sum.elim m y)) = S.encrypt (S.publicKey x) m y) :
+  D.k * D.protocol.N * ((D.layout j).perCell * (D.layout j).w) ≤ 2048 * UnconditionalEncryption.gates E
+'UnconditionalEncryption.Implementation.le_gates_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.RAM.attack_prints {ℓ X : ℕ} {D : UnconditionalEncryption.Design ℓ}
+  {pad : Complexity.Netlist (Fin D.k) (Fin ℓ)} (computes : ∀ (κ : Fin D.k → Complexity.F2), pad.run κ = D.G.mulVec κ)
+  (pos : 0 < X) (small : D.DimensionsAtMost X) (pk : D.PublicKey) (c : D.Ciphertext) :
+  UnconditionalEncryption.RAM.attack.Prints (D.input pad pk c) 0
+    (UnconditionalEncryption.words (D.decryptFromTables (D.expand pk) c))
+    (D.k * D.protocol.N * (D.cellCost + 1) +
+      (D.k * (UnconditionalEncryption.RAM.keyBit.limits.length * X ^ 6 + 1) +
+        (UnconditionalEncryption.gates pad * 1 + ℓ * (D.lengths + 1))))
+'UnconditionalEncryption.RAM.attack_prints' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Design.IsStandard.exists_padCircuit {ℓ c₀ n p : ℕ} {D : UnconditionalEncryption.Design ℓ}
+  (std : D.IsStandard c₀ n p) :
+  ∃ pad, UnconditionalEncryption.gates pad ≤ c₀ * ℓ ∧ ∀ (κ : Fin D.k → Complexity.F2), pad.run κ = D.G.mulVec κ
+'UnconditionalEncryption.Design.IsStandard.exists_padCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.words_message {ℓ : ℕ} (m : UnconditionalEncryption.Str ℓ) :
+  UnconditionalEncryption.words m = List.ofFn fun i => ZMod.val (m i)
+'UnconditionalEncryption.words_message' depends on axioms: [propext, Quot.sound]
+UnconditionalEncryption.channels_add_no_power : UnconditionalEncryption.ChannelsAddNoPower
+'UnconditionalEncryption.channels_add_no_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.channels_simulate_unitaries {ℓ k : ℕ} {S : UnconditionalEncryption.Scheme ℓ}
+  (Q : UnconditionalEncryption.QuantumAdversary S k) : ∃ A, A.size = Q.size ∧ A.advantage = Q.advantage
+'UnconditionalEncryption.channels_simulate_unitaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.wires_add_no_power : UnconditionalEncryption.WiresAddNoPower
+'UnconditionalEncryption.wires_add_no_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.main_theorem_for_wires :
+  ∃ c > 0,
+    ∃ S,
+      Complexity.PolyTime S ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          (S n).size ≤ n ∧
+            (S n).PerfectlyCorrect ∧ (S n).WiredSecure (↑n * Real.logb 2 ↑n ^ c) (2 ^ (-(↑n / Real.logb 2 ↑n)))
+'UnconditionalEncryption.main_theorem_for_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.tradeoff_for_wires :
+  ∃ c > 0,
+    ∃ S,
+      (Complexity.PolyTime fun a => S a.1 a.2) ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (ℓ : ℕ),
+            ↑n / Real.logb 2 ↑n ≤ ↑ℓ →
+              ↑ℓ ≤ c * ↑n →
+                (S n ℓ).size ≤ n ∧
+                  (S n ℓ).PerfectlyCorrect ∧
+                    (S n ℓ).Secure ((↑n / ↑ℓ) ^ c * ↑n) (1 / 2 ^ ℓ) ∧
+                      (S n ℓ).WiredSecure ((↑n / ↑ℓ) ^ c * ↑n) (1 / 2 ^ ℓ)
+'UnconditionalEncryption.tradeoff_for_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.WiredAdversary.exists_channels {ℓ : ℕ} {S : UnconditionalEncryption.Scheme ℓ}
+  (A : UnconditionalEncryption.WiredAdversary S) :
+  ∃ B,
+    B.size = A.size ∧
+      ∀ (pk : UnconditionalEncryption.Str S.pkLength) (m : Complexity.F2 → UnconditionalEncryption.Str ℓ)
+        (c : UnconditionalEncryption.Str S.ctLength) (β : Complexity.F2), B.prob pk m c β = A.prob pk m c β
+'UnconditionalEncryption.WiredAdversary.exists_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.wires_simulate_boolean {ℓ : ℕ} {S : UnconditionalEncryption.Scheme ℓ}
+  (A : UnconditionalEncryption.BooleanAdversary S) : ∃ Q, Q.size = A.size ∧ Q.advantage = A.advantage
+'UnconditionalEncryption.wires_simulate_boolean' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Design.decrypt_encrypt {ℓ : ℕ} (D : UnconditionalEncryption.Design ℓ) (x : D.GenCoins)
+  (m : UnconditionalEncryption.Str ℓ) (γ : D.EncCoins) : D.decrypt (D.secretKey x) (D.encrypt (D.publicKey x) m γ) = m
+'UnconditionalEncryption.Design.decrypt_encrypt' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnconditionalEncryption.Implementation.perfectlyCorrect {ℓ : ℕ} {D : UnconditionalEncryption.Design ℓ}
+  {S : UnconditionalEncryption.Scheme ℓ} (I : UnconditionalEncryption.Implementation D S) : S.PerfectlyCorrect
+'UnconditionalEncryption.Implementation.perfectlyCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Superlinear.guessing_is_hard : Superlinear.GuessingIsHard
+'Superlinear.guessing_is_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
