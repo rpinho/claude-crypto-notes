@@ -1,0 +1,12 @@
+{
+  "note": "000006-faest",
+  "overall_verdict": "ASSUMPTION_HEAVY_BUT_DISCLOSED",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "All 519 advertised core propositions typechecked, establishing conditional security bounds and correctness results in specified formal models. The separate Rust correspondence project was inspected but could not be built.",
+  "key_assumptions": "Concrete security estimates rely on assumed AES advantages. The main fixed-hash MPC reduction and random-oracle single-signer bounds lack a general composition theorem, a limitation the authors explicitly disclose.",
+  "surviving_gaps": [
+    "The mixed quantum security table implies additive allowances of 2^64 presignatures and 2^28 ordinary signatures (2^27 for the ideal-value variant), whereas the Lean theorems require at most 2^64 combined calls."
+  ],
+  "headline_for_x": "FAEST's 519 core Lean propositions check out, with major assumptions openly disclosed and one genuine overstatement in the quantum query-budget table.",
+  "elapsed_sec": 801.9
+}

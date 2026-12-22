@@ -1,0 +1,10 @@
+{
+  "note": "000178-graph-isomorphism-n-log-n",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean proves conditional deterministic Turing-machine bounds of n^O(log n) for general graph isomorphism and n^O(log d) for bounded-degree graphs. The bounded-degree graph algorithm derives its degree parameter directly from the input.",
+  "key_assumptions": "The proofs explicitly assume three published consequences of finite simple group classification: Schreier, Cameron, and Grohe\u2013Neuen\u2013Schweitzer, with two required per headline theorem. The restricted-string formalization requires d as input, a disclosed difference from the paper's algorithm.",
+  "surviving_gaps": [],
+  "headline_for_x": "All 209 Lean modules compiled cleanly, and both headline graph-isomorphism bounds survived scrutiny, conditional on explicitly disclosed group-theoretic results.",
+  "elapsed_sec": 699.4
+}

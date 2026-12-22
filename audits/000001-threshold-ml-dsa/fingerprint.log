@@ -1,0 +1,43 @@
+3.12.13 (main, Jun 23 2026, 15:44:24) [Clang 22.1.3 ]
+Stored verdict PASS stored digest 79dec42b1f900b2b
+Names in stored paths 185 includes note 000002? False
+Work tree 783c6291328c6871
+Named inputs hashed 105408
+results/mutants-chained-44-c.txt holds
+results/mutants-chained-44-caller.txt holds
+results/mutants-chained-44-checks.txt holds
+results/mutants-chained-44-coordinator.txt holds
+results/mutants-chained-44-rust.txt holds
+results/mutants-chained-65-c.txt holds
+results/mutants-chained-65-caller.txt holds
+results/mutants-chained-65-checks.txt holds
+results/mutants-chained-65-coordinator.txt holds
+results/mutants-chained-65-rust.txt holds
+results/mutants-machine-bridge.txt holds
+results/mutants-machine-chained-44.txt holds
+results/mutants-machine-chained-65.txt holds
+results/mutants-machine-erasure.txt holds
+results/mutants-machine-findings.txt holds
+results/mutants-machine-planted.txt holds
+results/mutants-machine-quorum-65.txt holds
+results/mutants-machine-quorum-87.txt holds
+results/mutants-machine-shared.txt holds
+results/mutants-quorum-65-batch.txt holds
+results/mutants-quorum-65-c.txt holds
+results/mutants-quorum-65-caller.txt holds
+results/mutants-quorum-65-checks.txt holds
+results/mutants-quorum-65-coordinator.txt holds
+results/mutants-quorum-65-phase.txt holds
+results/mutants-quorum-65-rust.txt holds
+results/mutants-quorum-87-batch.txt holds
+results/mutants-quorum-87-c.txt holds
+results/mutants-quorum-87-caller.txt holds
+results/mutants-quorum-87-checks.txt holds
+results/mutants-quorum-87-coordinator.txt holds
+results/mutants-quorum-87-phase.txt holds
+results/mutants-quorum-87-rust.txt holds
+results/vectors-aarch64.txt holds
+results/vectors-x86_64.txt holds
+results/check-full.txt was made from other files (. ../000007-verified-ml-dsa/lean/shared ../000010-single-framework/lean/Base/Dist.lean ../000010-single-framework/lean/Base/Prog.lean ../000015-processor-model/lean/Isa ../000015-processor-model/lean/tools ../000015-processor-model/test/a64 ../000015-processor-model/test/x86 ../000015-processor-model/test/include ../000015-processor-model/test/run.sh ../000014-standards/lean/lakefile.toml ../000014-standards/lean/lake-manifest.json ../000014-standards/lean/lean-toolchain ../000015-processor-model/lean/lakefile.toml ../000015-processor-model/lean/lake-manifest.json ../000015-processor-model/lean/lean-toolchain ../000014-standards/lean/Standards/Basic.lean ../000014-standards/lean/Standards/Basic/Lemmas.lean ../000014-standards/lean/Standards/Fips180.lean ../000014-standards/lean/Standards/Fips180/Lemmas.lean ../000014-standards/lean/Standards/Fips202.lean ../000014-standards/lean/Standards/Fips202/Lemmas.lean ../000014-standards/lean/Standards/Fips203.lean ../000014-standards/lean/Standards/Fips203/Lemmas.lean ../000014-standards/lean/Standards/Pseudocode.lean ../000014-standards/lean/Standards/Pseudocode/Lemmas.lean ../000014-standards/lean/Standards/Rfc2104.lean ../000014-standards/lean/Standards/Rfc2104/Lemmas.lean ../000014-standards/lean/Standards/Rfc9861.lean ../000014-standards/lean/Standards/Rfc9861/Lemmas.lean ../000014-standards/lean/Standards/Fips204.lean ../000014-standards/lean/Standards/Sp800185.lean ../000014-standards/lean/Standards/X690.lean ../000014-standards/lean/Standards/Basic/Lsb.lean ../000014-standards/lean/Standards/Basic/Recompile.lean ../000014-standards/lean/Standards/Fips180/Fast.lean ../000014-standards/lean/Standards/Fips202/Fast.lean ../000014-standards/lean/Standards/Fips202/Functions.lean ../000014-standards/lean/Standards/Fips203/Kernel.lean ../000014-standards/lean/Standards/Fips204/Lemmas/Bits.lean ../000014-standards/lean/Standards/Fips204/Lemmas/Encoding.lean ../000014-standards/lean/Standards/Fips204/Lemmas/Hints.lean ../000014-standards/lean/Standards/Fips204/Lemmas/NTT.lean ../000014-standards/lean/Standards/Fips204/Lemmas/Norm.lean ../000014-standards/lean/Standards/Fips204/Lemmas/Packing.lean ../000014-standards/lean/Forms/Keccak.lean ../000014-standards/lean/Forms/KeccakLanes.lean ../000014-standards/lean/Forms/ListForm.lean ../000014-standards/lean/Forms/MlDsa.lean ../000014-standards/lean/Forms/MlDsaLoops.lean ../000014-standards/lean/Forms/MlDsaMod.lean ../000014-standards/lean/Forms/MlKem.lean ../000014-standards/lean/Forms/TurboShake.lean specs/aggregate-inner-proof.md specs/aggregate-pinned-values.md specs/aggregate-proof-system.md specs/all-live.md specs/certificate-relay.md specs/commonware-interface.md specs/definitions.md specs/enrolled-pads.md specs/exact-circuit.md specs/exact-robust.md specs/extractable-digest.md specs/flurry.md specs/frazil-large.md specs/frazil.md specs/frazil-robust.md specs/freshet-bytes.md specs/freshet.md specs/generic-fhe.md specs/glaze-centred.md specs/glaze-groups.md specs/glaze-helped-ahead.md specs/glaze-helped-dealt.md specs/glaze-helped.md specs/glaze-joined-forms.md specs/glaze-joined.md specs/glaze-keygen.md specs/glaze-lasting-levers.md specs/glaze-lasting.md specs/glaze-lasting-samples.md specs/glaze.md specs/glaze-pooled-engine.md specs/glaze-pooled-pick.md specs/glaze-pooled-proof.md specs/glaze-sized-forms.md specs/glaze-sized.md specs/glaze-squares.md specs/glaze-tossed.md specs/graupel-keygen.md specs/graupel.md specs/group-key.md specs/gyre-async-bytes.md specs/gyre-async.md specs/gyre-helped.md specs/gyre.md specs/key-files.md specs/large-engine.md specs/mldsa-interface.md specs/moraine-flat.md specs/moraine-flat-registered.md specs/moraine-tree.md specs/moraine-two-layer.md specs/moulin-block.md specs/moulin-helped-bytes.md specs/moulin-helped.md specs/moulin-lighter-layer.md specs/moulin-majority-ahead.md specs/moulin-majority-bytes.md specs/moulin-majority.md specs/moulin-majority-three-rounds.md specs/moulin-on-coverings.md specs/moulin-packed.md specs/moulin-quorum.md specs/moulin-signing.md specs/moulin-tracked.md specs/moulin-unaided-engine.md specs/moulin-unaided.md specs/moulin-unaided-three-rounds.md specs/nilas.md specs/nilas-root.md specs/nunatak-cores.md specs/nunatak.md specs/nunatak-ot.md specs/nunatak-stateless.md specs/ogive.md specs/outside-tables.md specs/own-key-timelock.md specs/pingo.md specs/pingo-robust.md specs/pq-links.md specs/proved-lists.md specs/quorum-lock.md specs/range-keys.md specs/README.md specs/rime-capped-any.md specs/rime-capped-levers.md specs/rime-capped.md specs/rime-clear.md specs/rime-earned.md specs/rime.md specs/rime-one-round-plain.md specs/rime-shaped.md specs/rime-variants.md specs/rime-wider.md specs/seed-engine.md specs/serac.md specs/side-signer.md specs/signs-on-lines.md specs/simplex-lists.md specs/simplex-prepared.md specs/simplex-seeded.md specs/simplex-terms.md specs/stored-value.md specs/two-layer-variants.md specs/unregistered-keys.md specs/varve-keys.md specs/varve.md specs/whiteout-helped.md specs/whiteout.md specs/yedoma.md proofs/glaze-lean.md code/rime/src/single_use.md code/rime-earned/src/single_use.md !lean/run/aggregate-forms*.last !lean/run/aggregate-kernel*.last !lean/run/aggregate-lists-run*.last !lean/run/aggregate-regist*.last !lean/run/aggregate-sample*.last !lean/ties/test/*.last !lean/run/mutants/*.last !*/runs/mutants.txt !*/runs/test-mutants* !code/common/ct/runs/*.out !code/calc/methods/_tie_premises.txt !code/calc/*.out !lean/run/index/claims.tsv !map/* !mutants.toml !mutants-survivors.txt !machine/*/results-*.txt !machine/*/times-*.txt !machine/survivors.txt !code/tools/mutants-survived.tsv)
+COUNT 36 records
+exit 1

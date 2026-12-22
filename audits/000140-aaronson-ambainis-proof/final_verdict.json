@@ -1,0 +1,12 @@
+{
+  "note": "000140-aaronson-ambainis-proof",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean proves the Aaronson\u2013Ambainis conjecture with an explicit exponent of 14 and establishes that a deterministic classical algorithm using O(T\u2075) queries can approximate a T-query quantum algorithm's acceptance probability within 1% on at least 99% of uniformly random inputs. All 29 exported theorems passed kernel replay using only standard Lean axioms.",
+  "key_assumptions": "The simulation concerns average-case decision problems under uniform inputs, with generalizations to independent finite coordinates. It bounds query complexity without guaranteeing efficient runtime.",
+  "surviving_gaps": [
+    "The Lean README describes the arbitrary-measure version of Proposition 9.3 as guaranteeing positive probability, although its hypotheses guarantee only positive outer measure. A Lean-verified counterexample establishes that the relevant events can be nonmeasurable. This documentation gap does not affect the main conjecture or simulation theorem."
+  ],
+  "headline_for_x": "The Aaronson\u2013Ambainis conjecture survives independent Lean kernel replay, including the O(T\u2075) classical simulation bound, with one minor measure-theory wording issue and no broken formal theorems.",
+  "elapsed_sec": 717.6
+}

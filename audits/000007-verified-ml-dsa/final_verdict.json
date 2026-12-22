@@ -1,0 +1,12 @@
+{
+  "note": "000007-verified-ml-dsa",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean verifies conditional signature correctness, quantitative failure bounds, classical and quantum forgery reductions, and processor-model guarantees for six concrete binaries across all three ML-DSA parameter sets. All 372 exported statements passed validation using only standard Lean axioms.",
+  "key_assumptions": "Security depends on MLWE, SelfTargetMSIS and, for strong unforgeability, MSIS hardness, alongside idealized hash oracles and assumptions about reduction costs. Implementation guarantees depend on the specified processor, timing and calling-environment models.",
+  "surviving_gaps": [
+    "Both stored check-one.txt and check-full.txt records contain a source digest that fails the repository's own comparison against the audited revision. The note does not disclose this provenance mismatch, limiting reliance on those historical checks without undermining the independently validated Lean proofs."
+  ],
+  "headline_for_x": "Anthropic's ML-DSA verification delivers 372 independently checked Lean results across six binaries, with explicit conditional security guarantees and one genuine bookkeeping flaw in the archived verification logs.",
+  "elapsed_sec": 1419.4
+}

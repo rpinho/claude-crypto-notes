@@ -1,0 +1,10 @@
+{
+  "note": "000152-tight-krw-conjecture-false",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean unconditionally refutes tight KRW for both formula depth and log size separately. For every \u03b5 > 0 and infinitely many m, a single nonconstant total inner function on 2^m bits makes composition with every m-bit outer function increase the chosen complexity measure by at most \u03b5m.",
+  "key_assumptions": "The main refutation uses only standard Lean axioms and requires no unproven cryptographic hardness assumption. Its witnesses are nonexplicit and guaranteed only infinitely often, while the broader logarithmic-loss result for total functions establishes a conditional complexity-class collapse.",
+  "surviving_gaps": [],
+  "headline_for_x": "Lean verifies an unconditional refutation of tight KRW: one carefully chosen total inner function makes every outer function nearly free, even the hardest ones.",
+  "elapsed_sec": 760.5
+}

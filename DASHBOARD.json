@@ -1,0 +1,99 @@
+{
+  "updated_at": "2026-12-22T21:53:54Z",
+  "results": [
+    {
+      "note": "000011-bitcoin-upgrade",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "All 21 advertised propositions typechecked, and Lean's kernel replayed all 76 local modules. The proofs establish conditional contract payout guarantees, signature-sharing reductions, finite many-key security bounds, byte-level correspondence with an oracle model, and decisional second-preimage results.",
+      "key_assumptions": "The results rely on idealized cryptographic primitives, specified security games, and contract timing and relay assumptions. The authors explicitly disclose missing formal connections between proof components and the limits of extrapolating to real Bitcoin deployments.",
+      "surviving_gaps": [
+        "The general contract theorem preserves a payout floor for every admissible run after disabling, but its premises permit protocols with zero such runs. Continued executability is not established.",
+        "The exact one-key-call-per-request wording overstates the formal bound. Invalid descriptions can trigger zero key calls.",
+        "The test-vector parser silently discards an odd trailing hex digit. All shipped vectors are unaffected."
+      ],
+      "headline_for_x": "Anthropic's Bitcoin upgrade cleared all 21 Lean claims and kernel replay across 76 modules, with one important nuance: preserving payouts in every admissible run doesn't prove the contract can still execute.",
+      "elapsed_sec": 833.5
+    },
+    {
+      "note": "000012-pq-zcash",
+      "overall_verdict": "ASSUMPTION_HEAVY_BUT_DISCLOSED",
+      "lean_status": "NOT_BUILT",
+      "what_is_actually_proven": "Lean establishes conditional ledger and validator properties, cryptographic component lemmas, and a modeled 2^111 classical query bound. The audit successfully typechecked 257 of the note's 9,659 Lean files, leaving full-corpus verification outstanding.",
+      "key_assumptions": "The design assumes recursive witness extraction without a quantified reduction, lattice hardness, idealized oracles, and specified collision and circuit conditions. Several security games remain paper arguments, and end-to-end quantum security remains open.",
+      "surviving_gaps": [
+        "The archived full-check PASS and timing-check INCOMPLETE records both have input digests that differ from the audited checkout. This previously unspecified reproducibility issue prevents either archive from certifying the current revision, though it establishes no mathematical error."
+      ],
+      "headline_for_x": "Anthropic's post-quantum Zcash work delivers extensive conditional Lean proofs, but end-to-end quantum security remains open and the archived full-check PASS cannot be tied to the audited revision.",
+      "elapsed_sec": 1166.1
+    },
+    {
+      "note": "000007-verified-ml-dsa",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean verifies conditional signature correctness, quantitative failure bounds, classical and quantum forgery reductions, and processor-model guarantees for six concrete binaries across all three ML-DSA parameter sets. All 372 exported statements passed validation using only standard Lean axioms.",
+      "key_assumptions": "Security depends on MLWE, SelfTargetMSIS and, for strong unforgeability, MSIS hardness, alongside idealized hash oracles and assumptions about reduction costs. Implementation guarantees depend on the specified processor, timing and calling-environment models.",
+      "surviving_gaps": [
+        "Both stored check-one.txt and check-full.txt records contain a source digest that fails the repository's own comparison against the audited revision. The note does not disclose this provenance mismatch, limiting reliance on those historical checks without undermining the independently validated Lean proofs."
+      ],
+      "headline_for_x": "Anthropic's ML-DSA verification delivers 372 independently checked Lean results across six binaries, with explicit conditional security guarantees and one genuine bookkeeping flaw in the archived verification logs.",
+      "elapsed_sec": 1419.4
+    },
+    {
+      "note": "000001-threshold-ml-dsa",
+      "overall_verdict": "GENUINE_UNDISCLOSED_GAP",
+      "lean_status": "NOT_BUILT",
+      "what_is_actually_proven": "Lean formalizes conditional security reductions, bounded FIPS 204 correctness, and supporting protocol properties. Independent replay confirmed 83 selected declarations using only standard Lean axioms, but did not cover the entire release.",
+      "key_assumptions": "Security depends on assumed cryptographic hardness, idealized oracle and communication models, and explicitly restricted adversarial games. The authors disclose these limitations, including unpriced reduction work and the absence of a signing success-rate guarantee.",
+      "surviving_gaps": [
+        "The published check-full PASS record fails the repository's own fingerprint comparison against the audited revision, leaving the release-wide verification claim without matching reproducibility evidence. This does not establish a false theorem or cryptographic flaw."
+      ],
+      "headline_for_x": "Anthropic\u2019s threshold ML-DSA formalization passed substantial independent spot checks, but its published full-verification record fails its own reproducibility check.",
+      "elapsed_sec": 1147.4
+    },
+    {
+      "note": "000140-aaronson-ambainis-proof",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean proves the Aaronson\u2013Ambainis conjecture with an explicit exponent of 14 and establishes that a deterministic classical algorithm using O(T\u2075) queries can approximate a T-query quantum algorithm's acceptance probability within 1% on at least 99% of uniformly random inputs. All 29 exported theorems passed kernel replay using only standard Lean axioms.",
+      "key_assumptions": "The simulation concerns average-case decision problems under uniform inputs, with generalizations to independent finite coordinates. It bounds query complexity without guaranteeing efficient runtime.",
+      "surviving_gaps": [
+        "The Lean README describes the arbitrary-measure version of Proposition 9.3 as guaranteeing positive probability, although its hypotheses guarantee only positive outer measure. A Lean-verified counterexample establishes that the relevant events can be nonmeasurable. This documentation gap does not affect the main conjecture or simulation theorem."
+      ],
+      "headline_for_x": "The Aaronson\u2013Ambainis conjecture survives independent Lean kernel replay, including the O(T\u2075) classical simulation bound, with one minor measure-theory wording issue and no broken formal theorems.",
+      "elapsed_sec": 717.6
+    },
+    {
+      "note": "000006-faest",
+      "overall_verdict": "ASSUMPTION_HEAVY_BUT_DISCLOSED",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "All 519 advertised core propositions typechecked, establishing conditional security bounds and correctness results in specified formal models. The separate Rust correspondence project was inspected but could not be built.",
+      "key_assumptions": "Concrete security estimates rely on assumed AES advantages. The main fixed-hash MPC reduction and random-oracle single-signer bounds lack a general composition theorem, a limitation the authors explicitly disclose.",
+      "surviving_gaps": [
+        "The mixed quantum security table implies additive allowances of 2^64 presignatures and 2^28 ordinary signatures (2^27 for the ideal-value variant), whereas the Lean theorems require at most 2^64 combined calls."
+      ],
+      "headline_for_x": "FAEST's 519 core Lean propositions check out, with major assumptions openly disclosed and one genuine overstatement in the quantum query-budget table.",
+      "elapsed_sec": 801.9
+    },
+    {
+      "note": "000178-graph-isomorphism-n-log-n",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean proves conditional deterministic Turing-machine bounds of n^O(log n) for general graph isomorphism and n^O(log d) for bounded-degree graphs. The bounded-degree graph algorithm derives its degree parameter directly from the input.",
+      "key_assumptions": "The proofs explicitly assume three published consequences of finite simple group classification: Schreier, Cameron, and Grohe\u2013Neuen\u2013Schweitzer, with two required per headline theorem. The restricted-string formalization requires d as input, a disclosed difference from the paper's algorithm.",
+      "surviving_gaps": [],
+      "headline_for_x": "All 209 Lean modules compiled cleanly, and both headline graph-isomorphism bounds survived scrutiny, conditional on explicitly disclosed group-theoretic results.",
+      "elapsed_sec": 699.4
+    },
+    {
+      "note": "000152-tight-krw-conjecture-false",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean unconditionally refutes tight KRW for both formula depth and log size separately. For every \u03b5 > 0 and infinitely many m, a single nonconstant total inner function on 2^m bits makes composition with every m-bit outer function increase the chosen complexity measure by at most \u03b5m.",
+      "key_assumptions": "The main refutation uses only standard Lean axioms and requires no unproven cryptographic hardness assumption. Its witnesses are nonexplicit and guaranteed only infinitely often, while the broader logarithmic-loss result for total functions establishes a conditional complexity-class collapse.",
+      "surviving_gaps": [],
+      "headline_for_x": "Lean verifies an unconditional refutation of tight KRW: one carefully chosen total inner function makes every outer function nearly free, even the hardest ones.",
+      "elapsed_sec": 760.5
+    }
+  ]
+}

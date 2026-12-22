@@ -1,0 +1,14 @@
+{
+  "note": "000011-bitcoin-upgrade",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "All 21 advertised propositions typechecked, and Lean's kernel replayed all 76 local modules. The proofs establish conditional contract payout guarantees, signature-sharing reductions, finite many-key security bounds, byte-level correspondence with an oracle model, and decisional second-preimage results.",
+  "key_assumptions": "The results rely on idealized cryptographic primitives, specified security games, and contract timing and relay assumptions. The authors explicitly disclose missing formal connections between proof components and the limits of extrapolating to real Bitcoin deployments.",
+  "surviving_gaps": [
+    "The general contract theorem preserves a payout floor for every admissible run after disabling, but its premises permit protocols with zero such runs. Continued executability is not established.",
+    "The exact one-key-call-per-request wording overstates the formal bound. Invalid descriptions can trigger zero key calls.",
+    "The test-vector parser silently discards an odd trailing hex digit. All shipped vectors are unaffected."
+  ],
+  "headline_for_x": "Anthropic's Bitcoin upgrade cleared all 21 Lean claims and kernel replay across 76 modules, with one important nuance: preserving payouts in every admissible run doesn't prove the contract can still execute.",
+  "elapsed_sec": 833.5
+}

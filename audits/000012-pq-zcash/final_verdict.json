@@ -1,0 +1,12 @@
+{
+  "note": "000012-pq-zcash",
+  "overall_verdict": "ASSUMPTION_HEAVY_BUT_DISCLOSED",
+  "lean_status": "NOT_BUILT",
+  "what_is_actually_proven": "Lean establishes conditional ledger and validator properties, cryptographic component lemmas, and a modeled 2^111 classical query bound. The audit successfully typechecked 257 of the note's 9,659 Lean files, leaving full-corpus verification outstanding.",
+  "key_assumptions": "The design assumes recursive witness extraction without a quantified reduction, lattice hardness, idealized oracles, and specified collision and circuit conditions. Several security games remain paper arguments, and end-to-end quantum security remains open.",
+  "surviving_gaps": [
+    "The archived full-check PASS and timing-check INCOMPLETE records both have input digests that differ from the audited checkout. This previously unspecified reproducibility issue prevents either archive from certifying the current revision, though it establishes no mathematical error."
+  ],
+  "headline_for_x": "Anthropic's post-quantum Zcash work delivers extensive conditional Lean proofs, but end-to-end quantum security remains open and the archived full-check PASS cannot be tied to the audited revision.",
+  "elapsed_sec": 1166.1
+}

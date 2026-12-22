@@ -1,0 +1,12 @@
+{
+  "note": "000001-threshold-ml-dsa",
+  "overall_verdict": "GENUINE_UNDISCLOSED_GAP",
+  "lean_status": "NOT_BUILT",
+  "what_is_actually_proven": "Lean formalizes conditional security reductions, bounded FIPS 204 correctness, and supporting protocol properties. Independent replay confirmed 83 selected declarations using only standard Lean axioms, but did not cover the entire release.",
+  "key_assumptions": "Security depends on assumed cryptographic hardness, idealized oracle and communication models, and explicitly restricted adversarial games. The authors disclose these limitations, including unpriced reduction work and the absence of a signing success-rate guarantee.",
+  "surviving_gaps": [
+    "The published check-full PASS record fails the repository's own fingerprint comparison against the audited revision, leaving the release-wide verification claim without matching reproducibility evidence. This does not establish a false theorem or cryptographic flaw."
+  ],
+  "headline_for_x": "Anthropic\u2019s threshold ML-DSA formalization passed substantial independent spot checks, but its published full-verification record fails its own reproducibility check.",
+  "elapsed_sec": 1147.4
+}
