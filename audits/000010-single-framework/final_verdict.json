@@ -1,0 +1,12 @@
+{
+  "note": "000010-single-framework",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean proves that the probability of a tested event in the real protocol is bounded by its probability in the simulated ideal system plus the stated error, and that these guarantees compose. Separate theorems establish session completion under explicit network and delivery-budget conditions.",
+  "key_assumptions": "The results depend on specified resource interfaces, honest-party policy conditions and applicable execution budgets. Operational security additionally requires an efficient simulator and a security bound for the underlying game.",
+  "surviving_gaps": [
+    "SOUNDNESS.md line 158 incorrectly describes programs as finite trees. Lean permits infinitely branching well-founded trees with no uniform depth bound, although this documentation error does not invalidate the checked theorems."
+  ],
+  "headline_for_x": "All 383 registered security theorems passed Lean verification under standard axioms, with one confirmed documentation error and no demonstrated flaw in the core security proofs.",
+  "elapsed_sec": 898.6
+}

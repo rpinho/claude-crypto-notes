@@ -1,0 +1,10 @@
+{
+  "note": "000013-pq-vrf",
+  "overall_verdict": "ASSUMPTION_HEAVY_BUT_DISCLOSED",
+  "lean_status": "NOT_BUILT",
+  "what_is_actually_proven": "Lean establishes conditional security bounds for several post-quantum VRF designs and connects selected mathematical specifications to translated portable Rust under stated conditions. Independent Lean verification was partial.",
+  "key_assumptions": "Security depends on idealized cryptographic primitives, computational hardness assumptions, and design-specific premises. Concrete hash instantiation, implementation termination, translation correctness, and some quantum security bounds remain conditional or outside the formal guarantees.",
+  "surviving_gaps": [],
+  "headline_for_x": "Anthropic\u2019s post-quantum VRF work delivers substantial formal verification with openly disclosed assumptions, and the audit found no surviving undisclosed cryptographic gap.",
+  "elapsed_sec": 1298.2
+}

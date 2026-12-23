@@ -1,0 +1,232 @@
++ lake env lean <audit_root>/megaswarm_wave2_applied/000004-fast-frodokem/results/FrodoAsmAxioms.lean
+'FrodoAsm.Solution.X86.FRODO_SAMPLE_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SAMPLE_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_AESNI_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_AESNI_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VAES_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VAES_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VL_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VL_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VNNI_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VNNI_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_WINO_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_WINO_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_AESNI_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_AESNI_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VAES_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VAES_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VL_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VL_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VNNI_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VNNI_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_WINO_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_WINO_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_AVX2_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_AVX2_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_VL_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_VL_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_VNNI_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_VNNI_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_AVX2_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_AVX2_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_VL_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_VL_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_VNNI_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_VNNI_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS4_AVX2_SUBROUTINE_CORRECT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS4_AVX2_SUBROUTINE_SAFE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS4_VL_SUBROUTINE_CORRECT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS4_VL_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS8_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS8_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SPONGE2_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SPONGE2_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X1_SCALAR_SUBROUTINE_CORRECT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X1_SCALAR_SUBROUTINE_SAFE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X2_AVX2_SUBROUTINE_CORRECT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X2_AVX2_SUBROUTINE_SAFE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X1_AVX512_SUBROUTINE_CORRECT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X1_AVX512_SUBROUTINE_SAFE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SAMPLE_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SAMPLE_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_AS_DOT_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_AS_DOT_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_AS_MLA_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_AS_MLA_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_PREP_DOT_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_PREP_DOT_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_PREP_MLA_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_PREP_MLA_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_AS_DOT_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_AS_DOT_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_AS_MLA_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_AS_MLA_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_SA_DOT_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_SA_DOT_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_SA_MLA_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_SA_MLA_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SA_DOT_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SA_DOT_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SA_MLA_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SA_MLA_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE2_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE2_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE3_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE3_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE4_SUBROUTINE_CORRECT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE4_SUBROUTINE_SAFE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.SHA3_KECCAK_F1600_X1_SCALAR_SUBROUTINE_CORRECT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.Arm.SHA3_KECCAK_F1600_X1_SCALAR_SUBROUTINE_SAFE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.Arm.SHA3_KECCAK_F1600_X1_SHA3_SUBROUTINE_CORRECT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.Arm.SHA3_KECCAK_F1600_X1_SHA3_SUBROUTINE_SAFE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SAMPLE_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_AESNI_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VAES_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VL_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VNNI_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_WINO_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_AESNI_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VAES_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VL_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VNNI_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_WINO_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_AVX2_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_VL_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_VNNI_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_AVX2_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_VL_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_VNNI_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS4_AVX2_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS4_VL_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS8_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SPONGE2_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X1_AVX512_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X1_SCALAR_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X2_AVX2_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SAMPLE_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_PREP_DOT_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_PREP_MLA_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SA_DOT_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SA_MLA_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_AS_DOT_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_AS_MLA_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_AS_DOT_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_AS_MLA_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_SA_DOT_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_SA_MLA_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE2_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE3_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE4_SUBROUTINE_CONTRACT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.SHA3_KECCAK_F1600_X1_SCALAR_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.Arm.SHA3_KECCAK_F1600_X1_SHA3_SUBROUTINE_CONTRACT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.Verus.CIPHER' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Verus.KECCAK_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SAMPLE_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_AESNI_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VAES_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VL_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_VNNI_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_AS_WINO_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_AESNI_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VAES_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VL_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_VNNI_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_AES_SA_WINO_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_AVX2_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_VL_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_AS_VNNI_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_AVX2_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_VL_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_ROWS_SA_VNNI_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS4_AVX2_SUBROUTINE_STACK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS4_VL_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SHAKE_ROWS8_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.FRODO_SPONGE2_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X1_AVX512_SUBROUTINE_STACK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X1_SCALAR_SUBROUTINE_STACK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.X86.SHA3_KECCAK_F1600_X2_AVX2_SUBROUTINE_STACK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SAMPLE_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_PREP_DOT_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_PREP_MLA_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SA_DOT_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SA_MLA_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_AS_DOT_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_AS_MLA_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_AS_DOT_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_AS_MLA_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_SA_DOT_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_ROWS_SA_MLA_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE2_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE3_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.FRODO_SQUEEZE4_SUBROUTINE_STACK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrodoAsm.Solution.Arm.SHA3_KECCAK_F1600_X1_SCALAR_SUBROUTINE_STACK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrodoAsm.Solution.Arm.SHA3_KECCAK_F1600_X1_SHA3_SUBROUTINE_STACK' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+real	0m1.023s
+user	0m0.540s
+sys	0m0.508s
+exit 0

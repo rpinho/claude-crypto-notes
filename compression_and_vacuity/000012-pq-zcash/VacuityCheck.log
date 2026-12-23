@@ -1,0 +1,22 @@
+'RankedRecords.RankedCompiler.DeterministicCore.break_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankedRecords.RankedCompiler.DeterministicCore.extraction_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PolyMultLevels.basic_powers_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyMultLevels.basic_uniform_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerLevels.plain_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompilerAudit.zeroCrypto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompilerAudit.massContrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompilerAudit.positiveExtraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowAudit.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowAudit.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowAudit.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowAudit.exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowAudit.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowAudit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowAudit.unreachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowAudit.countedPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+[(0, 0), (1, 2), (3, 0), (2, 0), (4, 3)]
+(625, 100, 25)
+("power seeds", 81)
+("uniform coefficients", 25)

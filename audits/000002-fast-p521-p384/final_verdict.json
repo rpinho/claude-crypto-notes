@@ -1,0 +1,10 @@
+{
+  "note": "000002-fast-p521-p384",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean establishes elliptic-curve formula correctness, operation counts and optimality within specified models, scalar recoding correctness, exact exception lists for all 39 published layouts, and scoped ECDH and ECDSA implementation correctness. The independent audit successfully checked 767 headline declarations but did not reproduce the entire build.",
+  "key_assumptions": "Performance and optimality depend on explicit computational models, and modeled constant-time behavior does not guarantee identical physical execution times. Protocol correctness does not establish scheme security, and probabilistic bounds depend on disclosed distributional assumptions.",
+  "surviving_gaps": [],
+  "headline_for_x": "Anthropic\u2019s P-521/P-384 proofs survived independent scrutiny, including exact exception lists for all 39 published layouts, with no verified undisclosed gap despite a partial independent rebuild.",
+  "elapsed_sec": 1101.2
+}

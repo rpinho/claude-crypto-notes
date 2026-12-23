@@ -1,0 +1,525 @@
+Solution.protocol_to_signer : Challenge.protocol_to_signer
+'Solution.protocol_to_signer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.signer_to_key_only : Challenge.signer_to_key_only
+'Solution.signer_to_key_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.two_algorithms : Challenge.two_algorithms
+'Solution.two_algorithms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.protocol_correct : Challenge.protocol_correct
+'Solution.protocol_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.single_use : Challenge.single_use
+'Solution.single_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.key_check : Challenge.key_check
+'Solution.key_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.digests : Challenge.digests
+'Solution.digests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.birthday : Challenge.birthday
+'Solution.birthday' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.compositions : Challenge.compositions
+'Solution.compositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.hidden_calls : Challenge.hidden_calls
+'Solution.hidden_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.trees_from_prf : Challenge.trees_from_prf
+'Solution.trees_from_prf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.trees_ideal : Challenge.trees_ideal
+'Solution.trees_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.trees_hashed : Challenge.trees_hashed
+'Solution.trees_hashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.sampling : Challenge.sampling
+'Solution.sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.schemes_correct : Challenge.schemes_correct
+'Solution.schemes_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.schemes_sign : Challenge.schemes_sign
+'Solution.schemes_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.recomputation : Challenge.recomputation
+'Solution.recomputation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.min_entropy : Challenge.min_entropy
+'Solution.min_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.tables_correlated : Challenge.tables_correlated
+'Solution.tables_correlated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.tables_one_tree : Challenge.tables_one_tree
+'Solution.tables_one_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.verifiers : Challenge.verifiers
+'Solution.verifiers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.mqom_correlated : Challenge.mqom_correlated
+'Solution.mqom_correlated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.mqom_one_tree : Challenge.mqom_one_tree
+'Solution.mqom_one_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.mqom_instances : Challenge.mqom_instances
+'Solution.mqom_instances' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.mqom_signer : Challenge.mqom_signer
+'Solution.mqom_signer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.mqom_deployed : Challenge.mqom_deployed
+'Solution.mqom_deployed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.mqom_search : Challenge.mqom_search
+'Solution.mqom_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.sdith_form : Challenge.sdith_form
+'Solution.sdith_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.sdith_from_prf : Challenge.sdith_from_prf
+'Solution.sdith_from_prf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.sdith_ideal : Challenge.sdith_ideal
+'Solution.sdith_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.sdith_search : Challenge.sdith_search
+'Solution.sdith_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.sdith_signer : Challenge.sdith_signer
+'Solution.sdith_signer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.sdith_deployed : Challenge.sdith_deployed
+'Solution.sdith_deployed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.cipherUniform : Selection.CipherUniform
+'Selection.Ratio.cipherUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.freshCalls : Selection.FreshCalls
+'Selection.Ratio.freshCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.deployedUnforgeable : Selection.Protocol.DeployedUnforgeable
+'Selection.Protocol.deployedUnforgeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.deployedIsWon : Selection.Protocol.DeployedIsWon
+'Selection.Protocol.deployedIsWon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.unforgeableROM : Selection.Protocol.UnforgeableROM
+'Selection.Protocol.unforgeableROM' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.honestBudgets : Selection.Protocol.HonestBudgets
+'Selection.Protocol.honestBudgets' depends on axioms: [propext, Quot.sound]
+Selection.Protocol.deployedROM : Selection.Protocol.DeployedROM
+'Selection.Protocol.deployedROM' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.sharedLabels : Selection.SharedLabels
+'Selection.Ratio.sharedLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.repeatedBlocks : Selection.RepeatedBlocks
+'Selection.Ratio.repeatedBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.chooseBound : Selection.ChooseBound
+'Selection.Ratio.chooseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.countingTight : Selection.CountingTight
+'Selection.Ratio.countingTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.stringsFromMessages : Selection.StringsFromMessages
+'Selection.Single.stringsFromMessages' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.digestCalls : Selection.DigestCalls
+'Selection.Single.digestCalls' depends on axioms: [propext, Quot.sound]
+Selection.Ratio.hiddenCalls : Selection.HiddenCalls
+'Selection.Ratio.hiddenCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.hiddenCallsKinds : Selection.HiddenCallsKinds
+'Selection.Ratio.hiddenCallsKinds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.inAdvanceCalls : Selection.InAdvanceCalls
+'Selection.Ratio.inAdvanceCalls' depends on axioms: [propext, Quot.sound]
+Selection.Ratio.askFirst : Selection.AskFirst
+'Selection.Ratio.askFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.servedInOrder : Selection.ServedInOrder
+'Selection.Ratio.servedInOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.keyedFits : Selection.KeyedFits
+'Selection.Ratio.keyedFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.keyedTight : Selection.KeyedTight
+'Selection.Ratio.keyedTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.keyedGuess : Selection.KeyedGuess
+'Selection.Ratio.keyedGuess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.keyedPairs : Selection.KeyedPairs
+'Selection.Ratio.keyedPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.suppositionsNeeded : Selection.SuppositionsNeeded
+'Selection.Ratio.suppositionsNeeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.kindsToy : Selection.KindsToy
+'Selection.Ratio.kindsToy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.lazySampling : Selection.LazySampling
+'Selection.Ratio.lazySampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Ratio.uniformStreams : Selection.UniformStreams
+'Selection.Ratio.uniformStreams' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.deployedIdeal : Selection.Mqom.DeployedIdeal
+'Selection.Mqom.deployedIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.coordinatorMeets : Selection.Mqom.CoordinatorMeets
+'Selection.Mqom.coordinatorMeets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.idealBound : Selection.Mqom.IdealBound
+'Selection.Mqom.idealBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.reductionCalls : Selection.Mqom.ReductionCalls
+'Selection.Mqom.reductionCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.idealBoundFast : Selection.Mqom.IdealBoundFast
+'Selection.Mqom.idealBoundFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.blindGuessing : Selection.Mqom.BlindGuessing
+'Selection.Mqom.blindGuessing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.keyGuessing : Selection.Mqom.KeyGuessing
+'Selection.Mqom.keyGuessing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.budgetCounts : Selection.Mqom.BudgetCounts
+'Selection.Mqom.budgetCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.functionsMean : Selection.Mqom.FunctionsMean
+'Selection.Mqom.functionsMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.guessesAlone : Selection.Mqom.GuessesAlone
+'Selection.Mqom.guessesAlone' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.solverWins : Selection.Mqom.SolverWins
+'Selection.Mqom.solverWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.searchWins : Selection.Mqom.SearchWins
+'Selection.Mqom.searchWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.pgowNeeded : Selection.Mqom.PgowNeeded
+'Selection.Mqom.pgowNeeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.grindingShare : Selection.Mqom.GrindingShare
+'Selection.Mqom.grindingShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.refusals : Selection.Mqom.Refusals
+'Selection.Mqom.refusals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.selWork : Selection.Mqom.SelWork
+'Selection.Mqom.selWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.signs : Selection.Mqom.Signs
+'Selection.Mqom.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.forgerCalls : Selection.Mqom.ForgerCalls
+'Selection.Mqom.forgerCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.idealBoundKinds : Selection.Mqom.IdealBoundKinds
+'Selection.Mqom.idealBoundKinds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.ownerSigner : Selection.Mqom.OwnerSigner
+'Selection.Mqom.ownerSigner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.correctSeeded : Selection.Mqom.CorrectSeeded
+'Selection.Mqom.correctSeeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.releasedIgnoresHidden : Selection.Mqom.ReleasedIgnoresHidden
+'Selection.Mqom.releasedIgnoresHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.releasedOfSigner : Selection.Mqom.ReleasedOfSigner
+'Selection.Mqom.releasedOfSigner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.releasedBijective : Selection.Mqom.ReleasedBijective
+'Selection.Mqom.releasedBijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.twoOpenings : Selection.Mqom.TwoOpenings
+'Selection.Mqom.twoOpenings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.correct : Selection.Mqom.Correct
+'Selection.Mqom.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.simulatedVerifies : Selection.Mqom.SimulatedVerifies
+'Selection.Mqom.simulatedVerifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.minEntropy : Selection.Mqom.MinEntropy
+'Selection.Mqom.minEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.minEntropyTight : Selection.Mqom.MinEntropyTight
+'Selection.Mqom.minEntropyTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.preIsPreWith : Selection.Mqom.PreIsPreWith
+'Selection.Mqom.preIsPreWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.recOfSigner : Selection.Mqom.RecOfSigner
+'Selection.Mqom.recOfSigner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.recCopies : Selection.Mqom.RecCopies
+'Selection.Mqom.recCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.streamsBijective : Selection.Mqom.StreamsBijective
+'Selection.Mqom.streamsBijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.uniformIsSimulated : Selection.Mqom.UniformIsSimulated
+'Selection.Mqom.uniformIsSimulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.Uniform.uniformInstances : Selection.Mqom.UniformInstances
+'Selection.Mqom.Uniform.uniformInstances' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.Uniform.uniformCalls : Selection.Mqom.UniformCalls
+'Selection.Mqom.Uniform.uniformCalls' depends on axioms: [propext, Quot.sound]
+Selection.Mqom.Uniform.uniformLevels : Selection.Mqom.UniformLevels
+'Selection.Mqom.Uniform.uniformLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.Uniform.uniformGames : Selection.Mqom.UniformGames
+'Selection.Mqom.Uniform.uniformGames' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Mqom.preBoundFast : Selection.Mqom.PreBoundFast
+'Selection.Mqom.preBoundFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.compactSize : Selection.MqomOne.CompactSize
+'Selection.MqomOne.compactSize' depends on axioms: [propext]
+Selection.MqomOne.compactDetermines : Selection.MqomOne.CompactDetermines
+'Selection.MqomOne.compactDetermines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.compactRecovers : Selection.MqomOne.CompactRecovers
+'Selection.MqomOne.compactRecovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.sameSignatures : Selection.MqomOne.SameSignatures
+'Selection.MqomOne.sameSignatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.compactMinEntropy : Selection.MqomOne.CompactMinEntropy
+'Selection.MqomOne.compactMinEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.compactIdealBound : Selection.MqomOne.CompactIdealBound
+'Selection.MqomOne.compactIdealBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.compactIdealBoundFast : Selection.MqomOne.CompactIdealBoundFast
+'Selection.MqomOne.compactIdealBoundFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.compactPreBoundFast : Selection.MqomOne.CompactPreBoundFast
+'Selection.MqomOne.compactPreBoundFast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.deployedIdeal : Selection.MqomOne.DeployedIdeal
+'Selection.MqomOne.deployedIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.idealBound : Selection.MqomOne.IdealBound
+'Selection.MqomOne.idealBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.budgetCounts : Selection.MqomOne.BudgetCounts
+'Selection.MqomOne.budgetCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.levels : Selection.MqomOne.Levels
+'Selection.MqomOne.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.seedGuessing : Selection.MqomOne.SeedGuessing
+'Selection.MqomOne.seedGuessing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.selWork : Selection.MqomOne.SelWork
+'Selection.MqomOne.selWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.refusals : Selection.MqomOne.Refusals
+'Selection.MqomOne.refusals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.forgerCalls : Selection.MqomOne.ForgerCalls
+'Selection.MqomOne.forgerCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.stringIgnored : Selection.MqomOne.StringIgnored
+'Selection.MqomOne.stringIgnored' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.shareBound : Selection.MqomOne.ShareBound
+'Selection.MqomOne.shareBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.randomIndicesUniform : Selection.MqomOne.RandomIndicesUniform
+'Selection.MqomOne.randomIndicesUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.signs : Selection.MqomOne.Signs
+'Selection.MqomOne.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.tableReleases : Selection.MqomOne.TableReleases
+'Selection.MqomOne.tableReleases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.pathLength : Selection.MqomOne.PathLength
+'Selection.MqomOne.pathLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.correct : Selection.MqomOne.Correct
+'Selection.MqomOne.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.simulatedVerifies : Selection.MqomOne.SimulatedVerifies
+'Selection.MqomOne.simulatedVerifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.minEntropy : Selection.MqomOne.MinEntropy
+'Selection.MqomOne.minEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.minEntropyTight : Selection.MqomOne.MinEntropyTight
+'Selection.MqomOne.minEntropyTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.preIsPreWith : Selection.MqomOne.PreIsPreWith
+'Selection.MqomOne.preIsPreWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.recOfSigner : Selection.MqomOne.RecOfSigner
+'Selection.MqomOne.recOfSigner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.recCopies : Selection.MqomOne.RecCopies
+'Selection.MqomOne.recCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.streamsBijective : Selection.MqomOne.StreamsBijective
+'Selection.MqomOne.streamsBijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.MqomOne.uniformIsSimulated : Selection.MqomOne.UniformIsSimulated
+'Selection.MqomOne.uniformIsSimulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.preFromKeyOnlyKinds : Selection.PreFromKeyOnlyKinds
+'Selection.Single.preFromKeyOnlyKinds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.askerOnList : Selection.AskerOnList
+'Selection.Single.askerOnList' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.oracleForEach : Selection.OracleForEach
+'Selection.Single.oracleForEach' depends on axioms: [propext, Quot.sound]
+Selection.parameters : Selection.Parameters
+'Selection.parameters' depends on axioms: [propext]
+Selection.Mqom.randomKeysUniform : Selection.Mqom.RandomKeysUniform
+'Selection.Mqom.randomKeysUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.randomOracles : Selection.RandomOracles
+'Selection.randomOracles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.scriptsFit : Selection.ScriptsFit
+'Selection.scriptsFit' depends on axioms: [propext, Quot.sound]
+Selection.costsCanHold : Selection.CostsCanHold
+'Selection.costsCanHold' depends on axioms: [propext, Quot.sound]
+Selection.Sdith.compactLength : Selection.Sdith.CompactLength
+'Selection.Sdith.compactLength' depends on axioms: [propext]
+Selection.Sdith.releasedIgnoresHidden : Selection.Sdith.ReleasedIgnoresHidden
+'Selection.Sdith.releasedIgnoresHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.releasedDetermines : Selection.Sdith.ReleasedDetermines
+'Selection.Sdith.releasedDetermines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.sameSignatures : Selection.Sdith.SameSignatures
+'Selection.Sdith.sameSignatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.compactMinEntropy : Selection.Sdith.CompactMinEntropy
+'Selection.Sdith.compactMinEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.compactFits : Selection.Sdith.CompactFits
+'Selection.Sdith.compactFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.compactPrfBound : Selection.Sdith.CompactPrfBound
+'Selection.Sdith.compactPrfBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.compactIdealBound : Selection.Sdith.CompactIdealBound
+'Selection.Sdith.compactIdealBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.compactPreIdeal : Selection.Sdith.CompactPreIdeal
+'Selection.Sdith.compactPreIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.genCallsBound : Selection.Sdith.GenCalls
+'Selection.Sdith.genCallsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.budgetMet : Selection.Sdith.BudgetMet
+'Selection.Sdith.budgetMet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.tablesAre : Selection.Sdith.TablesAre
+'Selection.Sdith.tablesAre' depends on axioms: [propext, Quot.sound]
+Selection.Sdith.deployedIdeal : Selection.Sdith.DeployedIdeal
+'Selection.Sdith.deployedIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.coordinatorMeets : Selection.Sdith.CoordinatorMeets
+'Selection.Sdith.coordinatorMeets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.meetsCounts : Selection.Sdith.MeetsCounts
+'Selection.Sdith.meetsCounts' depends on axioms: [propext, Quot.sound]
+Selection.Sdith.deployedLevel : Selection.Sdith.DeployedLevel
+'Selection.Sdith.deployedLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.constants : Selection.Sdith.Constants
+'Selection.Sdith.constants' depends on axioms: [propext]
+Selection.Sdith.algorithmsYield : Selection.Sdith.AlgorithmsYield
+'Selection.Sdith.algorithmsYield' depends on axioms: [propext, Quot.sound]
+Selection.Sdith.wordsBelow : Selection.Sdith.WordsBelow
+'Selection.Sdith.wordsBelow' depends on axioms: [propext, Quot.sound]
+Selection.Sdith.acceptedMeans : Selection.Sdith.AcceptedMeans
+'Selection.Sdith.acceptedMeans' depends on axioms: [propext, Quot.sound]
+Selection.Sdith.budgetCounts : Selection.Sdith.BudgetCounts
+'Selection.Sdith.budgetCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.equalBlocks : Selection.Sdith.EqualBlocks
+'Selection.Sdith.equalBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.keylessCipher : Selection.Sdith.KeylessCipher
+'Selection.Sdith.keylessCipher' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.randomIndicesUniform : Selection.Sdith.RandomIndicesUniform
+'Selection.Sdith.randomIndicesUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.prfReductions : Selection.Sdith.PrfReductions
+'Selection.Sdith.prfReductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.oneKeyReductions : Selection.Sdith.OneKeyReductions
+'Selection.Sdith.oneKeyReductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.oneKeyOfIdeal : Selection.Sdith.OneKeyOfIdeal
+'Selection.Sdith.oneKeyOfIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.oneKeyLevel : Selection.Sdith.OneKeyLevel
+'Selection.Sdith.oneKeyLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.shareBound : Selection.Sdith.ShareBound
+'Selection.Sdith.shareBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.selCallsRandom : Selection.Sdith.SelCallsRandom
+'Selection.Sdith.selCallsRandom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.selWork : Selection.Sdith.SelWork
+'Selection.Sdith.selWork' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.signs : Selection.Sdith.Signs
+'Selection.Sdith.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.genGivesKeyPairs : Selection.Sdith.GenGivesKeyPairs
+'Selection.Sdith.genGivesKeyPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.enoughWords : Selection.Sdith.EnoughWords
+'Selection.Sdith.enoughWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.constraintsVanish : Selection.Sdith.ConstraintsVanish
+'Selection.Sdith.constraintsVanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.constraintsDegree : Selection.Sdith.ConstraintsDegree
+'Selection.Sdith.constraintsDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.deltaInvertible : Selection.Sdith.DeltaInvertible
+'Selection.Sdith.deltaInvertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.correct : Selection.Sdith.Correct
+'Selection.Sdith.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.simulatedVerifies : Selection.Sdith.SimulatedVerifies
+'Selection.Sdith.simulatedVerifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.minEntropy : Selection.Sdith.MinEntropy
+'Selection.Sdith.minEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.minEntropyTight : Selection.Sdith.MinEntropyTight
+'Selection.Sdith.minEntropyTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.preIsPreWith : Selection.Sdith.PreIsPreWith
+'Selection.Sdith.preIsPreWith' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.recOfSigner : Selection.Sdith.RecOfSigner
+'Selection.Sdith.recOfSigner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.recCopies : Selection.Sdith.RecCopies
+'Selection.Sdith.recCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.streamsBijective : Selection.Sdith.StreamsBijective
+'Selection.Sdith.streamsBijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.treeFits : Selection.Sdith.TreeFits
+'Selection.Sdith.treeFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.prfBound : Selection.Sdith.PrfBound
+'Selection.Sdith.prfBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.labelsFit : Selection.Sdith.LabelsFit
+'Selection.Sdith.labelsFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.idealBound : Selection.Sdith.IdealBound
+'Selection.Sdith.idealBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.prfOfIdeal : Selection.Sdith.PrfOfIdeal
+'Selection.Sdith.prfOfIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.prfGamesIdeal : Selection.Sdith.PrfGamesIdeal
+'Selection.Sdith.prfGamesIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.preIdeal : Selection.Sdith.PreIdeal
+'Selection.Sdith.preIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Sdith.selCallsFromShare : Selection.Sdith.SelCallsFromShare
+'Selection.Sdith.selCallsFromShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Scheme.rarelyFailsMeans : Selection.Scheme.RarelyFailsMeans
+'Selection.Scheme.rarelyFailsMeans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.treeHashed : Selection.Seeds.TreeHashed
+'Selection.Seeds.treeHashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.zkHashed : Selection.Seeds.ZkHashed
+'Selection.Seeds.zkHashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.prfHashed : Selection.Seeds.PrfHashed
+'Selection.Seeds.prfHashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.boundGrows : Selection.Seeds.BoundGrows
+'Selection.Seeds.boundGrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.hashedFastLevel : Selection.Seeds.HashedFastLevel
+'Selection.Seeds.hashedFastLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.namesApart : Selection.Seeds.NamesApart
+'Selection.Seeds.namesApart' depends on axioms: [propext, Quot.sound]
+Selection.Seeds.tableUniform : Selection.Seeds.TableUniform
+'Selection.Seeds.tableUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.guessingBySeed : Selection.Seeds.GuessingBySeed
+'Selection.Seeds.guessingBySeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.zkHashedFits : Selection.Seeds.ZkHashedFits
+'Selection.Seeds.zkHashedFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.treeIdealBound : Selection.Seeds.TreeIdeal
+'Selection.Seeds.treeIdealBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.zkIdeal : Selection.Seeds.ZkIdeal
+'Selection.Seeds.zkIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.prfIdeal : Selection.Seeds.PrfIdeal
+'Selection.Seeds.prfIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.prfPinned : Selection.Seeds.PrfPinned
+'Selection.Seeds.prfPinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.treePinned : Selection.Seeds.TreePinned
+'Selection.Seeds.treePinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.budgetsPinned : Selection.Seeds.BudgetsPinned
+'Selection.Seeds.budgetsPinned' depends on axioms: [propext, Quot.sound]
+Selection.Seeds.formatsPinned : Selection.Seeds.FormatsPinned
+'Selection.Seeds.formatsPinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.guessingOneKey : Selection.Seeds.GuessingOneKey
+'Selection.Seeds.guessingOneKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.withinMeans : Selection.Seeds.WithinMeans
+'Selection.Seeds.withinMeans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.distinctCalls : Selection.Seeds.DistinctCalls
+'Selection.Seeds.distinctCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.guessingInTree : Selection.Seeds.GuessingInTree
+'Selection.Seeds.guessingInTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.namesAreRead : Selection.Seeds.NamesAreRead
+'Selection.Seeds.namesAreRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.zkIsTree : Selection.Seeds.ZkIsTree
+'Selection.Seeds.zkIsTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.treeHybrids : Selection.Seeds.TreeHybrids
+'Selection.Seeds.treeHybrids' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.zkFromPrf : Selection.Seeds.ZkFromPrf
+'Selection.Seeds.zkFromPrf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.prfFromOneKey : Selection.Seeds.PrfFromOneKey
+'Selection.Seeds.prfFromOneKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.zkFromOneKey : Selection.Seeds.ZkFromOneKey
+'Selection.Seeds.zkFromOneKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Seeds.reductionCalls : Selection.Seeds.ReductionCalls
+'Selection.Seeds.reductionCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.preFromKeyOnly : Selection.PreFromKeyOnly
+'Selection.Single.preFromKeyOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.hashCalls : Selection.HashCalls
+'Selection.Single.hashCalls' depends on axioms: [propext, Quot.sound]
+Selection.Single.otherCalls : Selection.OtherCalls
+'Selection.Single.otherCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.guessTermLevel : Selection.GuessTermLevel
+'Selection.Single.guessTermLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.sameDistribution : Selection.Protocol.Sanity.SameDistribution
+'Selection.Protocol.Sanity.sameDistribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.signersKeepNoRecord : Selection.Protocol.Sanity.SignersKeepNoRecord
+'Selection.Protocol.Sanity.signersKeepNoRecord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.ownerSigns : Selection.Protocol.Sanity.OwnerSigns
+'Selection.Protocol.Sanity.ownerSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.digestCollisionWins : Selection.Protocol.Sanity.DigestCollisionWins
+'Selection.Protocol.Sanity.digestCollisionWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.unmaskerWins : Selection.Protocol.Sanity.UnmaskerWins
+'Selection.Protocol.Sanity.unmaskerWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.thiefWins : Selection.Protocol.Sanity.ThiefWins
+'Selection.Protocol.Sanity.thiefWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.honestBox : Selection.Protocol.Sanity.HonestBox
+'Selection.Protocol.Sanity.honestBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.chosenKeyRuns : Selection.Protocol.Sanity.ChosenKeyRuns
+'Selection.Protocol.Sanity.chosenKeyRuns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.shiftIsStopped : Selection.Protocol.Sanity.ShiftIsStopped
+'Selection.Protocol.Sanity.shiftIsStopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.callersApprove : Selection.Protocol.Sanity.CallersApprove
+'Selection.Protocol.Sanity.callersApprove' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.conditionsMean : Selection.Protocol.Sanity.ConditionsMean
+'Selection.Protocol.Sanity.conditionsMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.budgetsCount : Selection.Protocol.Sanity.BudgetsCount
+'Selection.Protocol.Sanity.budgetsCount' depends on axioms: [propext, Quot.sound]
+Selection.Protocol.Sanity.smallDegreeFails : Selection.Protocol.Sanity.SmallDegreeFails
+'Selection.Protocol.Sanity.smallDegreeFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.instanceHolds : Selection.Protocol.Sanity.Instance
+'Selection.Protocol.Sanity.instanceHolds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.degreesFit : Selection.Protocol.Sanity.DegreesFit
+'Selection.Protocol.Sanity.degreesFit' depends on axioms: [propext, Quot.sound]
+Selection.Protocol.Sanity.oneKeyPerName : Selection.Protocol.Sanity.OneKeyPerName
+'Selection.Protocol.Sanity.oneKeyPerName' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.oneValuePerInput : Selection.Protocol.Sanity.OneValuePerInput
+'Selection.Protocol.Sanity.oneValuePerInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.Sanity.collisionMeans : Selection.Protocol.Sanity.CollisionMeans
+'Selection.Protocol.Sanity.collisionMeans' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.unforgeable : Selection.Protocol.Unforgeable
+'Selection.Protocol.unforgeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.keyCheckSound : Selection.Protocol.KeyCheckSound
+'Selection.Protocol.keyCheckSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.unforgeableOnBox : Selection.Protocol.UnforgeableOnBox
+'Selection.Protocol.unforgeableOnBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.rulesGiveSingleUse : Selection.Protocol.RulesGiveSingleUse
+'Selection.Protocol.rulesGiveSingleUse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.reductionCalls : Selection.Protocol.ReductionCalls
+'Selection.Protocol.reductionCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.reductionHashCalls : Selection.Protocol.ReductionHashCalls
+'Selection.Protocol.reductionHashCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.singleUseInOnePass : Selection.Protocol.SingleUseInOnePass
+'Selection.Protocol.singleUseInOnePass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.wrapperCalls : Selection.Protocol.WrapperCalls
+'Selection.Protocol.wrapperCalls' depends on axioms: [propext, Quot.sound]
+Selection.Protocol.toyThreshold : Selection.Protocol.ToyThreshold
+'Selection.Protocol.toyThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.toyCorrect : Selection.Protocol.ToyCorrect
+'Selection.Protocol.toyCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.guessedMacWins : Selection.Protocol.GuessedMacWins
+'Selection.Protocol.guessedMacWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Protocol.guessedMacInstance : Selection.Protocol.GuessedMacInstance
+'Selection.Protocol.guessedMacInstance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.toyHypotheses : Selection.ToyHypotheses
+'Selection.Single.toyHypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.toyWins : Selection.ToyWins
+'Selection.Single.toyWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.toyOracles : Selection.ToyOracles
+'Selection.Single.toyOracles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.toyDigestCalls : Selection.ToyDigestCalls
+'Selection.Single.toyDigestCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.toyFarSimulator : Selection.ToyFarSimulator
+'Selection.Single.toyFarSimulator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.toyKeyOnly : Selection.ToyKeyOnly
+'Selection.Single.toyKeyOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.toyHidden : Selection.ToyHidden
+'Selection.Single.toyHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.toyPublic : Selection.ToyPublic
+'Selection.Single.toyPublic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.toyCollision : Selection.ToyCollision
+'Selection.Single.toyCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Selection.Single.toyReadsString : Selection.ToyReadsString
+'Selection.Single.toyReadsString' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

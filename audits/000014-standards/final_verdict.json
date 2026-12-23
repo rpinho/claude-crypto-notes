@@ -1,0 +1,13 @@
+{
+  "note": "000014-standards",
+  "overall_verdict": "GENUINE_UNDISCLOSED_GAP",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean establishes substantial functional correctness results for formalized cryptographic standards, including round trips, algebraic identities and reference equivalence within specified domains. These proofs do not establish cryptographic security, perfect fidelity to standards prose or correctness of deployed implementations.",
+  "key_assumptions": "The proofs rely on explicitly disclosed input restrictions, sampling termination and success conditions, error bounds and idealized probability models. Faithfulness of the formal specifications to the original standards remains partly dependent on human review.",
+  "surviving_gaps": [
+    "Statement locks omit 10 named theorems across 14 clause references, allowing a demonstrated theorem-statement change to escape the advertised check.",
+    "Published theorem counts misclassify declarations. FIPS 202 has 77 named theorems versus 73 reported, while FIPS 186 counts an abbreviation and a definition as theorems."
+  ],
+  "headline_for_x": "Anthropic\u2019s Lean proofs hold up, but its verification tooling misses 10 named theorem statements and miscounts published theorems.",
+  "elapsed_sec": 1403.3
+}

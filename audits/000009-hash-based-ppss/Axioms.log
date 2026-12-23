@@ -1,0 +1,2644 @@
+@OneRound.Sharing.correct : ∀ {X : Type} {Y : X → Type} {Server : Type} [inst : Fintype Server] {F V Key : Type}
+  [inst_1 : Field F] [inst_2 : Fintype F] [inst_3 : Fintype Key] [inst_4 : Nonempty Key]
+  {π : OneRound.Sharing.Params Y Server F},
+  2 * π.f₀ < π.T →
+    (∀ (k : Server), π.point k ≠ 0) →
+      ∀ (O : OneRound.Oracle (OneRound.Sharing.Value π V Key)) (pw : F)
+        (r₀ : F × ↥(OneRound.Poly F (π.T - 1)) × ↥(OneRound.Poly F π.f₀) × (OneRound.Sharing.Name π → Key))
+        (r : (OneRound.Sharing.scheme π V Key).Coins) (S : OneRound.Sets Server π.T) (count : Server → ℕ),
+        (∀ k ∈ ↑S, count k < π.B) →
+          (OneRound.Sharing.scheme π V Key).Recovers O (OneRound.Alg.run O (OneRound.Sharing.setup π pw r₀)).2 pw r
+            (OneRound.Alg.run O (OneRound.Sharing.setup π pw r₀)).1 (OneRound.Sharing.Client.fresh S)
+            (fun x => Option.none) fun k => (count k, Bool.false)
+'OneRound.Sharing.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.right_key : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  {F V Key : Type} [inst_5 : Field F] [inst_6 : Fintype F] [inst_7 : Fintype V] [Nonempty V] [inst_9 : Fintype Key]
+  [inst_10 : Nonempty Key] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} {qS qH qU : ℕ},
+  M.card < π.T →
+    ∀ (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary),
+      OneRound.Scheme.Game.Within A qS qH qU →
+        ∀ (real : Bool),
+          (OneRound.Pr fun ω => (OneRound.Scheme.Game.result A real ω).2.wrong) ≤ (↑qH + ↑qU) / ↑(Fintype.card V)
+'OneRound.Sharing.right_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.secure : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server : Type} [inst_3 : Fintype Server] {M : Finset Server} {C D I : Type}
+  [inst_4 : Fintype C] [inst_5 : Fintype D] [Nonempty D] {F V Key : Type} [inst_7 : Field F] [inst_8 : Fintype F]
+  [inst_9 : Fintype V] [Nonempty V] [inst_11 : Fintype Key] [inst_12 : Nonempty Key]
+  {π : OneRound.Sharing.Params Y Server F} {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F}
+  {typed : I → D → F} {qS qH qU : ℕ},
+  2 * π.f₀ < π.T →
+    (∀ (k : Server), π.point k ≠ 0) →
+      ∀ (star : OneRound.Sets Server π.f₀),
+        M ⊆ ↑star →
+          (∀ (m : I), typed m = ⇑word ∨ ∀ (pw : D), typed m pw ≠ word pw) →
+            Fintype.card C ≤ qU →
+              ∀ (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary),
+                OneRound.Scheme.Game.Within A qS qH qU →
+                  ∀ {εprf εhide εbind : ℝ},
+                    (∀ (J : Finset (Subtype (OneRound.Sharing.Hidden M star)))
+                        (n : Subtype (OneRound.Sharing.Hidden M star)),
+                        OneRound.prfAdv PRF (OneRound.hybrid PRF (OneRound.Sharing.keys A qS qH qU star) J n) ≤ εprf) →
+                      (∀ (J : Finset (C × Fin π.T)) (i : C × Fin π.T),
+                          OneRound.hideAdv π.Com (OneRound.Sharing.hider A qS qH qU star J i) ≤ εhide) →
+                        0 ≤ εhide →
+                          OneRound.bindAdv π.Com (OneRound.Sharing.binder A qS qH qU star) ≤ εbind →
+                            OneRound.Scheme.Game.advantage A ≤
+                              ↑(qS / (π.T - M.card)) / ↑(Fintype.card D) + ↑qH / ↑(Fintype.card F) +
+                                      (↑qH + ↑qU) / ↑(Fintype.card V) +
+                                    ↑(1 + (Fintype.card Server - M.card).choose 2) * εprf +
+                                  ↑π.T * ↑qU * εhide +
+                                εbind
+'OneRound.Sharing.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.secure_hashed : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server : Type} [inst_3 : Fintype Server] {M : Finset Server} {C D I : Type}
+  [inst_4 : Fintype C] [inst_5 : Fintype D] [Nonempty D] {F V Key Ctx Rand Γ : Type} [inst_7 : Field F]
+  [inst_8 : Fintype F] [inst_9 : Fintype V] [Nonempty V] [inst_11 : Fintype Key] [inst_12 : Nonempty Key]
+  [inst_13 : Fintype Ctx] [inst_14 : Fintype Rand] [inst_15 : Inhabited Rand] [inst_16 : Fintype Γ] [Nonempty Γ]
+  {T f₀ B : ℕ} {index : Server ↪ ℕ} {point : Server ↪ F} {ctx : OneRound.Sets Server T → Server → Ctx} {word : D ↪ F}
+  {typed : I → D → F} {qS qH qU : ℕ},
+  2 * f₀ < T →
+    (∀ (k : Server), point k ≠ 0) →
+      ∀ (star : OneRound.Sets Server f₀),
+        M ⊆ ↑star →
+          (∀ (m : I), typed m = ⇑word ∨ ∀ (pw : D), typed m pw ≠ word pw) →
+            Fintype.card C ≤ qU →
+              ∀
+                (A :
+                  (OneRound.Sharing.game (OneRound.Sharing.hashed Y Rand Γ Key f₀ B index point ctx) V
+                      OneRound.Sharing.domainPRF M C word typed).Adversary),
+                OneRound.Scheme.Game.Within A qS qH qU →
+                  ∀ {n : ℕ},
+                    (∀ (key : V)
+                        (st :
+                          ↥(OneRound.Sharing.game (OneRound.Sharing.hashed Y Rand Γ Key f₀ B index point ctx) V
+                                  OneRound.Sharing.domainPRF M C word typed).M →
+                            (OneRound.Sharing.scheme (OneRound.Sharing.hashed Y Rand Γ Key f₀ B index point ctx) V
+                                Key).Stored),
+                        (A key st).Queries n) →
+                      have q := 2 + T * ((Fintype.card Server - 1).choose f₀ + T + 1);
+                      have Q := ↑(q * (n + 1));
+                      OneRound.Scheme.Game.advantage A ≤
+                        ↑(qS / (T - M.card)) / ↑(Fintype.card D) + ↑qH / ↑(Fintype.card F) +
+                                (↑qH + ↑qU) / ↑(Fintype.card V) +
+                              ↑(1 + (Fintype.card Server - M.card).choose 2) * (Q / ↑(Fintype.card Key)) +
+                            ↑T * ↑qU * (Q / ↑(Fintype.card Rand)) +
+                          Q ^ 2 / (2 * ↑(Fintype.card Γ))
+'OneRound.Sharing.secure_hashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.correct : ∀ {X : Type} {Y : X → Type} {Server : Type} [inst : Fintype Server] {W V Key : Type}
+  [inst_1 : AddCommGroup V] [inst_2 : Fintype V] [inst_3 : Fintype Key] [inst_4 : Nonempty Key] {T L B : ℕ},
+  1 ≤ T →
+    ∀ (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) (pw : W) (r₀ : V × (Server → Key))
+      (S : OneRound.Sets Server T) (marks : Server → Finset (OneRound.Tickets.Ticket Server T L)) (count : Server → ℕ),
+      (∀ k ∈ ↑S, count k < B) →
+        ∀ (j : Fin L),
+          (∀ k ∈ ↑S, (S, j) ∉ marks k) →
+            (OneRound.Tickets.scheme Y Server W V Key T L B).Recovers O
+              (OneRound.Alg.run O (OneRound.Tickets.setup pw r₀)).2 pw ()
+              (OneRound.Alg.run O (OneRound.Tickets.setup pw r₀)).1 (OneRound.Tickets.Client.fresh S)
+              (fun x => Option.none) fun k => ((marks k, count k), ∅)
+'OneRound.Tickets.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.right_key : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  {W V Key : Type} [inst_5 : Fintype W] [inst_6 : AddCommGroup V] [inst_7 : Fintype V] [inst_8 : Fintype Key]
+  [inst_9 : Nonempty Key] {T L B : ℕ} {F : Key → OneRound.Tickets.Input Server V T L → OneRound.Alg Y V} {word : D ↪ W}
+  {typed : I → D → W} {qS qH qU : ℕ},
+  M.card < T →
+    ∀ (A : (OneRound.Tickets.game B F M C word typed).Adversary),
+      OneRound.Scheme.Game.Within A qS qH qU →
+        ∀ (real : Bool),
+          (OneRound.Pr fun ω => (OneRound.Scheme.Game.result A real ω).2.wrong) ≤ (↑qH + ↑qU) / ↑(Fintype.card V)
+'OneRound.Tickets.right_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.secure : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  [Nonempty D] {W V Key : Type} [inst_6 : Fintype W] [inst_7 : AddCommGroup V] [inst_8 : Fintype V]
+  [inst_9 : Fintype Key] [inst_10 : Nonempty Key] {T L B : ℕ}
+  {F : Key → OneRound.Tickets.Input Server V T L → OneRound.Alg Y V} {word : D ↪ W} {typed : I → D → W} {qS qH qU : ℕ},
+  M.card < T →
+    ∀ (m₀ : I),
+      typed m₀ = ⇑word →
+        (∀ (m m' : I) (pw : D), typed m pw = typed m' pw → m = m') →
+          ∀ (A : (OneRound.Tickets.game B F M C word typed).Adversary),
+            OneRound.Scheme.Game.Within A qS qH qU →
+              ∀ {ε : ℝ},
+                (∀ (real : Bool) (J : Finset ↥Mᶜ) (k : ↥Mᶜ),
+                    OneRound.prfAdv F (OneRound.hybrid F (OneRound.Tickets.keys A qS qH qU real) J k) ≤ ε) →
+                  OneRound.Scheme.Game.advantage A ≤
+                    ↑(qS / (T - M.card)) / ↑(Fintype.card D) + (2 * ↑qH + ↑qS + 3 * ↑qU) / ↑(Fintype.card V) +
+                      2 * ↑(Fintype.card Server - M.card) * ε
+'OneRound.Tickets.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.secure_hashed : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server : Type} [inst_3 : Fintype Server] {M : Finset Server} {C D I : Type}
+  [inst_4 : Fintype C] [inst_5 : Fintype D] [Nonempty D] {W V Key : Type} [inst_7 : Fintype W] [inst_8 : AddCommGroup V]
+  [inst_9 : Fintype V] [inst_10 : Fintype Key] [inst_11 : Nonempty Key] {T L B : ℕ} {word : D ↪ W} {typed : I → D → W}
+  {qS qH qU : ℕ},
+  M.card < T →
+    ∀ (m₀ : I),
+      typed m₀ = ⇑word →
+        (∀ (m m' : I) (pw : D), typed m pw = typed m' pw → m = m') →
+          ∀ (A : (OneRound.Tickets.game B OneRound.hashPRF M C word typed).Adversary),
+            OneRound.Scheme.Game.Within A qS qH qU →
+              ∀ {n : ℕ},
+                (∀ (key : V)
+                    (st :
+                      ↥(OneRound.Tickets.game B OneRound.hashPRF M C word typed).M →
+                        (OneRound.Tickets.scheme (OneRound.Both Y fun x => V) Server W V Key T L B).Stored),
+                    (A key st).Queries n) →
+                  OneRound.Scheme.Game.advantage A ≤
+                    ↑(qS / (T - M.card)) / ↑(Fintype.card D) + (2 * ↑qH + ↑qS + 3 * ↑qU) / ↑(Fintype.card V) +
+                      2 * ↑(Fintype.card Server - M.card) *
+                        (↑(1 + (Fintype.card Server).choose T * L * (2 * T + 1) + n) / ↑(Fintype.card Key))
+'OneRound.Tickets.secure_hashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.lower_bound : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server D K : Type} [inst_3 : Fintype Server] [inst_4 : Fintype D] [inst_5 : Fintype K]
+  [Nonempty K] (P : OneRound.Protocol Y Server D K) {q f₀ : ℕ} {π : ℝ},
+  P.Queries q →
+    1 ≤ q →
+      f₀ < Fintype.card Server →
+        Fintype.card Server ≤ 2 * f₀ →
+          2 ≤ Fintype.card D →
+            (∀ (pw : D), π ≤ OneRound.Pr (P.Recovers pw)) →
+              ∃ M,
+                M.card ≤ f₀ ∧
+                  ∃ A,
+                    A.Queries (2 ^ 28 * q ^ 3) ∧
+                      (1 + 1 / 32) / ↑(Fintype.card D) - (1 - π) - 2 / ↑(Fintype.card K) ≤ A.advantage
+'OneRound.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.lower_bound_recoveries : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server D K : Type} [inst_3 : Fintype Server] [inst_4 : Fintype D] [inst_5 : Fintype K]
+  [Nonempty K] (P : OneRound.Protocol Y Server D K) {q f₀ : ℕ} {π : ℝ},
+  P.Queries q →
+    1 ≤ q →
+      f₀ < Fintype.card Server →
+        Fintype.card Server ≤ 2 * f₀ →
+          3 ≤ Fintype.card D →
+            (∀ (pw : D), π ≤ OneRound.Pr (P.Recovers pw)) →
+              ∃ M,
+                M.card ≤ f₀ ∧
+                  ∃ A,
+                    A.Queries (2 ^ 28 * q ^ 3) ∧
+                      (↑A.recoveries + 1 + 1 / 32) / ↑(Fintype.card D) - (1 - π) - 2 / ↑(Fintype.card K) ≤ A.advantage
+'OneRound.lower_bound_recoveries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Alg.run_each : ∀ {X : Type} {Y : X → Type} {ι : Type} {γ : ι → Type} (f : (i : ι) → OneRound.Alg Y (γ i))
+  (O : OneRound.Oracle Y) [inst : Fintype ι],
+  OneRound.Alg.run O (OneRound.Alg.each f) = fun i => OneRound.Alg.run O (f i)
+'OneRound.Alg.run_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Alg.run_list : ∀ {X : Type} {Y : X → Type} {ι : Type} {γ : ι → Type} (f : (i : ι) → OneRound.Alg Y (γ i))
+  (O : OneRound.Oracle Y) (l : List ι), OneRound.Alg.run O (OneRound.Alg.list f l) = fun i x => OneRound.Alg.run O (f i)
+'OneRound.Alg.run_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Alg.run_sub : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {α : Type} (O : OneRound.Oracle Y')
+  (f : (x : X) → OneRound.Alg Y' (Y x)) (A : OneRound.Alg Y α),
+  OneRound.Alg.run O (OneRound.Alg.sub f A) = OneRound.Alg.run (fun x => OneRound.Alg.run O (f x)) A
+'OneRound.Alg.run_sub' depends on axioms: [propext]
+@OneRound.Solution.Sharing.correct : OneRound.Claim.Sharing.correct
+'OneRound.Solution.Sharing.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Solution.Sharing.right_key : OneRound.Claim.Sharing.right_key
+'OneRound.Solution.Sharing.right_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Solution.Sharing.secure : OneRound.Claim.Sharing.secure
+'OneRound.Solution.Sharing.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Solution.Sharing.secure_hashed : OneRound.Claim.Sharing.secure_hashed
+'OneRound.Solution.Sharing.secure_hashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Solution.Tickets.correct : OneRound.Claim.Tickets.correct
+'OneRound.Solution.Tickets.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Solution.Tickets.right_key : OneRound.Claim.Tickets.right_key
+'OneRound.Solution.Tickets.right_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Solution.Tickets.secure : OneRound.Claim.Tickets.secure
+'OneRound.Solution.Tickets.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Solution.Tickets.secure_hashed : OneRound.Claim.Tickets.secure_hashed
+'OneRound.Solution.Tickets.secure_hashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Solution.lower_bound : OneRound.Claim.lower_bound
+'OneRound.Solution.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Solution.lower_bound_recoveries : OneRound.Claim.lower_bound_recoveries
+'OneRound.Solution.lower_bound_recoveries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Pr_const : ∀ {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] (p : Prop),
+  (OneRound.Pr fun x => p) = if p then 1 else 0
+'OneRound.Pins.Pr_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.binder_run : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) (star : OneRound.Sets Server π.f₀)
+  (O : OneRound.Oracle Y) (r : OneRound.Sharing.Coins star (OneRound.Sharing.game π V PRF M C word typed)),
+  have t := OneRound.Alg.run O (OneRound.Sharing.zero A qS qH qU star r);
+  have Bind := fun k a b => (k, a, Bool.true) ∈ t.requests ∧ (k, b, Bool.true) ∈ t.requests ∧ a.ℓ = b.ℓ ∧ a.x ≠ b.x;
+  have out := OneRound.Alg.run O (OneRound.Sharing.binder A qS qH qU star r);
+  ((∀ (k : Server) (a b : OneRound.Sharing.Req π), ¬Bind k a b) → out = Option.none) ∧
+    ((∃ k a b, Bind k a b) →
+      ∃ k a b,
+        Bind k a b ∧ out = Option.map (fun γ => (γ, (π.ctx a.ℓ.1 k, a.x, a.ω), π.ctx a.ℓ.1 k, b.x, b.ω)) (a.ℓ.2 k))
+'OneRound.Pins.Sharing.binder_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.binder_wins : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) (star : OneRound.Sets Server π.f₀)
+  (O : OneRound.Oracle Y) (r : OneRound.Sharing.Coins star (OneRound.Sharing.game π V PRF M C word typed)),
+  have t := OneRound.Alg.run O (OneRound.Sharing.zero A qS qH qU star r);
+  (∃ γ c x ω c' x' ω',
+      OneRound.Alg.run O (OneRound.Sharing.binder A qS qH qU star r) = Option.some (γ, (c, x, ω), c', x', ω') ∧
+        x ≠ x' ∧
+          OneRound.Alg.run O (π.Com.opens c γ x ω) = Bool.true ∧
+            OneRound.Alg.run O (π.Com.opens c' γ x' ω') = Bool.true) ↔
+    ∃ k a b, (k, a, Bool.true) ∈ t.requests ∧ (k, b, Bool.true) ∈ t.requests ∧ a.ℓ = b.ℓ ∧ a.x ≠ b.x
+'OneRound.Pins.Sharing.binder_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.blind_congr : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) {X' : Type} {Y' : X' → Type}
+  (call : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y' (OneRound.Sharing.Value π V Key x))
+  (commit : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y' π.Com.Γ) (O : OneRound.Oracle Y')
+  {X'' : Type} {Y'' : X'' → Type}
+  {call' : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y'' (OneRound.Sharing.Value π V Key x)}
+  {commit' : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y'' π.Com.Γ} (O' : OneRound.Oracle Y'')
+  (d : (OneRound.Sharing.game π V PRF M C word typed).Draw),
+  (∀ (x : OneRound.Sharing.Call π Key), OneRound.Alg.run O (call x) = OneRound.Alg.run O' (call' x)) →
+    (∀ (c : C) (S : OneRound.Sets Server π.T) (k : ↥↑S) (x : F),
+        OneRound.Alg.run O (commit c S k x) = OneRound.Alg.run O' (commit' c S k x)) →
+      OneRound.Alg.run O (OneRound.Sharing.blind A qS qH qU call commit d) =
+        OneRound.Alg.run O' (OneRound.Sharing.blind A qS qH qU call' commit' d)
+'OneRound.Pins.Sharing.blind_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.blind_run : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) (pw : D) (random : V) (s : F)
+  (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) {X' : Type} {Y' : X' → Type}
+  (call : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y' (OneRound.Sharing.Value π V Key x))
+  (commit : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y' π.Com.Γ) (O : OneRound.Oracle Y') (key : V)
+  (stored : Server → OneRound.Sharing.Stored π V Key),
+  OneRound.Alg.run (fun x => OneRound.Alg.run O (call x)) (OneRound.Sharing.setup π (word pw) (s, cs, cp, names)) =
+      (key, stored) →
+    OneRound.Alg.run O (OneRound.Sharing.blind A qS qH qU call commit (pw, random, (s, cs, cp, names), coins)) =
+      (OneRound.Alg.run O
+          (OneRound.Alg.play
+            (OneRound.Sharing.parties call commit (pw, random, (s, cs, cp, names), coins) key stored).step
+            (fun t => t.answers ≤ qS ∧ t.hashes ≤ qH ∧ t.tests ≤ qU) (A random fun k => stored ↑k)
+            (OneRound.Scheme.Game.Run.init (OneRound.Sharing.game π V PRF M C word typed)))).2
+'OneRound.Pins.Sharing.blind_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.domainPRF_value : ∀ {X : Type} {Y : X → Type} {Server Key Ctx F Rand Γ : Type} {T : ℕ}
+  (R : OneRound.Oracle Y) (H : Key × OneRound.Sets Server T × (Server → Option Γ) → F) (H' : Ctx × F × Rand → Γ)
+  (key : Key) (ℓ : OneRound.Sets Server T × (Server → Option Γ)),
+  OneRound.Alg.run ((R.both H).both H') (OneRound.Sharing.domainPRF key ℓ) = H (key, ℓ)
+'OneRound.Pins.Sharing.domainPRF_value' depends on axioms: [propext, Quot.sound]
+@OneRound.Pins.Sharing.eval_cases : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type} [inst : Field F]
+  (π : OneRound.Sharing.Params Y Server F) (O : OneRound.Oracle (OneRound.Sharing.Value π V Key))
+  (st : OneRound.Sharing.Stored π V Key) (ℓ : OneRound.Sharing.Label π) (n : OneRound.Sharing.Name π),
+  (st.key n = Option.none → OneRound.Alg.run O (OneRound.Sharing.eval π st ℓ n) = 0) ∧
+    ∀ (key : Key),
+      st.key n = Option.some key →
+        OneRound.Alg.run O (OneRound.Sharing.eval π st ℓ n) = O (OneRound.Sharing.Call.prf n key ℓ)
+'OneRound.Pins.Sharing.eval_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.game_fields : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type} [inst : Fintype Server]
+  [inst_1 : Field F] (π : OneRound.Sharing.Params Y Server F) [inst_2 : Fintype F] [inst_3 : Fintype Key]
+  [inst_4 : Nonempty Key] [inst_5 : Fintype X] [inst_6 : (x : X) → Fintype (Y x)] [inst_7 : Fintype V] {C D I : Type}
+  [inst_8 : Fintype C] [inst_9 : Fintype D] (PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F)
+  (M : Finset Server) (word : D ↪ F) (typed : I → D → F),
+  let G := OneRound.Sharing.game π V PRF M C word typed;
+  G.M = M ∧ G.word = word ∧ G.typed = typed ∧ G.oracle = OneRound.Sharing.oracle π PRF
+'OneRound.Pins.Sharing.game_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.hashCom_values : ∀ {X : Type} {Y : X → Type} {Ctx F Rand Γ : Type} [inst : Fintype Rand]
+  [inst_1 : Inhabited Rand] [inst_2 : Fintype Γ] (R : OneRound.Oracle Y) (H : Ctx × F × Rand → Γ) (c : Ctx) (x : F)
+  (ω : (OneRound.hashCom Y Ctx F Rand Γ).Rand) (γ : (OneRound.hashCom Y Ctx F Rand Γ).Γ),
+  OneRound.Alg.run (R.both H) ((OneRound.hashCom Y Ctx F Rand Γ).commit c x ω) = (H (c, x, ω), ω) ∧
+    (OneRound.Alg.run (R.both H) ((OneRound.hashCom Y Ctx F Rand Γ).opens c γ x ω) = Bool.true ↔ H (c, x, ω) = γ)
+'OneRound.Pins.Sharing.hashCom_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.hashed_fields : ∀ {X : Type} {Y : X → Type} {Server Key Ctx F Rand Γ : Type}
+  [inst : Fintype Rand] [inst_1 : Inhabited Rand] [inst_2 : Fintype Γ] {T : ℕ} (f₀ B : ℕ) (index : Server ↪ ℕ)
+  (point : Server ↪ F) (ctx : OneRound.Sets Server T → Server → Ctx),
+  let π := OneRound.Sharing.hashed Y Rand Γ Key f₀ B index point ctx;
+  π.T = T ∧
+    π.f₀ = f₀ ∧
+      π.B = B ∧
+        π.index = index ∧
+          π.point = point ∧ π.ctx = ctx ∧ π.Com = OneRound.hashCom (OneRound.Both Y fun x => F) Ctx F Rand Γ
+'OneRound.Pins.Sharing.hashed_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.hidden_iff : ∀ {X : Type} {Y : X → Type} {Server : Type} {M : Finset Server} {F : Type}
+  {π : OneRound.Sharing.Params Y Server F} (star B : OneRound.Sets Server π.f₀) (i k : Server),
+  (OneRound.Sharing.Hidden M star (Sum.inl B) ↔ B = star) ∧
+    (OneRound.Sharing.Hidden M star (Sum.inr s(i, k)) ↔ i ≠ k ∧ i ∉ M ∧ k ∉ M)
+'OneRound.Pins.Sharing.hidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.hidden_unheld : ∀ {X : Type} {Y : X → Type} {Server : Type} {M : Finset Server} {F : Type}
+  {π : OneRound.Sharing.Params Y Server F} (star : OneRound.Sets Server π.f₀),
+  M ⊆ ↑star →
+    ∀ {k : Server},
+      k ∈ M → ∀ {n : OneRound.Sharing.Name π}, OneRound.Sharing.Hidden M star n → ¬OneRound.Sharing.Holds π k n
+'OneRound.Pins.Sharing.hidden_unheld' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.hider_asks : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) (pw : D) (random : V) (s : F)
+  (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) (star : OneRound.Sets Server π.f₀) (H₂ : F × F → V × V)
+  (f : Subtype (OneRound.Sharing.Hidden M star) → OneRound.Sharing.Label π → F) (J : Finset (C × Fin π.T))
+  (i : C × Fin π.T),
+  ∃ commit,
+    OneRound.Sharing.hider A qS qH qU star J i (H₂, f, pw, random, (s, cs, cp, names), coins) =
+        OneRound.Sharing.hit (pw, random, (s, cs, cp, names), coins) <$>
+          OneRound.Sharing.blind A qS qH qU (fun x => (OneRound.Sharing.ideal PRF M star H₂ f x).left) commit
+            (pw, random, (s, cs, cp, names), coins) ∧
+      ∀ (c : C) (S : OneRound.Sets Server π.T) (k : ↥↑S) (x : F),
+        have name := (c, (Finset.equivFinOfCardEq S.property) k);
+        (name = i → commit c S k x = OneRound.Alg.inr (π.ctx S ↑k, x)) ∧
+          (name ≠ i → ∃ B, commit c S k x = Prod.fst <$> B.left)
+'OneRound.Pins.Sharing.hider_asks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.hider_once : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) (star : OneRound.Sets Server π.f₀)
+  (O : OneRound.Oracle Y) (J : Finset (C × Fin π.T)) (i : C × Fin π.T) (Z : π.Ctx × F → π.Com.Γ)
+  (r : OneRound.Sharing.Coins star (OneRound.Sharing.game π V PRF M C word typed)),
+  OneRound.Alg.run (O.both Z) (OneRound.Sharing.hider A qS qH qU star J i r).once =
+    OneRound.Alg.run (O.both Z) (OneRound.Sharing.hider A qS qH qU star J i r)
+'OneRound.Pins.Sharing.hider_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.hider_run : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) (pw : D) (random : V) (s : F)
+  (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) (star : OneRound.Sets Server π.f₀)
+  (O : OneRound.Oracle Y) (H₂ : F × F → V × V)
+  (f : Subtype (OneRound.Sharing.Hidden M star) → OneRound.Sharing.Label π → F) (J : Finset (C × Fin π.T))
+  (i : C × Fin π.T) (Z : π.Ctx × F → π.Com.Γ) (γ : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → π.Com.Γ),
+  (∀ (c : C) (S : OneRound.Sets Server π.T) (k : ↥↑S) (x : F),
+      have name := (c, (Finset.equivFinOfCardEq S.property) k);
+      (name = i → γ c S k x = Z (π.ctx S ↑k, x)) ∧
+        (name ≠ i → name ∈ J → γ c S k x = (fun c S k x => (OneRound.Alg.run O ⋯).1) c S (↑k) 0) ∧
+          (name ≠ i → name ∉ J → γ c S k x = (fun c S k x => (OneRound.Alg.run O ⋯).1) c S (↑k) x)) →
+    OneRound.Alg.run (O.both Z)
+        (OneRound.Sharing.hider A qS qH qU star J i (H₂, f, pw, random, (s, cs, cp, names), coins)) =
+      OneRound.Sharing.hit (pw, random, (s, cs, cp, names), coins)
+        (OneRound.Pins.Sharing.ended qS qH qU A star O H₂ f γ (pw, random, (s, cs, cp, names), coins))
+'OneRound.Pins.Sharing.hider_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.hit_iff : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} {F : Type} [inst_8 : Field F]
+  [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} (pw : D) (random : V)
+  (s : F) (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand))
+  (t : (OneRound.Sharing.game π V PRF M C word typed).Run),
+  OneRound.Sharing.hit (pw, random, (s, cs, cp, names), coins) t = Bool.true ↔
+    OneRound.Sharing.Call.h₂ (s, word pw) ∈ t.asked
+'OneRound.Pins.Sharing.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.hit_one : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} (pw : D) (random : V)
+  (s : F) (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) (star : OneRound.Sets Server π.f₀)
+  (O : OneRound.Oracle Y) (H₂ : F × F → V × V)
+  (f : Subtype (OneRound.Sharing.Hidden M star) → OneRound.Sharing.Label π → F)
+  (γ : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → π.Com.Γ) (p : F × F),
+  OneRound.Sharing.hit (pw, random, (s, cs, cp, names), coins)
+        (OneRound.Pins.Sharing.ended qS qH qU
+          (fun x x_1 =>
+            OneRound.Alg.ask (OneRound.Scheme.Game.Move.query (OneRound.Sharing.Call.h₂ p) trivial) fun x =>
+              OneRound.Alg.ret Bool.false)
+          star O H₂ f γ (pw, random, (s, cs, cp, names), coins)) =
+      Bool.true ↔
+    p = (s, word pw) ∧ 1 ≤ qH
+'OneRound.Pins.Sharing.hit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.holds : ∀ {X : Type} {Y : X → Type} {Server F : Type} (π : OneRound.Sharing.Params Y Server F)
+  (k i j : Server) (A : OneRound.Sets Server π.f₀),
+  (OneRound.Sharing.Holds π k (Sum.inl A) ↔ k ∉ ↑A) ∧
+    (OneRound.Sharing.Holds π k (Sum.inr s(i, j)) ↔ (k = i ∨ k = j) ∧ i ≠ j)
+'OneRound.Pins.Sharing.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.ideal_values : ∀ {X : Type} {Y : X → Type} {Server V Key : Type} {M : Finset Server} {F : Type}
+  {π : OneRound.Sharing.Params Y Server F} {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F}
+  (star : OneRound.Sets Server π.f₀) (O : OneRound.Oracle Y) (H₂ : F × F → V × V)
+  (f : Subtype (OneRound.Sharing.Hidden M star) → OneRound.Sharing.Label π → F),
+  (∀ (n : Subtype (OneRound.Sharing.Hidden M star)) (key : Key) (ℓ : OneRound.Sharing.Label π),
+      OneRound.Alg.run O (OneRound.Sharing.ideal PRF M star H₂ f (OneRound.Sharing.Call.prf (↑n) key ℓ)) = f n ℓ) ∧
+    ∀ (x : OneRound.Sharing.Call π Key),
+      (∀ (n : OneRound.Sharing.Name π) (key : Key) (ℓ : OneRound.Sharing.Label π),
+          x = OneRound.Sharing.Call.prf n key ℓ → ¬OneRound.Sharing.Hidden M star n) →
+        OneRound.Alg.run O (OneRound.Sharing.ideal PRF M star H₂ f x) = OneRound.Sharing.oracle π PRF (O, H₂) x
+'OneRound.Pins.Sharing.ideal_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.keys_run : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) (pw : D) (random : V) (s : F)
+  (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) (star : OneRound.Sets Server π.f₀)
+  (O : OneRound.Oracle Y) (H₂ : F × F → V × V)
+  (f : Subtype (OneRound.Sharing.Hidden M star) → OneRound.Sharing.Label π → F),
+  OneRound.Alg.run (O.both fun p => f p.1 p.2)
+      (OneRound.Sharing.keys A qS qH qU star (H₂, pw, random, (s, cs, cp, names), coins)) =
+    OneRound.Sharing.hit (pw, random, (s, cs, cp, names), coins)
+      (OneRound.Pins.Sharing.ended qS qH qU A star O H₂ f
+        (fun c S k x => (fun c S k x => (OneRound.Alg.run O (π.Com.commit (π.ctx S k) x ((coins c).2 k))).1) c S (↑k) x)
+        (pw, random, (s, cs, cp, names), coins))
+'OneRound.Pins.Sharing.keys_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.next_equal : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type} [inst : Fintype Server]
+  [inst_1 : Field F] (π : OneRound.Sharing.Params Y Server F) (O : OneRound.Oracle (OneRound.Sharing.Value π V Key))
+  (S : OneRound.Sets Server π.T) (pw : F) (coins : ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand))
+  (replies : Server → Option (V × F)),
+  1 ≤ π.T →
+    ∀ (γ : Server → Option π.Com.Γ) (typed : F) (C : V) (r : Server → F),
+      (∀ k ∈ ↑S, replies k = Option.some (C, r k)) →
+        have y := O (OneRound.Sharing.Call.h₂ (∑ k ∈ ↑S, r k, typed));
+        OneRound.Alg.run O (OneRound.Sharing.next π (OneRound.Sharing.Client.asked (S, γ) typed) pw coins replies) =
+          (OneRound.Sharing.Client.done, fun x => Option.none,
+            Option.some (if y.1 = C then Option.some y.2 else Option.none))
+'OneRound.Pins.Sharing.next_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.next_fresh : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type} [inst : Fintype Server]
+  [inst_1 : Field F] (π : OneRound.Sharing.Params Y Server F) (O : OneRound.Oracle (OneRound.Sharing.Value π V Key))
+  (S : OneRound.Sets Server π.T) (pw : F) (coins : ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand))
+  (replies : Server → Option (V × F)),
+  have made := fun k =>
+    OneRound.Alg.run (fun x => O (OneRound.Sharing.Call.pub x))
+      (π.Com.commit (π.ctx S k) (OneRound.Sharing.share π coins.1 pw k) (coins.2 k));
+  have ℓ := (S, fun k => if k ∈ ↑S then Option.some (made k).1 else Option.none);
+  OneRound.Alg.run O (OneRound.Sharing.next π (OneRound.Sharing.Client.fresh S) pw coins replies) =
+    (OneRound.Sharing.Client.asked ℓ pw, fun k =>
+      if k ∈ ↑S then Option.some { ℓ := ℓ, x := OneRound.Sharing.share π coins.1 pw k, ω := (made k).2 }
+      else Option.none,
+      Option.none)
+'OneRound.Pins.Sharing.next_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.next_unequal : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type} [inst : Fintype Server]
+  [inst_1 : Field F] (π : OneRound.Sharing.Params Y Server F) (O : OneRound.Oracle (OneRound.Sharing.Value π V Key))
+  (S : OneRound.Sets Server π.T) (pw : F) (coins : ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand))
+  (replies : Server → Option (V × F)) (γ : Server → Option π.Com.Γ) (typed : F) {k k' : Server},
+  k ∈ ↑S →
+    k' ∈ ↑S →
+      replies k = Option.none ∨ Option.map Prod.fst (replies k) ≠ Option.map Prod.fst (replies k') →
+        OneRound.Alg.run O (OneRound.Sharing.next π (OneRound.Sharing.Client.asked (S, γ) typed) pw coins replies) =
+            (OneRound.Sharing.Client.done, fun x => Option.none, Option.some Option.none) ∧
+          OneRound.Alg.run O (OneRound.Sharing.next π OneRound.Sharing.Client.done pw coins replies) =
+            (OneRound.Sharing.Client.done, fun x => Option.none, Option.none)
+'OneRound.Pins.Sharing.next_unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.oracle_values : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type}
+  (π : OneRound.Sharing.Params Y Server F) (PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F)
+  (R : OneRound.Oracle Y) (H₂ : F × F → V × V) (x : X) (q : F × F) (n : OneRound.Sharing.Name π) (key : Key)
+  (ℓ : OneRound.Sharing.Label π),
+  OneRound.Sharing.oracle π PRF (R, H₂) (OneRound.Sharing.Call.pub x) = R x ∧
+    OneRound.Sharing.oracle π PRF (R, H₂) (OneRound.Sharing.Call.h₂ q) = H₂ q ∧
+      OneRound.Sharing.oracle π PRF (R, H₂) (OneRound.Sharing.Call.prf n key ℓ) = OneRound.Alg.run R (PRF key ℓ)
+'OneRound.Pins.Sharing.oracle_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.parties_asked : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} {F : Type} [inst_8 : Field F]
+  [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} (pw : D) (random : V)
+  (s : F) (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) {X' : Type} {Y' : X' → Type}
+  (call : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y' (OneRound.Sharing.Value π V Key x))
+  (commit : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y' π.Com.Γ) (O : OneRound.Oracle Y') (key : V)
+  (stored : Server → OneRound.Sharing.Stored π V Key) (c : C) (m : I) (ℓ : OneRound.Sharing.Label π) (pw' : F)
+  (replies : Server → Option (OneRound.Sharing.scheme π V Key).Rep) (C' : Server → V) (r' : Server → F),
+  (∀ k ∈ ↑ℓ.1, replies k = Option.some (C' k, r' k)) →
+    have r := fun k =>
+      OneRound.Alg.run (fun x => OneRound.Alg.run O (call x))
+        (OneRound.Sharing.value π k (stored k) ℓ (OneRound.Sharing.share π (coins c).1 pw' k));
+    OneRound.Alg.run O
+        ((OneRound.Sharing.parties call commit (pw, random, (s, cs, ⋯), coins) key stored).next c m
+          (OneRound.Sharing.Client.asked ℓ pw') replies) =
+      (OneRound.Sharing.Client.done, fun x => Option.none,
+        Option.some
+          (if pw' = word pw ∧ (∀ (k : Server), ⋯ → C' k = (stored k).C) ∧ ∑ k ∈ ⋯ with k ∈ M, (r' k - r k) = 0 then
+            Option.some key
+          else Option.none))
+'OneRound.Pins.Sharing.parties_asked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.parties_fields : ∀ {X : Type} {Y : X → Type} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V]
+  [inst_4 : Fintype Key] [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server}
+  {F : Type} [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} (pw : D) (random : V)
+  (s : F) (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) {X' : Type} {Y' : X' → Type}
+  (call : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y' (OneRound.Sharing.Value π V Key x))
+  (commit : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y' π.Com.Γ) (key : V)
+  (stored : Server → OneRound.Sharing.Stored π V Key) (k : V),
+  (OneRound.Sharing.parties call commit (pw, random, (s, cs, cp, names), coins) key stored).ask = call ∧
+    (OneRound.Sharing.parties call commit (pw, random, (s, cs, cp, names), coins) key stored).key = key ∧
+      (OneRound.Sharing.parties call commit (pw, random, (s, cs, cp, names), coins) key stored).hide k = random
+'OneRound.Pins.Sharing.parties_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.parties_fresh : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} {F : Type} [inst_8 : Field F]
+  [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} (pw : D) (random : V)
+  (s : F) (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) {X' : Type} {Y' : X' → Type}
+  (call : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y' (OneRound.Sharing.Value π V Key x))
+  (commit : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y' π.Com.Γ) (O : OneRound.Oracle Y') (key : V)
+  (stored : Server → OneRound.Sharing.Stored π V Key) (c : C) (m : I) (S : OneRound.Sets Server π.T)
+  (replies : Server → Option (OneRound.Sharing.scheme π V Key).Rep),
+  have x := OneRound.Sharing.share π (coins c).1 (typed m pw);
+  have made := fun k =>
+    OneRound.Alg.run (fun x => (fun x => OneRound.Alg.run O (call x)) (OneRound.Sharing.Call.pub x))
+      (π.Com.commit (π.ctx S k) (x k) ((coins c).2 k));
+  have ℓ :=
+    (S, fun k =>
+      if h : k ∈ ↑S then Option.some (if k ∈ M then (made k).1 else OneRound.Alg.run O (commit c S ⟨k, h⟩ (x k)))
+      else Option.none);
+  OneRound.Alg.run O
+      ((OneRound.Sharing.parties call commit (pw, random, (s, cs, cp, names), coins) key stored).next c m
+        (OneRound.Sharing.Client.fresh S) replies) =
+    (OneRound.Sharing.Client.asked ℓ (typed m pw), fun k =>
+      if k ∈ ↑S then
+        Option.some
+          (if k ∈ M then { ℓ := ℓ, x := x k, ω := (made k).2 } else { ℓ := ℓ, x := 0, ω := Inhabited.default })
+      else Option.none,
+      Option.none)
+'OneRound.Pins.Sharing.parties_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.parties_queries : ∀ {X : Type} {Y : X → Type} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V]
+  [inst_4 : Fintype Key] [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server}
+  {F : Type} [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} (pw : D) (random : V)
+  (s : F) (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) {X' : Type} {Y' : X' → Type}
+  (call : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y' (OneRound.Sharing.Value π V Key x))
+  (commit : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y' π.Com.Γ) (O : OneRound.Oracle Y') (key : V)
+  (stored : Server → OneRound.Sharing.Stored π V Key) (c : C) (m : I) (S : OneRound.Sets Server π.T)
+  (ℓ : OneRound.Sharing.Label π) (pw' : F) (replies : Server → Option (OneRound.Sharing.scheme π V Key).Rep) (p : X'),
+  have x := OneRound.Sharing.share π (coins c).1 (typed m pw);
+  (p ∈
+        OneRound.Alg.queried O
+          ((OneRound.Sharing.parties call commit (pw, random, (s, ⋯), coins) key stored).next c m
+            (OneRound.Sharing.Client.fresh S) replies) ↔
+      ∃ k,
+        if ↑k ∈ M then
+          p ∈
+            OneRound.Alg.queried O
+              (OneRound.Alg.sub call (OneRound.Sharing.pub π (π.Com.commit (π.ctx S ⋯) (x ⋯) ((coins c).2 ⋯))))
+        else p ∈ OneRound.Alg.queried O (commit c S k (x ↑k))) ∧
+    (p ∈
+        OneRound.Alg.queried O
+          ((OneRound.Sharing.parties call commit (pw, random, (s, ⋯), coins) key stored).next c m
+            (OneRound.Sharing.Client.asked ℓ pw') replies) ↔
+      ∃ k ∈ ↑ℓ.1,
+        k ∈ M ∧
+          p ∈
+            OneRound.Alg.queried O
+              (OneRound.Alg.sub call (OneRound.Sharing.value π k (stored k) ℓ (OneRound.Sharing.share π ⋯ pw' k))))
+'OneRound.Pins.Sharing.parties_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.parties_refused : ∀ {X : Type} {Y : X → Type} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V]
+  [inst_4 : Fintype Key] [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server}
+  {F : Type} [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} (pw : D) (random : V)
+  (s : F) (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) {X' : Type} {Y' : X' → Type}
+  (call : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y' (OneRound.Sharing.Value π V Key x))
+  (commit : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y' π.Com.Γ) (O : OneRound.Oracle Y') (key : V)
+  (stored : Server → OneRound.Sharing.Stored π V Key) (c : C) (m : I) (ℓ : OneRound.Sharing.Label π) (pw' : F)
+  (replies : Server → Option (OneRound.Sharing.scheme π V Key).Rep) {k : Server},
+  k ∈ ↑ℓ.1 →
+    replies k = Option.none →
+      OneRound.Alg.run O
+            ((OneRound.Sharing.parties call commit (pw, random, (s, cs, ⋯), coins) key stored).next c m
+              (OneRound.Sharing.Client.asked ℓ pw') replies) =
+          (OneRound.Sharing.Client.done, fun x => Option.none, Option.some Option.none) ∧
+        OneRound.Alg.run O
+            ((OneRound.Sharing.parties call commit (pw, random, (s, cs, ⋯), coins) key stored).next c m
+              OneRound.Sharing.Client.done replies) =
+          (OneRound.Sharing.Client.done, fun x => Option.none, Option.none)
+'OneRound.Pins.Sharing.parties_refused' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.parties_serve : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} {F : Type} [inst_8 : Field F]
+  [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} (pw : D) (random : V)
+  (s : F) (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) {X' : Type} {Y' : X' → Type}
+  (call : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y' (OneRound.Sharing.Value π V Key x))
+  (commit : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y' π.Com.Γ) (O : OneRound.Oracle Y') (key : V)
+  (stored : Server → OneRound.Sharing.Stored π V Key) (k : Server) (n : ℕ)
+  (count : (OneRound.Sharing.scheme π V Key).State) (replied : (OneRound.Sharing.scheme π V Key).Session)
+  (req : (OneRound.Sharing.scheme π V Key).Req),
+  OneRound.Alg.run O
+      ((OneRound.Sharing.parties call commit (pw, random, (s, cs, cp, names), coins) key stored).serve k (Sum.inl n)
+        count replied req) =
+    OneRound.Alg.run (fun x => OneRound.Alg.run O (call x)) (OneRound.Sharing.serve π k (stored k) count replied req)
+'OneRound.Pins.Sharing.parties_serve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.parties_serve_agrees : ∀ {X : Type} {Y : X → Type} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V]
+  [inst_4 : Fintype Key] [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server}
+  {F : Type} [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} (pw : D) (random : V)
+  (s : F) (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) {X' : Type} {Y' : X' → Type}
+  (call : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y' (OneRound.Sharing.Value π V Key x))
+  (commit : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y' π.Com.Γ) (O : OneRound.Oracle Y') (key : V)
+  (stored : Server → OneRound.Sharing.Stored π V Key) (c : C) (S : OneRound.Sets Server π.T) (k : Server)
+  (count : (OneRound.Sharing.scheme π V Key).State) (replied : (OneRound.Sharing.scheme π V Key).Session) (pw' : F)
+  (replies : Server → Option (V × F)) (req : (OneRound.Sharing.scheme π V Key).Req) (req' : OneRound.Sharing.Req π),
+  (OneRound.Alg.run (fun x => OneRound.Alg.run O (call x))
+              (OneRound.Sharing.next π (OneRound.Sharing.Client.fresh S) pw' (coins c) replies)).2.1
+        k =
+      Option.some req' →
+    have r :=
+      OneRound.Alg.run O
+        ((OneRound.Sharing.parties call commit (pw, random, (s, ⋯), coins) key stored).serve k (Sum.inr c) count replied
+          req);
+    have r' :=
+      OneRound.Alg.run (fun x => OneRound.Alg.run O (call x))
+        (OneRound.Sharing.serve π k (stored k) count replied req');
+    Option.map Prod.fst r.1 = Option.map Prod.fst r'.1 ∧ r.2 = r'.2
+'OneRound.Pins.Sharing.parties_serve_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.parties_serve_client : ∀ {X : Type} {Y : X → Type} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V]
+  [inst_4 : Fintype Key] [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server}
+  {F : Type} [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F} (pw : D) (random : V)
+  (s : F) (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) {X' : Type} {Y' : X' → Type}
+  (call : (x : OneRound.Sharing.Call π Key) → OneRound.Alg Y' (OneRound.Sharing.Value π V Key x))
+  (commit : C → (S : OneRound.Sets Server π.T) → ↥↑S → F → OneRound.Alg Y' π.Com.Γ) (key : V)
+  (stored : Server → OneRound.Sharing.Stored π V Key) (c : C) (k : Server)
+  (count : (OneRound.Sharing.scheme π V Key).State) (replied : (OneRound.Sharing.scheme π V Key).Session)
+  (req : (OneRound.Sharing.scheme π V Key).Req),
+  have r :=
+    (OneRound.Sharing.parties call commit (pw, random, (s, cs, cp, names), coins) key stored).serve k (Sum.inr c) count
+      replied req;
+  (replied = Bool.false → count < π.B → r = Pure.pure (Option.some ((stored k).C, 0), count + 1, Bool.true)) ∧
+    (replied = Bool.true ∨ π.B ≤ count → r = Pure.pure (Option.none, count, Bool.true))
+'OneRound.Pins.Sharing.parties_serve_client' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.scheme_fields : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type} [inst : Fintype Server]
+  [inst_1 : Field F] (π : OneRound.Sharing.Params Y Server F) (S : OneRound.Sets Server π.T) [inst_2 : Fintype F]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] (x : X) (q : F × F) (n : OneRound.Sharing.Name π) (key : Key)
+  (ℓ : OneRound.Sharing.Label π) (req : (OneRound.Sharing.scheme π V Key).Req),
+  let P := OneRound.Sharing.scheme π V Key;
+  (P.Public (OneRound.Sharing.Call.pub x) ∧
+      P.Public (OneRound.Sharing.Call.h₂ q) ∧ ¬P.Public (OneRound.Sharing.Call.prf n key ℓ)) ∧
+    (¬P.Counted (OneRound.Sharing.Call.pub x) ∧
+        P.Counted (OneRound.Sharing.Call.h₂ q) ∧ ¬P.Counted (OneRound.Sharing.Call.prf n key ℓ)) ∧
+      P.Last req ∧
+        P.state = 0 ∧ P.session = Bool.false ∧ P.start S = OneRound.Sharing.Client.fresh S ∧ P.shown req = req.ℓ
+'OneRound.Pins.Sharing.scheme_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.scheme_parties : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type} [inst : Fintype Server]
+  [inst_1 : Field F] (π : OneRound.Sharing.Params Y Server F) [inst_2 : Fintype F] [inst_3 : Fintype Key]
+  [inst_4 : Nonempty Key],
+  let P := OneRound.Sharing.scheme π V Key;
+  P.setup = OneRound.Sharing.setup π ∧
+    P.serve = OneRound.Sharing.serve π ∧
+      P.next = OneRound.Sharing.next π ∧
+        P.Coins₀ = (F × ↥(OneRound.Poly F (π.T - 1)) × ↥(OneRound.Poly F π.f₀) × (OneRound.Sharing.Name π → Key)) ∧
+          P.Coins = (↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) ∧
+            ∀ (d : ℕ) (p : Polynomial F), p ∈ OneRound.Poly F d ↔ p.natDegree ≤ d
+'OneRound.Pins.Sharing.scheme_parties' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.serve_cases : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type} [inst : Fintype Server]
+  [inst_1 : Field F] (π : OneRound.Sharing.Params Y Server F) (O : OneRound.Oracle (OneRound.Sharing.Value π V Key))
+  (k : Server) (st : OneRound.Sharing.Stored π V Key) (count : ℕ) (replied : Bool) (req : OneRound.Sharing.Req π),
+  OneRound.Alg.run O (OneRound.Sharing.serve π k st count replied req) =
+    if
+        replied = Bool.false ∧
+          (∀ (i : Server), i ∈ ↑req.ℓ.1 ↔ (req.ℓ.2 i).isSome = Bool.true) ∧
+            count < π.B ∧
+              ∃ γ,
+                req.ℓ.2 k = Option.some γ ∧
+                  OneRound.Alg.run (fun x => O (OneRound.Sharing.Call.pub x))
+                      (π.Com.opens (π.ctx req.ℓ.1 k) γ req.x req.ω) =
+                    Bool.true then
+      (Option.some (st.C, OneRound.Alg.run O (OneRound.Sharing.value π k st req.ℓ req.x)), count + 1, Bool.true)
+    else (Option.none, count, Bool.true)
+'OneRound.Pins.Sharing.serve_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.setup_values : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type} [inst : Field F]
+  (π : OneRound.Sharing.Params Y Server F) (O : OneRound.Oracle (OneRound.Sharing.Value π V Key)) (pw s : F)
+  (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (key : OneRound.Sharing.Name π → Key) (k : Server)
+  (n : OneRound.Sharing.Name π),
+  have r := OneRound.Alg.run O (OneRound.Sharing.setup π pw (s, cs, cp, key));
+  r.1 = (O (OneRound.Sharing.Call.h₂ (s, pw))).2 ∧
+    (r.2 k).C = (O (OneRound.Sharing.Call.h₂ (s, pw))).1 ∧
+      (r.2 k).s = OneRound.Sharing.share π cs s k ∧
+        (r.2 k).p = OneRound.Sharing.share π cp pw k ∧
+          (r.2 k).key n = if OneRound.Sharing.Holds π k n then Option.some (key n) else Option.none
+'OneRound.Pins.Sharing.setup_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.share_eval : ∀ {X : Type} {Y : X → Type} {Server F : Type} [inst : Field F]
+  (π : OneRound.Sharing.Params Y Server F) {d : ℕ} (c : ↥(OneRound.Poly F d)) (x : F) (k : Server),
+  OneRound.Sharing.share π c x k =
+    Polynomial.eval (π.point k) (↑c - Polynomial.C (Polynomial.eval 0 ↑c) + Polynomial.C x)
+'OneRound.Pins.Sharing.share_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.value_eq : ∀ {X : Type} {Y : X → Type} {Server F V Key : Type} [inst : Fintype Server]
+  [inst_1 : Field F] (π : OneRound.Sharing.Params Y Server F) (O : OneRound.Oracle (OneRound.Sharing.Value π V Key))
+  (k : Server) (st : OneRound.Sharing.Stored π V Key) (ℓ : OneRound.Sharing.Label π) (x : F),
+  have f := fun n => OneRound.Alg.run O (OneRound.Sharing.eval π st ℓ n);
+  OneRound.Alg.run O (OneRound.Sharing.value π k st ℓ x) =
+    OneRound.Sharing.β π (↑ℓ.1) k *
+        (st.s + (∑ A, if k ∈ ↑A then 0 else OneRound.Sharing.φ π (↑A) k * f (Sum.inl A)) * (st.p - x)) +
+      ∑ i ∈ ↑ℓ.1, if π.index k < π.index i then f (Sum.inr s(i, k)) else if i = k then 0 else -f (Sum.inr s(i, k))
+'OneRound.Pins.Sharing.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.weights : ∀ {X : Type} {Y : X → Type} {Server F : Type} [inst : Field F]
+  (π : OneRound.Sharing.Params Y Server F) {i j k : Server},
+  i ≠ j →
+    i ≠ k →
+      j ≠ k →
+        OneRound.Sharing.β π {k, i, j} k = π.point i / (π.point i - π.point k) * (π.point j / (π.point j - π.point k)) ∧
+          OneRound.Sharing.φ π {i, j} k = (1 - π.point k / π.point i) * (1 - π.point k / π.point j)
+'OneRound.Pins.Sharing.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.zero_run : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) (pw : D) (random : V) (s : F)
+  (cs : ↥(OneRound.Poly F (π.T - 1))) (cp : ↥(OneRound.Poly F π.f₀)) (names : OneRound.Sharing.Name π → Key)
+  (coins : C → ↥(OneRound.Poly F π.f₀) × (Server → π.Com.Rand)) (star : OneRound.Sets Server π.f₀)
+  (O : OneRound.Oracle Y) (H₂ : F × F → V × V)
+  (f : Subtype (OneRound.Sharing.Hidden M star) → OneRound.Sharing.Label π → F),
+  OneRound.Alg.run O (OneRound.Sharing.zero A qS qH qU star (H₂, f, pw, random, (s, cs, cp, names), coins)) =
+    OneRound.Pins.Sharing.ended qS qH qU A star O H₂ f
+      (fun c S k x => (fun c S k x => (OneRound.Alg.run O (π.Com.commit (π.ctx S k) x ((coins c).2 k))).1) c S (↑k) 0)
+      (pw, random, (s, cs, cp, names), coins)
+'OneRound.Pins.Sharing.zero_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Sharing.zero_served : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {F : Type}
+  [inst_8 : Field F] [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) (star : OneRound.Sets Server π.f₀)
+  (O : OneRound.Oracle Y) (r : OneRound.Sharing.Coins star (OneRound.Sharing.game π V PRF M C word typed)) {k : Server}
+  {req : (OneRound.Sharing.scheme π V Key).Req},
+  (k, req, Bool.true) ∈ (OneRound.Alg.run O (OneRound.Sharing.zero A qS qH qU star r)).requests →
+    ∃ γ, req.ℓ.2 k = Option.some γ ∧ OneRound.Alg.run O (π.Com.opens (π.ctx req.ℓ.1 k) γ req.x req.ω) = Bool.true
+'OneRound.Pins.Sharing.zero_served' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.busy_queries : ∀ {X : Type} (q : ℕ) (x : X) (a b c d : ℕ),
+  (OneRound.Pins.Split.busy x a b c d).Queries q ↔ a ≤ q ∧ b ≤ q ∧ c ≤ q ∧ d ≤ q
+'OneRound.Pins.Split.busy_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.likely₁ : ∀ {X C : Type} (q e : ℕ) [inst : Fintype X] [inst_1 : Fintype C] (pw : C → List X),
+  OneRound.Pins.likely ((OneRound.Pins.Split.reads X C).scene₁ pw) (OneRound.Split.η q e) =
+    OneRound.Pins.Split.heavy₁ q e pw
+'OneRound.Pins.Split.likely₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.likely₂ : ∀ {X C : Type} (q e : ℕ) [inst : Fintype X] [inst_1 : Fintype C] (pw pw₀ : C → List X)
+  (pub : Unit) (E₀ : OneRound.Part fun x => Unit),
+  OneRound.Pins.likely ((OneRound.Pins.Split.reads X C).scene₂ pw pw₀ pub E₀) (OneRound.Split.θ q e) =
+    OneRound.Pins.Split.heavy₂ q e pw pw₀
+'OneRound.Pins.Split.likely₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.Split.parameters : (OneRound.Split.ν 3 5 = 900 ∧
+    OneRound.Split.μ 3 5 = 67725 ∧ OneRound.Split.θ 3 5 = 1 / 30 ∧ OneRound.Split.η 3 5 = 1 / 4515) ∧
+  OneRound.Split.ν 7 1 = 196 ∧
+    OneRound.Split.μ 7 1 = 1421 ∧ OneRound.Split.θ 7 1 = 1 / 14 ∧ OneRound.Split.η 7 1 = 1 / 203
+'OneRound.Pins.Split.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.probe_W : ∀ {X B C : Type} (q e : ℕ) (x₁ x₂ : X)
+  (out : B → B × B × C → (B × C) × B × C × B → C → B → Option C) (pw pw₀ : X × X) (O : X → B) (cu cv : C)
+  [inst : Fintype X] [inst_1 : Fintype B] [inst_2 : Fintype C] (α β : X × X),
+  have τ := (OneRound.Pins.Split.probe x₁ x₂ out).W q e pw pw₀ α β (O, cu, cv);
+  τ.pub = O α.1 ∧ τ.m₁ = O β.2
+'OneRound.Pins.Split.probe_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.probe_finds : ∀ {X B C : Type} (x₁ x₂ : X)
+  (out : B → B × B × C → (B × C) × B × C × B → C → B → Option C) (pw pw₀ : X × X) (O R : X → B) (cu cv c₁ c₂ : C)
+  (cand :
+    B →
+      (OneRound.Pins.Split.probe x₁ x₂ out).St₂ →
+        C →
+          (OneRound.Pins.Split.probe x₁ x₂ out).R₁ →
+            (OneRound.Oracle fun x => B) → C → OneRound.Alg (fun x => B) (Option C)),
+  (OneRound.Pins.Split.probe x₁ x₂ out).Finds cand pw pw₀ ((cv, R, c₂), O, cu, c₁) ↔
+    OneRound.Alg.run O (cand (O pw.1) (O pw.1) cv ((O pw.1, cu), O pw₀.2, c₁, O x₁) R c₂) = Option.some cu
+'OneRound.Pins.Split.probe_finds' does not depend on any axioms
+@OneRound.Pins.Split.probe_g : ∀ {X B C : Type} (q e : ℕ) (x₁ x₂ : X)
+  (out : B → B × B × C → (B × C) × B × C × B → C → B → Option C) (pw pw₀ : X × X) [inst : Fintype X]
+  [inst_1 : Fintype B] [inst_2 : Fintype C] (τ : (OneRound.Pins.Split.probe x₁ x₂ out).Transcript),
+  (OneRound.Pins.Split.probe x₁ x₂ out).g q e pw pw₀ τ =
+    {u | u.2 pw.1 = τ.pub ∧ τ.E₀.Agrees u.2}.expect fun u =>
+      {v | τ.E₀.fill v.2 pw.2 = τ.m₁ ∧ τ.E.Agrees (τ.E₀.fill v.2)}.expect fun v =>
+        OneRound.Pr ((OneRound.Pins.Split.probe x₁ x₂ out).Succeeds q e pw pw₀ τ u v)
+'OneRound.Pins.Split.probe_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.probe_recovers : ∀ {X B C : Type} (x₁ x₂ : X)
+  (out : B → B × B × C → (B × C) × B × C × B → C → B → Option C) (pw : X × X) (O : X → B) (cu cv c₁ c₂ : C),
+  (OneRound.Pins.Split.probe x₁ x₂ out).Recovers pw (O, cu, cv, c₁, c₂) ↔
+    out (O pw.1) (O pw.1, O pw.2, cv) ((O pw.1, cu), O pw.2, c₁, O x₁) c₂ (O x₂) = Option.some cu
+'OneRound.Pins.Split.probe_recovers' does not depend on any axioms
+@OneRound.Pins.Split.probe_scene₁ : ∀ {X B C : Type} (x₁ x₂ : X)
+  (out : B → B × B × C → (B × C) × B × C × B → C → B → Option C) (pw : X × X) (O : X → B) (cu : C),
+  have s := (OneRound.Pins.Split.probe x₁ x₂ out).scene₁ pw;
+  s.oracle (cu, O) = O ∧ s.seen (cu, O) = O pw.1 ∧ s.asked (cu, O) = {pw.1}
+'OneRound.Pins.Split.probe_scene₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.probe_scene₂ : ∀ {X B C : Type} (x₁ x₂ : X)
+  (out : B → B × B × C → (B × C) × B × C × B → C → B → Option C) (pw pw₀ : X × X) (R : X → B) (cv : C) (pub : B)
+  (E₀ : OneRound.Part fun x => B),
+  have s := (OneRound.Pins.Split.probe x₁ x₂ out).scene₂ pw pw₀ pub E₀;
+  (∀ (β : Bool), s.oracle (β, cv, R) = E₀.fill R) ∧
+    s.seen (Bool.true, cv, R) = E₀.fill R pw.2 ∧
+      s.seen (Bool.false, cv, R) = E₀.fill R pw₀.2 ∧
+        s.asked (Bool.true, cv, R) = {pw.2} ∧ s.asked (Bool.false, cv, R) = {pw₀.2}
+'OneRound.Pins.Split.probe_scene₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.probe_succeeds : ∀ {X B C : Type} (q e : ℕ) (x₁ x₂ : X)
+  (out : B → B × B × C → (B × C) × B × C × B → C → B → Option C) (pw pw₀ : X × X) (O R : X → B) (cu cv c₁ c₂ : C)
+  [inst : Fintype X] [inst_1 : Fintype B] [inst_2 : Fintype C] (τ : (OneRound.Pins.Split.probe x₁ x₂ out).Transcript)
+  (R' : X → B),
+  (OneRound.Pins.Split.probe x₁ x₂ out).Succeeds q e pw pw₀ τ (cu, O) (cv, R) (R', c₁, c₂) ↔
+    (OneRound.Pins.Split.probe x₁ x₂ out).Done q e pw pw₀ τ ∧
+      (τ.E₀.fill R pw.2 = τ.m₁ ∧ τ.E.Agrees (τ.E₀.fill R)) ∧
+        (pw.1 ∉ τ.E₀.dom → pw.1 ≠ pw.2 ∧ pw.1 ∉ τ.E.dom) ∧
+          out (O pw.1) (τ.pub, τ.E₀.fill R pw.2, cv)
+              ((O pw.1, cu), τ.m₁, c₁, if x₁ = pw.1 ∨ x₁ ∈ τ.E₀.dom then O x₁ else τ.E.fill R' x₁) c₂
+              (if x₂ = pw.1 ∨ x₂ ∈ τ.E₀.dom then O x₂ else if x₂ = pw.2 ∨ x₂ ∈ τ.E.dom then τ.E₀.fill R x₂ else R' x₂) =
+            Option.some cu
+'OneRound.Pins.Split.probe_succeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.probe_views : ∀ {X B C : Type} (x₁ x₂ : X)
+  (out : B → B × B × C → (B × C) × B × C × B → C → B → Option C) (pw pw₀ : X × X) (R : X → B) (cv : C)
+  [inst : Fintype X] [inst_1 : Fintype B] [inst_2 : Fintype C] (τ : (OneRound.Pins.Split.probe x₁ x₂ out).Transcript),
+  (cv, R) ∈ (OneRound.Pins.Split.probe x₁ x₂ out).views pw pw₀ τ ↔ τ.E₀.fill R pw.2 = τ.m₁ ∧ τ.E.Agrees (τ.E₀.fill R)
+'OneRound.Pins.Split.probe_views' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.queried_askAll : ∀ {X : Type} (O : OneRound.Oracle fun x => Unit) (l : List X),
+  OneRound.Alg.queried O (OneRound.Pins.Split.askAll l) = l.toFinset
+'OneRound.Pins.Split.queried_askAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.reads_W : ∀ {X C : Type} (q e : ℕ) [inst : Fintype X] [inst_1 : Fintype C]
+  (pw pw₀ α β : C → List X) (w : (OneRound.Oracle fun x => Unit) × C × C),
+  have τ := (OneRound.Pins.Split.reads X C).W q e pw pw₀ α β w;
+  τ.E₀.dom.card = Min.min (OneRound.Split.μ q e) (OneRound.Pins.Split.heavy₁ q e pw).card ∧
+    τ.E.dom.card =
+      Min.min (τ.E₀.dom.card + OneRound.Split.ν q e) (τ.E₀.dom ∪ OneRound.Pins.Split.heavy₂ q e pw pw₀).card
+'OneRound.Pins.Split.reads_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.reads_done : ∀ {X C : Type} (q e : ℕ) [inst : Fintype X] [inst_1 : Fintype C] (pw pw₀ : C → List X)
+  (τ : (OneRound.Pins.Split.reads X C).Transcript),
+  (OneRound.Pins.Split.reads X C).Done q e pw pw₀ τ ↔
+    OneRound.Pins.Split.heavy₁ q e pw ⊆ τ.E₀.dom ∧ OneRound.Pins.Split.heavy₂ q e pw pw₀ ⊆ τ.E.dom
+'OneRound.Pins.Split.reads_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.reads_g : ∀ {X C : Type} (q e : ℕ) [inst : Fintype X] [inst_1 : Fintype C] (pw pw₀ : C → List X)
+  (τ : (OneRound.Pins.Split.reads X C).Transcript),
+  (OneRound.Pins.Split.reads X C).g q e pw pw₀ τ =
+    if (OneRound.Pins.Split.reads X C).Done q e pw pw₀ τ then
+      Finset.univ.expect fun cu =>
+        Finset.univ.expect fun cv =>
+          if Disjoint ((pw cv).toFinset ∪ τ.E.dom) ((pw cu).toFinset \ τ.E₀.dom) then 1 else 0
+    else 0
+'OneRound.Pins.Split.reads_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.shows_g : ∀ {X : Type} (q e : ℕ) [inst : Fintype X] [IsEmpty X] (pw₀ : Bool → Bool) (a b : Bool)
+  (E₀ E : OneRound.Part fun x => Unit),
+  ((OneRound.Pins.Split.shows X).g q e id pw₀ { pub := a, E₀ := E₀, m₁ := b, E := E } = if a = b then 1 else 0) ∧
+    (OneRound.Pins.Split.shows X).g q e (fun x => Bool.true) pw₀ { pub := a, E₀ := E₀, m₁ := b, E := E } =
+      if a = Bool.true ∧ b = Bool.true then 1 / 2 else 0
+'OneRound.Pins.Split.shows_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Split.shows_means : ∀ {X : Type} (q e : ℕ) [inst : Fintype X] [IsEmpty X],
+  have pw := fun x => Bool.true;
+  have pw₀ := fun x => Bool.false;
+  OneRound.Pr ((OneRound.Pins.Split.shows X).Recovers pw) = 1 / 2 ∧
+    (Finset.univ.expect fun w =>
+          (OneRound.Pins.Split.shows X).g q e pw pw₀ ((OneRound.Pins.Split.shows X).W q e pw pw₀ pw pw w)) =
+        1 / 2 ∧
+      (Finset.univ.expect fun w =>
+          (OneRound.Pins.Split.shows X).g q e pw pw₀ ((OneRound.Pins.Split.shows X).W q e pw pw₀ pw pw₀ w)) =
+        0
+'OneRound.Pins.Split.shows_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.agree_equal : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L : ℕ}
+  (S : OneRound.Sets Server T) (pw : W),
+  1 ≤ T →
+    ∀ {parts : Server → Option (OneRound.Tickets.Part V L)} {j : Fin L} {c C : V},
+      (∀ k ∈ ↑S, ∃ p, parts k = Option.some p ∧ (p.j, p.c, p.C) = (j, c, C)) →
+        OneRound.Tickets.agree S parts pw =
+          OneRound.Tickets.digest
+            { z := (S, j), u := fun k => if k ∈ ↑S then Option.map (fun x => x.u) (parts k) else Option.none, c := c,
+              C := C, tried := [] }
+            pw
+'OneRound.Pins.Tickets.agree_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.agree_unequal : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L : ℕ}
+  (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) (S : OneRound.Sets Server T) (pw : W)
+  {parts : Server → Option (OneRound.Tickets.Part V L)} {k k' : Server},
+  k ∈ ↑S →
+    k' ∈ ↑S →
+      parts k = Option.none ∨
+          Option.map (fun p => (p.j, p.c, p.C)) (parts k) ≠ Option.map (fun p => (p.j, p.c, p.C)) (parts k') →
+        OneRound.Alg.run O (OneRound.Tickets.agree S parts pw) =
+          (OneRound.Tickets.Client.done, fun x => Option.none, Option.some Option.none)
+'OneRound.Pins.Tickets.agree_unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.digest_cases : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L : ℕ}
+  (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) (pw : W)
+  (a : OneRound.Tickets.Agreed Server W V T L),
+  OneRound.Alg.run O (OneRound.Tickets.digest a pw) =
+    if pw ∈ a.tried then (OneRound.Tickets.Client.failed a, fun x => Option.none, Option.none)
+    else
+      (OneRound.Tickets.Client.asked { z := a.z, u := a.u, c := a.c, C := a.C, tried := pw :: a.tried } pw, fun k =>
+        if k ∈ ↑a.z.1 then Option.some (OneRound.Tickets.Req.digest a.z (O (OneRound.Tickets.Call.h₁ (a.z, a.u, pw))))
+        else Option.none,
+        Option.none)
+'OneRound.Pins.Tickets.digest_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.digest_served : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L B : ℕ}
+  (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) (k : Server)
+  (st : OneRound.Tickets.Stored Server V Key T L) (marks held : Finset (OneRound.Tickets.Ticket Server T L)) (count : ℕ)
+  (z : OneRound.Tickets.Ticket Server T L) (d : V),
+  OneRound.Alg.run O (OneRound.Tickets.serve B k st (marks, count) held (OneRound.Tickets.Req.digest z d)) =
+    if z ∈ held ∧ count < B then
+      (Option.some (Sum.inr (O (OneRound.Tickets.Call.prf k st.key (Sum.inr (z, d))))), (marks, count + 1), held)
+    else (Option.none, (marks, count), held)
+'OneRound.Pins.Tickets.digest_served' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.game_fields : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L B : ℕ}
+  [inst : Fintype Server] [inst_1 : AddCommGroup V] [inst_2 : Fintype V] [inst_3 : Fintype Key] [inst_4 : Nonempty Key]
+  [inst_5 : Fintype X] [inst_6 : (x : X) → Fintype (Y x)] [inst_7 : Fintype W] {C D I : Type} [inst_8 : Fintype C]
+  [inst_9 : Fintype D] (F : Key → OneRound.Tickets.Input Server V T L → OneRound.Alg Y V) (M : Finset Server)
+  (word : D ↪ W) (typed : I → D → W),
+  let G := OneRound.Tickets.game B F M C word typed;
+  G.M = M ∧ G.word = word ∧ G.typed = typed ∧ G.oracle = OneRound.Tickets.oracle F
+'OneRound.Pins.Tickets.game_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.keys_run : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {W : Type}
+  {T L B : ℕ} [inst_8 : Fintype W] [inst_9 : AddCommGroup V]
+  {F : Key → OneRound.Tickets.Input Server V T L → OneRound.Alg Y V} {word : D ↪ W} {typed : I → D → W} (real : Bool)
+  (O : OneRound.Oracle Y) (f : ↥Mᶜ × OneRound.Tickets.Input Server V T L → V)
+  (H : OneRound.Tickets.Hashes Server W V T L) (draw : (OneRound.Tickets.game B F M C word typed).Draw)
+  (A : (OneRound.Tickets.game B F M C word typed).Adversary)
+  (Q : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)),
+  (∀ (k : ↥Mᶜ) (key : Key) (x : OneRound.Tickets.Input Server V T L),
+      Q (OneRound.Tickets.Call.prf (↑k) key x) = f (k, x)) →
+    (∀ (x : OneRound.Tickets.Call X Server W V Key T L),
+        (∀ (k : Server) (key : Key) (y : OneRound.Tickets.Input Server V T L),
+            x = OneRound.Tickets.Call.prf k key y → k ∈ M) →
+          Q x = OneRound.Tickets.oracle F (O, H) x) →
+      OneRound.Alg.run (O.both f) (OneRound.Tickets.keys A qS qH qU real (H, draw)) =
+        (OneRound.Alg.run Q
+            (OneRound.Scheme.Game.play A (fun s => s.answers ≤ qS ∧ s.hashes ≤ qH ∧ s.tests ≤ qU) real draw)).1
+'OneRound.Pins.Tickets.keys_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.keys_stops : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server V Key C D I : Type} [inst_2 : Fintype Server] [inst_3 : Fintype V] [inst_4 : Fintype Key]
+  [inst_5 : Nonempty Key] [inst_6 : Fintype C] [inst_7 : Fintype D] {M : Finset Server} (qS qH qU : ℕ) {W : Type}
+  {T L B : ℕ} [inst_8 : Fintype W] [inst_9 : AddCommGroup V]
+  {F : Key → OneRound.Tickets.Input Server V T L → OneRound.Alg Y V} {word : D ↪ W} {typed : I → D → W} (real : Bool)
+  (O : OneRound.Oracle Y) (f : ↥Mᶜ × OneRound.Tickets.Input Server V T L → V)
+  (H : OneRound.Tickets.Hashes Server W V T L) (draw : (OneRound.Tickets.game B F M C word typed).Draw) (p : V × W),
+  OneRound.Alg.run (O.both f)
+        (OneRound.Tickets.keys
+          (fun x x_1 =>
+            OneRound.Alg.ask (OneRound.Scheme.Game.Move.query (OneRound.Tickets.Call.h₂ p) trivial) fun x =>
+              OneRound.Alg.ret Bool.true)
+          qS qH qU real (H, draw)) =
+      Bool.true ↔
+    1 ≤ qH
+'OneRound.Pins.Tickets.keys_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.Tickets.least : OneRound.Tickets.leastOutside {0, 2} = Option.some 1 ∧
+  OneRound.Tickets.leastOutside Finset.univ = Option.none
+'OneRound.Pins.Tickets.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.next_again : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L : ℕ}
+  (S : OneRound.Sets Server T) (pw : W) (replies : Server → Option (OneRound.Tickets.Rep V L)) [inst : Fintype Server]
+  [inst_1 : AddCommGroup V] (j : Fin L) (first : Server → Option (OneRound.Tickets.Part V L)),
+  OneRound.Tickets.next (OneRound.Tickets.Client.again S j first) pw replies =
+    OneRound.Tickets.agree S
+      (fun k => if Option.map (fun x => x.j) (first k) = Option.some j then first k else (replies k).bind Sum.getLeft?)
+      pw
+'OneRound.Pins.Tickets.next_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.next_asked : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L : ℕ}
+  (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) (pw : W)
+  (a : OneRound.Tickets.Agreed Server W V T L) (replies : Server → Option (OneRound.Tickets.Rep V L))
+  [inst : Fintype Server] [inst_1 : AddCommGroup V] (tried : W) {r : Server → Option V},
+  (∀ (k : Server), replies k = Option.map Sum.inr (r k)) →
+    have y := O (OneRound.Tickets.Call.h₂ (a.c - ∑ k ∈ ↑a.z.1, (r k).getD 0, tried));
+    OneRound.Alg.run O (OneRound.Tickets.next (OneRound.Tickets.Client.asked a tried) pw replies) =
+      if ∃ k ∈ ↑a.z.1, r k = Option.none then
+        (OneRound.Tickets.Client.done, fun x => Option.none, Option.some Option.none)
+      else
+        if y.1 = a.C then (OneRound.Tickets.Client.done, fun x => Option.none, Option.some (Option.some y.2))
+        else (OneRound.Tickets.Client.failed a, fun x => Option.none, Option.some Option.none)
+'OneRound.Pins.Tickets.next_asked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.next_opened : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L : ℕ}
+  (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) (S : OneRound.Sets Server T) (pw : W)
+  (replies : Server → Option (OneRound.Tickets.Rep V L)) [inst : Fintype Server] [inst_1 : AddCommGroup V]
+  {parts : Server → Option (OneRound.Tickets.Part V L)},
+  (∀ (k : Server), replies k = Option.map Sum.inl (parts k)) →
+    ((∃ k ∈ ↑S, parts k = Option.none) →
+        OneRound.Alg.run O (OneRound.Tickets.next (OneRound.Tickets.Client.opened S) pw replies) =
+          (OneRound.Tickets.Client.done, fun x => Option.none, Option.some Option.none)) ∧
+      ((∀ k ∈ ↑S, parts k ≠ Option.none) →
+        (∀ (j : Fin L),
+            (∀ k ∈ ↑S, Option.map (fun x => x.j) (parts k) = Option.some j) →
+              OneRound.Tickets.next (OneRound.Tickets.Client.opened S) pw replies = OneRound.Tickets.agree S parts pw) ∧
+          ((∀ (j : Fin L), ∃ k ∈ ↑S, Option.map (fun x => x.j) (parts k) ≠ Option.some j) →
+            (OneRound.Tickets.pick parts = Option.none →
+                OneRound.Alg.run O (OneRound.Tickets.next (OneRound.Tickets.Client.opened S) pw replies) =
+                  (OneRound.Tickets.Client.done, fun x => Option.none, Option.some Option.none)) ∧
+              ∀ (j : Fin L),
+                OneRound.Tickets.pick parts = Option.some j →
+                  OneRound.Alg.run O (OneRound.Tickets.next (OneRound.Tickets.Client.opened S) pw replies) =
+                    (OneRound.Tickets.Client.again S j parts, fun k =>
+                      if k ∈ ↑S ∧ Option.map (fun x => x.j) (parts k) ≠ Option.some j then
+                        Option.some (OneRound.Tickets.Req.salt S (Option.some j))
+                      else Option.none,
+                      Option.none)))
+'OneRound.Pins.Tickets.next_opened' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.next_plain : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L : ℕ}
+  (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) (S : OneRound.Sets Server T) (pw : W)
+  (a : OneRound.Tickets.Agreed Server W V T L) (replies : Server → Option (OneRound.Tickets.Rep V L))
+  [inst : Fintype Server] [inst_1 : AddCommGroup V],
+  OneRound.Alg.run O (OneRound.Tickets.next (OneRound.Tickets.Client.fresh S) pw replies) =
+      (OneRound.Tickets.Client.opened S, fun k =>
+        if k ∈ ↑S then Option.some (OneRound.Tickets.Req.salt S Option.none) else Option.none, Option.none) ∧
+    OneRound.Alg.run O (OneRound.Tickets.next OneRound.Tickets.Client.done pw replies) =
+        (OneRound.Tickets.Client.done, fun x => Option.none, Option.none) ∧
+      OneRound.Tickets.next (OneRound.Tickets.Client.failed a) pw replies = OneRound.Tickets.digest a pw
+'OneRound.Pins.Tickets.next_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.oracle_values : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L : ℕ}
+  (F : Key → OneRound.Tickets.Input Server V T L → OneRound.Alg Y V) (R : OneRound.Oracle Y)
+  (H : OneRound.Tickets.Hashes Server W V T L) (x : X) (p : OneRound.Tickets.Salted Server W V T L) (q : V × W)
+  (k : Server) (key : Key) (y : OneRound.Tickets.Input Server V T L),
+  OneRound.Tickets.oracle F (R, H) (OneRound.Tickets.Call.pub x) = R x ∧
+    OneRound.Tickets.oracle F (R, H) (OneRound.Tickets.Call.h₁ p) = H.1 p ∧
+      OneRound.Tickets.oracle F (R, H) (OneRound.Tickets.Call.h₂ q) = H.2 q ∧
+        OneRound.Tickets.oracle F (R, H) (OneRound.Tickets.Call.prf k key y) = OneRound.Alg.run R (F key y)
+'OneRound.Pins.Tickets.oracle_values' depends on axioms: [propext, Quot.sound]
+OneRound.Pins.Tickets.pick_cases : OneRound.Tickets.pick (OneRound.Pins.Tickets.two 0 2 ∅ {0, 1}) = Option.some 2 ∧
+  OneRound.Tickets.pick (OneRound.Pins.Tickets.two 0 2 {2} {1}) = Option.some 3 ∧
+    OneRound.Tickets.pick (OneRound.Pins.Tickets.two 1 2 {2} {3}) = Option.some 0 ∧
+      OneRound.Tickets.pick (OneRound.Pins.Tickets.two 0 2 {2, 3} {1}) = Option.none ∧
+        (OneRound.Tickets.pick fun x => Option.none) = Option.none
+'OneRound.Pins.Tickets.pick_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.salt_refused : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L B : ℕ}
+  (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) (k : Server)
+  (st : OneRound.Tickets.Stored Server V Key T L) (marks held : Finset (OneRound.Tickets.Ticket Server T L)) (count : ℕ)
+  (S : OneRound.Sets Server T) (j : Fin L),
+  ((S, j) ∈ marks ∨ st.c (S, j) = Option.none →
+      OneRound.Alg.run O
+          (OneRound.Tickets.serve B k st (marks, count) held (OneRound.Tickets.Req.salt S (Option.some j))) =
+        (Option.none, (marks, count), held)) ∧
+    ((∀ (i : Fin L), (S, i) ∈ marks) →
+      OneRound.Alg.run O (OneRound.Tickets.serve B k st (marks, count) held (OneRound.Tickets.Req.salt S Option.none)) =
+        (Option.none, (marks, count), held))
+'OneRound.Pins.Tickets.salt_refused' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.salt_served : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L B : ℕ}
+  (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) (k : Server)
+  (st : OneRound.Tickets.Stored Server V Key T L) (marks held : Finset (OneRound.Tickets.Ticket Server T L)) (count : ℕ)
+  (S : OneRound.Sets Server T) (j : Fin L) {asked : Option (Fin L)} {c : V},
+  asked.or (OneRound.Tickets.leastOutside {i | (S, i) ∈ marks}) = Option.some j →
+    st.c (S, j) = Option.some c →
+      (S, j) ∉ marks →
+        OneRound.Alg.run O (OneRound.Tickets.serve B k st (marks, count) held (OneRound.Tickets.Req.salt S asked)) =
+          (Option.some
+              (Sum.inl
+                { j := j, u := O (OneRound.Tickets.Call.prf k st.key (Sum.inl (S, j))), c := c, C := st.C,
+                  earlier := {i | (S, i) ∈ marks} }),
+            (Insert.insert (S, j) marks, count), Insert.insert (S, j) held)
+'OneRound.Pins.Tickets.salt_served' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.scheme_fields : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L B : ℕ}
+  [inst : Fintype Server] [inst_1 : AddCommGroup V] [inst_2 : Fintype V] [inst_3 : Fintype Key] [inst_4 : Nonempty Key]
+  (x : X) (p : OneRound.Tickets.Salted Server W V T L) (q : V × W) (k : Server) (key : Key)
+  (y : OneRound.Tickets.Input Server V T L) (S : OneRound.Sets Server T) (j : Option (Fin L))
+  (z : OneRound.Tickets.Ticket Server T L) (d : V),
+  let P := OneRound.Tickets.scheme Y Server W V Key T L B;
+  (P.Public (OneRound.Tickets.Call.pub x) ∧
+      P.Public (OneRound.Tickets.Call.h₁ p) ∧
+        P.Public (OneRound.Tickets.Call.h₂ q) ∧ ¬P.Public (OneRound.Tickets.Call.prf k key y)) ∧
+    (¬P.Counted (OneRound.Tickets.Call.pub x) ∧
+        P.Counted (OneRound.Tickets.Call.h₁ p) ∧
+          P.Counted (OneRound.Tickets.Call.h₂ q) ∧ ¬P.Counted (OneRound.Tickets.Call.prf k key y)) ∧
+      (¬P.Last (OneRound.Tickets.Req.salt S j) ∧ P.Last (OneRound.Tickets.Req.digest z d)) ∧
+        P.state = (∅, 0) ∧
+          P.session = ∅ ∧
+            P.serve = OneRound.Tickets.serve B ∧
+              P.start S = OneRound.Tickets.Client.fresh S ∧
+                P.shown (OneRound.Tickets.Req.digest z d) = OneRound.Tickets.Req.digest z d
+'OneRound.Pins.Tickets.scheme_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.scheme_parties : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L B : ℕ}
+  [inst : Fintype Server] [inst_1 : AddCommGroup V] [inst_2 : Fintype V] [inst_3 : Fintype Key] [inst_4 : Nonempty Key],
+  let P := OneRound.Tickets.scheme Y Server W V Key T L B;
+  P.setup = OneRound.Tickets.setup ∧
+    (∀ (now : P.Client) (pw : W) (r : P.Coins), P.next now pw r = OneRound.Tickets.next now pw) ∧
+      ∀ (req : P.Req), P.shown req = req
+'OneRound.Pins.Tickets.scheme_parties' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.setup_key : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L : ℕ}
+  (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) [inst : Fintype Server] [inst_1 : AddCommGroup V]
+  (pw : W) (s : V) (σ : Server → Key) (k : Server),
+  have r := OneRound.Alg.run O (OneRound.Tickets.setup pw (s, σ));
+  r.1 = (O (OneRound.Tickets.Call.h₂ (s, pw))).2 ∧
+    (r.2 k).C = (O (OneRound.Tickets.Call.h₂ (s, pw))).1 ∧ (r.2 k).key = σ k
+'OneRound.Pins.Tickets.setup_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tickets.setup_masked : ∀ {X : Type} {Y : X → Type} {Server W V Key : Type} {T L : ℕ}
+  (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T L)) [inst : Fintype Server] [inst_1 : AddCommGroup V]
+  (pw : W) (s : V) (σ : Server → Key) (k : Server) (z : OneRound.Tickets.Ticket Server T L),
+  have d :=
+    O
+      (OneRound.Tickets.Call.h₁
+        (z, fun i => if i ∈ ↑z.1 then Option.some (O (OneRound.Tickets.Call.prf i (σ i) (Sum.inl z))) else Option.none,
+          pw));
+  ((OneRound.Alg.run O (OneRound.Tickets.setup pw (s, σ))).2 k).c z =
+    if k ∈ ↑z.1 then
+      Option.some
+        (s +
+          ∑ i ∈ ↑z.1,
+            have this := O (OneRound.Tickets.Call.prf i (σ i) (Sum.inr (z, d)));
+            this)
+    else Option.none
+'OneRound.Pins.Tickets.setup_masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tight.accepts_tests : ∀ {X : Type} {Y : X → Type} {Server D F : Type} [inst : Fintype Server]
+  [inst_1 : Field F] [inst_2 : Fintype F] {f₀ : ℕ} (encode : D ↪ F) (point : Server ↪ F) {M : Finset Server}
+  (guess : (↥M → F) → F),
+  f₀ < Fintype.card Server →
+    ∀ (real : Bool) (ω : OneRound.Sample Y Server D F f₀),
+      (OneRound.Pins.Tight.tests Y encode point f₀ M guess).Accepts real ω ↔
+        (if real = Bool.true then OneRound.key encode ω else ω.2.1) =
+          ∑ k, ω.2.2.2.1.2 k - Polynomial.eval 0 ↑ω.2.2.2.1.1 * guess (OneRound.Pins.Tight.seen Y encode point M ω)
+'OneRound.Pins.Tight.accepts_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tight.advantage_tests : ∀ {X : Type} {Y : X → Type} {Server D F : Type} [inst : Fintype Server]
+  [inst_1 : Field F] [inst_2 : Fintype F] {f₀ : ℕ} (encode : D ↪ F) (point : Server ↪ F) {M : Finset Server}
+  (guess : (↥M → F) → F) [inst_3 : Fintype X] [inst_4 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)]
+  [inst_6 : Fintype D] [Nonempty D],
+  f₀ < Fintype.card Server →
+    (OneRound.Pr fun ω => guess (OneRound.Pins.Tight.seen Y encode point M ω) = encode ω.1) - 1 / ↑(Fintype.card F) ≤
+      (OneRound.Pins.Tight.tests Y encode point f₀ M guess).advantage
+'OneRound.Pins.Tight.advantage_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tight.guess_wins : ∀ {X : Type} {Y : X → Type} {Server D F : Type} [inst : Fintype Server]
+  [inst_1 : Field F] [inst_2 : Fintype F] {f₀ : ℕ} (encode : D ↪ F) (point : Server ↪ F) {M : Finset Server}
+  [inst_3 : Fintype X] [inst_4 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)] [inst_6 : Fintype D] [Nonempty D],
+  f₀ < Fintype.card Server →
+    ∀ (pw₀ : D),
+      1 / ↑(Fintype.card D) - 1 / ↑(Fintype.card F) ≤
+        (OneRound.Pins.Tight.tests Y encode point f₀ M fun x => encode pw₀).advantage
+'OneRound.Pins.Tight.guess_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tight.many_win : ∀ {X : Type} {Y : X → Type} {Server D F : Type} [inst : Fintype Server]
+  [inst_1 : Field F] [inst_2 : Fintype F] {f₀ : ℕ} (encode : D ↪ F) (point : Server ↪ F) {M : Finset Server}
+  [inst_3 : Fintype X] [inst_4 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)] [inst_6 : Fintype D] [Nonempty D],
+  f₀ < M.card →
+    1 - 1 / ↑(Fintype.card F) ≤
+      (OneRound.Pins.Tight.tests Y encode point f₀ M fun m =>
+          ∑ k, OneRound.weight ((Function.Embedding.subtype fun x => x ∈ M).trans point) k * m k).advantage
+'OneRound.Pins.Tight.many_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tight.masked_steps : ∀ {X : Type} (Y : X → Type) {Server D F : Type} [inst : Fintype Server]
+  [inst_1 : Field F] [inst_2 : Fintype F] (encode : D ↪ F) (point : Server ↪ F) (O : (x : X) → Y x) (pw : D) (a₀ a₁ : F)
+  (w : Server → F),
+  let P := OneRound.masked Y 1 encode point;
+  OneRound.Alg.run O (P.setup pw (OneRound.Pins.Tight.line a₀ a₁, w)) =
+      (∑ k, w k - a₀ * encode pw, (), fun k => (a₀ + a₁ * point k, w k)) ∧
+    OneRound.Alg.run O (P.first pw () (OneRound.Pins.Tight.line a₀ a₁, w)) = (fun k => encode pw + a₁ * point k, ()) ∧
+      (∀ (k : Server) (a s x : F) (r : P.Coins),
+          OneRound.Alg.run O (P.serve k (a, s) x r) = s - OneRound.weight point k * (a * x)) ∧
+        OneRound.Alg.run O (P.finish () w) = Option.some (∑ k, w k)
+'OneRound.Pins.Tight.masked_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tight.two_fail : ∀ {X : Type} (Y : X → Type) {D F : Type} [inst : Field F] [inst_1 : Fintype F]
+  (encode : D ↪ F) (point : Fin 2 ↪ F),
+  (∀ (k : Fin 2), point k ≠ 0) →
+    ∀ (pw : D) (O : (x : X) → Y x) (w : Fin 2 → F) (r : Fin 2 → (OneRound.masked Y 1 encode point).Coins),
+      ¬(OneRound.masked Y 1 encode point).Recovers pw
+          (O, (OneRound.Pins.Tight.line 0 1, w), (OneRound.Pins.Tight.line 0 1, w), r)
+'OneRound.Pins.Tight.two_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tight.weight_eq : ∀ {Server F : Type} [inst : Fintype Server] [inst_1 : Field F] (point : Server ↪ F)
+  (k : Server), OneRound.weight point k = ∏ i ∈ Finset.univ.erase k, point i / (point i - point k)
+'OneRound.Pins.Tight.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.Tight.zero_wins : ∀ {X : Type} {Y : X → Type} {Server D F : Type} [inst : Fintype Server]
+  [inst_1 : Field F] [inst_2 : Fintype F] {f₀ : ℕ} (encode : D ↪ F) (point : Server ↪ F) {M : Finset Server}
+  [inst_3 : Fintype X] [inst_4 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)] [inst_6 : Fintype D] [Nonempty D],
+  f₀ < Fintype.card Server →
+    ∀ (k : ↥M),
+      point ↑k = 0 → 1 - 1 / ↑(Fintype.card F) ≤ (OneRound.Pins.Tight.tests Y encode point f₀ M fun m => m k).advantage
+'OneRound.Pins.Tight.zero_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.advantage_blind : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} [inst : Fintype K] (b : Bool),
+  (OneRound.Scheme.Game.advantage fun x x_1 => OneRound.Alg.ret b) = 0
+'OneRound.Pins.advantage_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.advantage_eq : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} [inst : Fintype K] (A : G.Adversary),
+  have p := fun real => OneRound.Pr fun ω => (OneRound.Scheme.Game.result A real ω).1 = Bool.true;
+  OneRound.Scheme.Game.advantage A = Max.max (p Bool.true - p Bool.false) (p Bool.false - p Bool.true)
+'OneRound.Pins.advantage_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.advantage_half : ∀ {X : Type} {Y : X → Type} (x : X) {Server : Type} [inst : Fintype Server]
+  [inst_1 : Fintype X] [inst_2 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)] (M : Finset Server) (flip : Bool),
+  (OneRound.Pins.tester x M 0 0 fun key x x_1 x_2 => key != flip).advantage = 1 / 2
+'OneRound.Pins.advantage_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.answers_cons : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (s : G.Run) (k : Server) (req : P.Req) (served : Bool),
+  { state := s.state, session := s.session, client := s.client, sent := s.sent, inbox := s.inbox, asked := s.asked,
+          requests := (k, req, served) :: s.requests, tests := s.tests, wrong := s.wrong }.answers =
+      s.answers + 1 ↔
+    served = Bool.true ∧ P.Last req
+'OneRound.Pins.answers_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.asks_queries : ∀ {X : Type} {Y : X → Type} {α : Type} (x : X) [Nonempty (Y x)] (a : α) (n m : ℕ),
+  (OneRound.Pins.asks x a n).Queries m ↔ n ≤ m
+'OneRound.Pins.asks_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.bindAdv_clear : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] (γ : OneRound.Pins.clearCom.Γ) (c : Bool) (x : ZMod 2)
+  (ω : OneRound.Pins.clearCom.Opening) (c' : Bool) (x' : ZMod 2) (ω' : OneRound.Pins.clearCom.Opening),
+  (OneRound.bindAdv OneRound.Pins.clearCom fun x_1 => OneRound.Alg.ret (Option.some (γ, (c, x, ω), c', x', ω'))) =
+    if x ≠ x' ∧ ω = (c, x) ∧ ω' = (c', x') then 1 else 0
+'OneRound.Pins.bindAdv_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.bindAdv_none : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)],
+  (OneRound.bindAdv OneRound.Pins.clearCom fun x => OneRound.Alg.ret Option.none) = 0
+'OneRound.Pins.bindAdv_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.busy_queries : ∀ {X : Type} {Y : X → Type} (x : X) [Nonempty (Y x)] {Server : Type}
+  [inst : Fintype Server] (a b c q : ℕ) (s : Server → ℕ),
+  (OneRound.Pins.busy x a b c s).Queries q ↔ a + b + c + ∑ k, s k ≤ q
+'OneRound.Pins.busy_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.card_learn : ∀ {X Ω : Type} [inst : Fintype X] [inst_1 : Fintype Ω]
+  (s : OneRound.Scene (fun x => Unit) Ω Unit) (θ : ℝ) (m : Unit) (n : ℕ) (E : OneRound.Part fun x => Unit)
+  (O : X → Unit),
+  (OneRound.Alg.run O (s.learn θ m n E)).dom.card = Min.min (E.dom.card + n) (E.dom ∪ OneRound.Pins.likely s θ).card
+'OneRound.Pins.card_learn' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.dom_pairs : ∀ (a : Bool), (OneRound.Pins.pairs (Option.some a) Option.none).dom = {Bool.true}
+'OneRound.Pins.dom_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.done_blank : ∀ {X Ω : Type} [inst : Fintype X] [inst_1 : Fintype Ω]
+  (s : OneRound.Scene (fun x => Unit) Ω Unit) (θ : ℝ) (m : Unit) (E : OneRound.Part fun x => Unit),
+  s.Done θ m E ↔ OneRound.Pins.likely s θ ⊆ E.dom
+'OneRound.Pins.done_blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.done_scene : ∀ (a : Bool),
+  (OneRound.Pins.scene Bool.false).Done (3 / 4) Bool.false (OneRound.Pins.pairs (Option.some a) Option.none) ↔
+    a = Bool.false
+'OneRound.Pins.done_scene' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.echo_recovers : ∀ {X : Type} {Y : X → Type} (x : X) {Server D C : Type} [inst : Fintype C]
+  [inst_1 : Nonempty C] (out : D × C × C → (Server → Server × C × D × C × C × Y x) → Y x → Option (D × C × Y x))
+  (O : (x : X) → Y x) (rs rc : C) (r : Server → C) (pw : D),
+  (OneRound.Pins.echo x Server D C out).Recovers pw (O, rs, rc, r) ↔
+    out (pw, rs, rc) (fun k => (k, rs, pw, rc, r k, O x)) (O x) = Option.some (pw, rs, O x)
+'OneRound.Pins.echo_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.fill_pairs : ∀ (a : Bool) (R : OneRound.Oracle fun x => Bool),
+  (OneRound.Pins.pairs (Option.some a) Option.none).fill R = fun x => if x = Bool.true then a else R Bool.false
+'OneRound.Pins.fill_pairs' depends on axioms: [Quot.sound]
+@OneRound.Pins.fits_blank : ∀ {X Ω : Type} [inst : Fintype Ω] (s : OneRound.Scene (fun x => Unit) Ω Unit) (m : Unit)
+  (E : OneRound.Part fun x => Unit), s.fits m E = Finset.univ
+'OneRound.Pins.fits_blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.fits_scene : ∀ (shown m : Bool) (a b : Option Bool) (ω : Bool × Bool),
+  ω ∈ (OneRound.Pins.scene shown).fits m (OneRound.Pins.pairs a b) ↔
+    (shown && ω.1) = m ∧ (∀ y ∈ a, ω.1 = y) ∧ ∀ y ∈ b, ω.2 = y
+'OneRound.Pins.fits_scene' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.hashes_cons : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (s : G.Run) (x : X),
+  { state := s.state, session := s.session, client := s.client, sent := s.sent, inbox := s.inbox, asked := x :: s.asked,
+          requests := s.requests, tests := s.tests, wrong := s.wrong }.hashes =
+      s.hashes + 1 ↔
+    P.Counted x
+'OneRound.Pins.hashes_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.heavy_blank : ∀ {X Ω : Type} [inst : Fintype X] [inst_1 : Fintype Ω]
+  (s : OneRound.Scene (fun x => Unit) Ω Unit) (θ : ℝ) (m : Unit) (E : OneRound.Part fun x => Unit) (x : X),
+  s.Heavy θ m E x ↔ x ∈ OneRound.Pins.likely s θ \ E.dom
+'OneRound.Pins.heavy_blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.heavy_false : ∀ (θ : ℝ) (shown m : Bool) (a b : Option Bool) (p : ℝ),
+  (shown, m, a, p) ∈
+      [(Bool.false, Bool.false, Option.none, 1 / 2), (Bool.false, Bool.false, Option.some Bool.true, 1),
+        (Bool.false, Bool.false, Option.some Bool.false, 0), (Bool.true, Bool.true, Option.none, 1),
+        (Bool.true, Bool.false, Option.none, 0)] →
+    b = Option.none → ((OneRound.Pins.scene shown).Heavy θ m (OneRound.Pins.pairs a b) Bool.false ↔ θ ≤ p)
+'OneRound.Pins.heavy_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.heavy_true : ∀ (θ : ℝ) (a : Option Bool),
+  (OneRound.Pins.scene Bool.false).Heavy θ Bool.false (OneRound.Pins.pairs a Option.none) Bool.true ↔
+    a = Option.none ∧ θ ≤ 1
+'OneRound.Pins.heavy_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.hideAdv_clear : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] (x : ZMod 2),
+  (OneRound.hideAdv OneRound.Pins.clearCom fun x_1 =>
+      OneRound.Alg.ask (Sum.inr (Bool.true, x)) fun γ => OneRound.Alg.ret (Decidable.decide (γ = 0))) =
+    if x = 0 then 0 else 1
+'OneRound.Pins.hideAdv_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.history_scene : ∀ (a b : Bool) (n : ℕ),
+  (OneRound.Pins.scene Bool.false).history (3 / 4) n (OneRound.Pins.pairs Option.none Option.none) (a, b) =
+    (Bool.false,
+      OneRound.Pins.pairs (if 1 ≤ n then Option.some a else Option.none)
+        (if 2 ≤ n ∧ a = Bool.true then Option.some b else Option.none))
+'OneRound.Pins.history_scene' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.hybrid_run : ∀ {X : Type} {Y : X → Type} {Key In V ι : Type} (F : Key → In → OneRound.Alg Y V)
+  (out : V → Bool) (J : Finset ι) (i j : ι) (x : In) (key : ι → Key) (f : ι → In → V) (O : OneRound.Oracle Y)
+  (g : OneRound.Oracle fun x => V),
+  OneRound.Alg.run (O.both g)
+      (OneRound.hybrid F (fun x_1 => OneRound.Alg.ask (Sum.inr (j, x)) fun v => OneRound.Alg.ret (out v)) J i
+        ((), key, f)) =
+    out (if j = i then g x else if j ∈ J then f j x else OneRound.Alg.run O (F (key j) x))
+'OneRound.Pins.hybrid_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.init_empty : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ} {P : OneRound.Scheme Y Server T W K}
+  {G : P.Game},
+  OneRound.Scheme.Game.Run.Within 0 0 0 (OneRound.Scheme.Game.Run.init G) ∧ ¬(OneRound.Scheme.Game.Run.init G).wrong
+'OneRound.Pins.init_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.likely_pick : ∀ {X : Type} [inst : Fintype X] (θ : ℝ) [Nonempty X],
+  OneRound.Pins.likely (OneRound.Pins.pick X) θ = if θ ≤ 1 / ↑(Fintype.card X) then Finset.univ else ∅
+'OneRound.Pins.likely_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.meets_of_not_agrees : have t :=
+  (OneRound.Pins.scene Bool.false).history (1 / 4) 0 (OneRound.Pins.pairs (Option.some Bool.false) Option.none);
+(OneRound.Pr fun ω =>
+    (OneRound.Pins.scene Bool.false).Done (1 / 4) (t ω).1 (t ω).2 ∧
+      ¬Disjoint {Bool.false} ((OneRound.Pins.scene Bool.false).asked ω \ (t ω).2.dom)) =
+  1 / 2
+'OneRound.Pins.meets_of_not_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_advance : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run) {c : G.C}
+  {m : G.I} {now later : P.Client} {sent : Server → Option P.Req} {out : Option (Option K)},
+  s.client c = Option.some now →
+    (∀ (k : Server), s.sent c k ≠ Option.none → s.inbox c k ≠ Option.none) →
+      ∀ {replies : Server → Option P.Rep},
+        (∀ (k : Server), replies k = (s.sent c k).bind fun x => (s.inbox c k).join) →
+          OneRound.Alg.run O (H.next c m now replies) = (later, sent, out) →
+            have t := OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.advance c m));
+            (∀ k ∈ G.M, t.1.1 k = Option.map Sum.inl (sent k)) ∧
+              (∀ k ∉ G.M, t.1.1 k = Option.map (fun req => Sum.inr (P.shown req)) (sent k)) ∧
+                t.1.2 = Option.map (Option.map H.hide) out ∧
+                  t.2.client c = Option.some later ∧
+                    t.2.sent c = sent ∧
+                      (∀ (k : Server), t.2.inbox c k = Option.none) ∧
+                        (t.2.wrong ↔ s.wrong ∨ out.join ≠ Option.none ∧ out.join ≠ Option.some H.key) ∧
+                          (t.2.tests = s.tests ∨ t.2.tests = s.tests + 1) ∧
+                            (t.2.tests = s.tests ↔
+                              (∀ (k : Server) (req : P.Req), s.sent c k = Option.some req → ¬P.Last req) ∨
+                                ∃ k, s.sent c k ≠ Option.none ∧ s.inbox c k = Option.some Option.none)
+'OneRound.Pins.move_advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_advance_none : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run) {c : G.C}
+  {k : Server} (m : G.I),
+  s.client c = Option.none ∨ s.sent c k ≠ Option.none ∧ s.inbox c k = Option.none →
+    OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.advance c m)) = ((fun x => Option.none, Option.none), s)
+'OneRound.Pins.move_advance_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_deliver : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run) {c : G.C}
+  {k : Server},
+  k ∉ G.M →
+    s.inbox c k = Option.none →
+      ∀ {req : P.Req} {rep : Option P.Rep} {a : P.State} {b : P.Session},
+        s.sent c k = Option.some req →
+          OneRound.Alg.run O (H.serve k (Sum.inr c) (s.state k) (s.session k (Sum.inr c)) req) = (rep, a, b) →
+            have t := OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.deliver c k));
+            t.1 = rep.isSome ∧
+              t.2.inbox c k = Option.some rep ∧
+                t.2.state k = a ∧ t.2.session k (Sum.inr c) = b ∧ t.2.requests = s.requests
+'OneRound.Pins.move_deliver' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_deliver_none : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run) {c : G.C}
+  {k : Server},
+  s.sent c k = Option.none ∨ k ∈ G.M ∨ s.inbox c k ≠ Option.none →
+    OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.deliver c k)) = (Bool.false, s)
+'OneRound.Pins.move_deliver_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_frame : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run)
+  (x : G.Move),
+  have t := (OneRound.Alg.run O (H.step s x)).2;
+  (match x with
+    | OneRound.Scheme.Game.Move.query x h => True
+    | x => t.asked = s.asked) ∧
+    (match x with
+      | OneRound.Scheme.Game.Move.request k n req => True
+      | x => t.requests = s.requests) ∧
+      (match x with
+        | OneRound.Scheme.Game.Move.request k n req => True
+        | OneRound.Scheme.Game.Move.deliver c k => True
+        | x => t.state = s.state ∧ t.session = s.session) ∧
+        (match x with
+          | OneRound.Scheme.Game.Move.start c S => True
+          | OneRound.Scheme.Game.Move.advance c m => True
+          | x => t.client = s.client) ∧
+          (match x with
+            | OneRound.Scheme.Game.Move.query x h => t.inbox = s.inbox
+            | OneRound.Scheme.Game.Move.request k n req => t.inbox = s.inbox
+            | OneRound.Scheme.Game.Move.start c S => t.inbox = s.inbox
+            | x => True) ∧
+            match x with
+            | OneRound.Scheme.Game.Move.advance c m => True
+            | x => t.sent = s.sent ∧ t.tests = s.tests ∧ t.wrong = s.wrong
+'OneRound.Pins.move_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_others : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run) {c : G.C}
+  {k : Server} {c' : G.C} {k' : Server},
+  c' ≠ c →
+    k' ≠ k →
+      ∀ (S : OneRound.Sets Server T) (rep : P.Rep) (m : G.I),
+        (∀
+            x ∈
+              [OneRound.Scheme.Game.Move.start c S, OneRound.Scheme.Game.Move.deliver c k,
+                OneRound.Scheme.Game.Move.reply c k rep, OneRound.Scheme.Game.Move.refuse c k,
+                OneRound.Scheme.Game.Move.advance c m],
+            have t := (OneRound.Alg.run O (H.step s x)).2;
+            t.client c' = s.client c' ∧ t.sent c' = s.sent c' ∧ t.inbox c' = s.inbox c') ∧
+          ∀ x ∈ [OneRound.Scheme.Game.Move.deliver c k, OneRound.Scheme.Game.Move.reply c k rep],
+            have t := (OneRound.Alg.run O (H.step s x)).2;
+            t.state k' = s.state k' ∧
+              t.session k' = s.session k' ∧
+                t.inbox c k' = s.inbox c k' ∧ ∀ (n : ℕ ⊕ G.C), n ≠ Sum.inr c → t.session k n = s.session k n
+'OneRound.Pins.move_others' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_query : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run) (x : X)
+  (h : P.Public x),
+  OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.query x h)) =
+    (OneRound.Alg.run O (H.ask x),
+      { state := s.state, session := s.session, client := s.client, sent := s.sent, inbox := s.inbox,
+        asked := x :: s.asked, requests := s.requests, tests := s.tests, wrong := s.wrong })
+'OneRound.Pins.move_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_refuse : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run) {c : G.C}
+  {k : Server},
+  have t := (OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.refuse c k))).2;
+  t.inbox c k = Option.some Option.none ∧
+    (∀ (k' : Server), k' ≠ k → t.inbox c k' = s.inbox c k') ∧ ∀ (c' : G.C), c' ≠ c → t.inbox c' = s.inbox c'
+'OneRound.Pins.move_refuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_reply : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run) {c : G.C}
+  {k : Server} (rep : P.Rep),
+  (OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.reply c k rep))).2.inbox c k =
+    if k ∈ G.M then Option.some ((s.inbox c k).getD (Option.some rep)) else s.inbox c k
+'OneRound.Pins.move_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_request : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run)
+  {k : Server},
+  k ∉ G.M →
+    ∀ {n : ℕ} {req : P.Req} {rep : Option P.Rep} {a : P.State} {b : P.Session},
+      OneRound.Alg.run O (H.serve k (Sum.inl n) (s.state k) (s.session k (Sum.inl n)) req) = (rep, a, b) →
+        have t := OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.request k n req));
+        t.1 = rep ∧
+          t.2.requests = (k, req, rep.isSome) :: s.requests ∧
+            t.2.state k = a ∧
+              t.2.session k (Sum.inl n) = b ∧
+                (∀ (k' : Server), k' ≠ k → t.2.state k' = s.state k' ∧ t.2.session k' = s.session k') ∧
+                  ∀ (n' : ℕ ⊕ G.C), n' ≠ Sum.inl n → t.2.session k n' = s.session k n'
+'OneRound.Pins.move_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_request_corrupt : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run)
+  {k : Server},
+  k ∈ G.M →
+    ∀ (n : ℕ) (req : P.Req),
+      OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.request k n req)) = (Option.none, s)
+'OneRound.Pins.move_request_corrupt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.move_start : ∀ {X X' : Type} {Y : X → Type} {Y' : X' → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (H : G.Parties Y') (O : OneRound.Oracle Y') (s : G.Run) {c : G.C}
+  (S : OneRound.Sets Server T),
+  (OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.start c S))).2.client c =
+      Option.some ((s.client c).getD (P.start S)) ∧
+    ∀ (c' : G.C),
+      c' ≠ c → (OneRound.Alg.run O (H.step s (OneRound.Scheme.Game.Move.start c S))).2.client c' = s.client c'
+'OneRound.Pins.move_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.not_stopping : ¬OneRound.Stopping fun O => if O Bool.true = Bool.true then {Bool.false} else ∅
+'OneRound.Pins.not_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.once_run : ∀ {X : Type} {Y : X → Type} {Γ : Type} (O : OneRound.Oracle Y) (g : Bool → Γ) (x : X),
+  OneRound.Alg.run (O.both g)
+      (OneRound.Alg.ask (Sum.inl x) fun y =>
+          OneRound.Alg.ask (Sum.inr Bool.true) fun a =>
+            OneRound.Alg.ask (Sum.inr Bool.false) fun b =>
+              OneRound.Alg.ask (Sum.inl x) fun y' => OneRound.Alg.ret (y, a, b, y')).once =
+    (O x, g Bool.true, g Bool.true, O x)
+'OneRound.Pins.once_run' does not depend on any axioms
+@OneRound.Pins.pick_meets : ∀ {X : Type} [inst : Fintype X] (θ : ℝ) [Nonempty X],
+  1 / ↑(Fintype.card X) < θ →
+    ∀ (n : ℕ) (Z : Finset X),
+      have t := (OneRound.Pins.pick X).history θ n fun x => Option.none;
+      (OneRound.Pr fun ω =>
+          (OneRound.Pins.pick X).Done θ (t ω).1 (t ω).2 ∧ ¬Disjoint Z ((OneRound.Pins.pick X).asked ω \ (t ω).2.dom)) =
+        ↑Z.card / ↑(Fintype.card X)
+'OneRound.Pins.pick_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.pick_not_done : ∀ {X : Type} [inst : Fintype X] [Nonempty X] {n : ℕ},
+  n < Fintype.card X →
+    have t := (OneRound.Pins.pick X).history (1 / ↑(Fintype.card X)) n fun x => Option.none;
+    (OneRound.Pr fun ω => ¬(OneRound.Pins.pick X).Done (1 / ↑(Fintype.card X)) (t ω).1 (t ω).2) = 1
+'OneRound.Pins.pick_not_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.play_client : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (real : Bool) (w : G.Ω) (pw : G.D) (random : K) (r₀ : P.Coins₀)
+  (coins : G.C → P.Coins) {key : K} {stored : Server → P.Stored},
+  OneRound.Alg.run (G.oracle w) (P.setup (G.word pw) r₀) = (key, stored) →
+    ∀ (c : G.C) (S : OneRound.Sets Server T) (m : G.I) (out : Option (Option K) → Bool),
+      (OneRound.Scheme.Game.result
+            (fun x x_1 =>
+              OneRound.Alg.ask (OneRound.Scheme.Game.Move.start c S) fun x =>
+                OneRound.Alg.ask (OneRound.Scheme.Game.Move.advance c m) fun y => OneRound.Alg.ret (out y.2))
+            real (w, pw, random, r₀, coins)).1 =
+        out
+          (Option.map (Option.map fun k => if real = Bool.true then k else random)
+            (OneRound.Alg.run (G.oracle w) (P.next (P.start S) (G.typed m pw) (coins c) fun x => Option.none)).2.2)
+'OneRound.Pins.play_client' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.play_query : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ} {P : OneRound.Scheme Y Server T W K}
+  {G : P.Game} (real : Bool) (w : G.Ω) (pw : G.D) (random : K) (r₀ : P.Coins₀) (coins : G.C → P.Coins) (x : X)
+  (h : P.Public x) (out : Y x → Bool),
+  (OneRound.Scheme.Game.result
+        (fun x_1 x_2 => OneRound.Alg.ask (OneRound.Scheme.Game.Move.query x h) fun y => OneRound.Alg.ret (out y)) real
+        (w, pw, random, r₀, coins)).1 =
+    out (G.oracle w x)
+'OneRound.Pins.play_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.play_request : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (real : Bool) (w : G.Ω) (pw : G.D) (random : K) (r₀ : P.Coins₀)
+  (coins : G.C → P.Coins) {key : K} {stored : Server → P.Stored},
+  OneRound.Alg.run (G.oracle w) (P.setup (G.word pw) r₀) = (key, stored) →
+    ∀ {k : Server},
+      k ∉ G.M →
+        ∀ (n : ℕ) (req : P.Req) (out : Option P.Rep → Bool),
+          (OneRound.Scheme.Game.result
+                (fun x x_1 =>
+                  OneRound.Alg.ask (OneRound.Scheme.Game.Move.request k n req) fun y => OneRound.Alg.ret (out y))
+                real (w, pw, random, r₀, coins)).1 =
+            out (OneRound.Alg.run (G.oracle w) (P.serve k (stored k) P.state P.session req)).1
+'OneRound.Pins.play_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.play_start : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ} {P : OneRound.Scheme Y Server T W K}
+  {G : P.Game} (real : Bool) (w : G.Ω) (pw : G.D) (random : K) (r₀ : P.Coins₀) (coins : G.C → P.Coins) {key : K}
+  {stored : Server → P.Stored},
+  OneRound.Alg.run (G.oracle w) (P.setup (G.word pw) r₀) = (key, stored) →
+    ∀ (out : K → (↥G.M → P.Stored) → Bool),
+      OneRound.Scheme.Game.result (fun key st => OneRound.Alg.ret (out key st)) real (w, pw, random, r₀, coins) =
+        (out (if real = Bool.true then key else random) fun k => stored ↑k, OneRound.Scheme.Game.Run.init G)
+'OneRound.Pins.play_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.play_stops : ∀ {X : Type} {Y : X → Type} (O : OneRound.Oracle Y) (x : X) (ok : ℕ → Prop),
+  OneRound.Alg.run O
+      (OneRound.Alg.play (fun n x => OneRound.Alg.ask x fun y => OneRound.Alg.ret (y, n + 1)) ok
+        (OneRound.Alg.ask x fun x => OneRound.Alg.ret Bool.true) 0) =
+    if ok 1 then (Bool.true, 1) else (Bool.false, 0)
+'OneRound.Pins.play_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.prfAdv_constant : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)],
+  (OneRound.prfAdv (fun x x_1 => OneRound.Alg.ret Bool.true) fun x => OneRound.Alg.inr ()) = 1 / 2
+'OneRound.Pins.prfAdv_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.queried_bind : ∀ (O : Bool → Bool),
+  OneRound.Alg.queried O
+      ((OneRound.Alg.ask Bool.true OneRound.Alg.ret).bind fun y =>
+        if y = Bool.true then OneRound.Alg.ask Bool.false OneRound.Alg.ret else OneRound.Alg.ret y) =
+    if O Bool.true = Bool.true then {Bool.true, Bool.false} else {Bool.true}
+'OneRound.Pins.queried_bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.recoveries_blind : ∀ {X : Type} {Y : X → Type} (x : X) {Server : Type} [inst : Fintype Server]
+  (M : Finset Server) (b : ℕ) (bit : Bool → Bool → (↥M → Bool) → Bool),
+  (OneRound.Pins.tester x M 0 b fun key pub st x => bit key pub st).recoveries = 0
+'OneRound.Pins.recoveries_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.recoveries_reading : ∀ {X : Type} {Y : X → Type} (x : X) {Server : Type} [inst : Fintype Server]
+  (k : Server),
+  (OneRound.Pins.tester x {k} 0 0 fun key pub st m =>
+        key && pub && st ⟨k, Finset.mem_singleton_self k⟩ && m ⟨k, Finset.mem_singleton_self k⟩).recoveries =
+    1
+'OneRound.Pins.recoveries_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.recovers_later : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {O : (x : X) → Y x} {stored : Server → P.Stored} {pw : W} {r : P.Coins} {key : K}
+  {now : P.Client} {replies : Server → Option P.Rep} {st : Server → P.State × P.Session} {later : P.Client}
+  {sent : Server → Option P.Req},
+  OneRound.Alg.run O (P.next now pw r replies) = (later, sent, Option.none) →
+    (P.Recovers O stored pw r key now replies st ↔
+      P.Recovers O stored pw r key later
+        (fun k => (sent k).bind fun req => (OneRound.Alg.run O (P.serve k (stored k) (st k).1 (st k).2 req)).1) fun k =>
+        (Option.map (fun req => (OneRound.Alg.run O (P.serve k (stored k) (st k).1 (st k).2 req)).2) (sent k)).getD
+          (st k))
+'OneRound.Pins.recovers_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.recovers_now : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {O : (x : X) → Y x} {stored : Server → P.Stored} {pw : W} {r : P.Coins} {key : K}
+  {now : P.Client} {replies : Server → Option P.Rep} {st : Server → P.State × P.Session} {out : Option K},
+  (OneRound.Alg.run O (P.next now pw r replies)).2.2 = Option.some out →
+    (P.Recovers O stored pw r key now replies st ↔ out = Option.some key)
+'OneRound.Pins.recovers_now' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.redraw_of_not_stopping : have S := fun O => if O () = Bool.true then ∅ else {()};
+¬OneRound.Stopping S ∧
+  (Finset.univ.expect fun O => if O () = Bool.true then 1 else 0) = 1 / 2 ∧
+    (Finset.univ.expect fun O => Finset.univ.expect fun R => if (S O).piecewise O R () = Bool.true then 1 else 0) =
+      1 / 4
+'OneRound.Pins.redraw_of_not_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.spy_accepts : ∀ {X : Type} {Y : X → Type} (x : X) {Server D C : Type} [inst : Fintype Server]
+  [inst_1 : Fintype C] [inst_2 : Nonempty C]
+  (out : D × C × C → (Server → Server × C × D × C × C × Y x) → Y x → Option (D × C × Y x)) (O : (x : X) → Y x)
+  (rs rc : C) (r : Server → C) (M : Finset Server) (pw pw' : D) (c : C)
+  (test :
+    (D × C × Y x) × C × (↥M → Server × C) × (↥M → Server × D × C × C × Y x) × Y x →
+      (↥Mᶜ → Server × C × D × C × C × Y x) → Y x → Bool)
+  (real : Bool) (random : D × C × Y x),
+  (OneRound.Pins.spy x out M pw' c test).Accepts real (pw, random, O, rs, rc, r) ↔
+    test
+        (if real = Bool.true then (pw, rs, O x) else random, rs, fun k => (↑k, rs), fun k => (↑k, pw, rc, rs, O x), O x)
+        (fun k => (↑k, rs, pw', c, r ↑k, O x)) (O x) =
+      Bool.true
+'OneRound.Pins.spy_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.stopping_read : OneRound.Stopping fun O =>
+  if O Bool.true = Bool.true then {Bool.true, Bool.false} else {Bool.true}
+'OneRound.Pins.stopping_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.tester_queries : ∀ {X : Type} {Y : X → Type} (x : X) {Server : Type} [inst : Fintype Server]
+  [Nonempty (Y x)] (M : Finset Server) (a b n : ℕ) (bit : Bool → Bool → (↥M → Bool) → (↥M → Bool) → Bool),
+  (OneRound.Pins.tester x M a b bit).Queries n ↔ a + b ≤ n
+'OneRound.Pins.tester_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.within_both : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} (A : G.Adversary) (qS qH qU : ℕ),
+  OneRound.Scheme.Game.Within A qS qH qU ↔
+    ∀ (ω : G.Ω × G.Draw),
+      OneRound.Scheme.Game.Run.Within qS qH qU (OneRound.Scheme.Game.result A Bool.true ω).2 ∧
+        OneRound.Scheme.Game.Run.Within qS qH qU (OneRound.Scheme.Game.result A Bool.false ω).2
+'OneRound.Pins.within_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Pins.within_iff : ∀ {X : Type} {Y : X → Type} {Server W K : Type} {T : ℕ} {P : OneRound.Scheme Y Server T W K}
+  {G : P.Game} (s : G.Run) (a b c : ℕ),
+  OneRound.Scheme.Game.Run.Within (s.answers + a) (s.hashes + b) (s.tests + c) s ∧
+    ∀ (qS qH qU : ℕ), qS < s.answers ∨ qH < s.hashes ∨ qU < s.tests → ¬OneRound.Scheme.Game.Run.Within qS qH qU s
+'OneRound.Pins.within_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Pins.worst_answer : ¬(OneRound.Alg.ask () fun y =>
+        OneRound.Pins.asks () () (if y = Bool.true then 1 else 0)).Queries
+    1
+'OneRound.Pins.worst_answer' does not depend on any axioms
+@OneRound.Pr_eq_uniformOn : ∀ {A : Type} [inst : Fintype A] [inst_1 : MeasurableSpace A] [MeasurableSingletonClass A]
+  (p : A → Prop), OneRound.Pr p = (ProbabilityTheory.uniformOn Set.univ).real {a | p a}
+'OneRound.Pr_eq_uniformOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Protocol.Adversary.advantage_full : ∀ {X : Type} {Y : X → Type} {Server W K D : Type} {T : ℕ}
+  [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)] [inst_2 : Fintype D] {P : OneRound.Scheme Y Server T W K}
+  (all : ∀ (x : X), P.Public x) {S : OneRound.Sets Server T} {word : D ↪ W} {M : Finset ↥↑S}
+  (A : (P.oneRound S word).Adversary M) (qU : ℕ) [Fintype Server] [inst_4 : Fintype K] {n : ℕ},
+  A.Queries n →
+    (qU = 0 → A.recoveries = 0) →
+      OneRound.Scheme.Game.advantage (OneRound.Protocol.Adversary.full all A qU) = A.advantage
+'OneRound.Protocol.Adversary.advantage_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Scene.Pr_meets : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] {Ω M : Type} [inst_1 : Fintype Ω]
+  (s : OneRound.Scene Y Ω M) (θ : ℝ),
+  0 ≤ θ →
+    ∀ (n : ℕ) {E : OneRound.Part Y},
+      (∀ (ω : Ω), E.Agrees (s.oracle ω)) →
+        ∀ (Z : M × OneRound.Part Y → Finset X) {k : ℕ},
+          (∀ (t : M × OneRound.Part Y), (Z t \ t.2.dom).card ≤ k) →
+            (OneRound.Pr fun ω =>
+                s.Done θ (s.history θ n E ω).1 (s.history θ n E ω).2 ∧
+                  ¬Disjoint (Z (s.history θ n E ω)) (s.asked ω \ (s.history θ n E ω).2.dom)) ≤
+              ↑k * θ
+'OneRound.Scene.Pr_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Scene.Pr_not_done : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] {Ω M : Type} [inst_1 : Fintype Ω]
+  (s : OneRound.Scene Y Ω M) (θ : ℝ),
+  0 < θ →
+    ∀ {n q : ℕ},
+      0 < n →
+        (∀ (ω : Ω), (s.asked ω).card ≤ q) →
+          ∀ {E : OneRound.Part Y},
+            (∀ (ω : Ω), E.Agrees (s.oracle ω)) →
+              (OneRound.Pr fun ω => ¬s.Done θ (s.history θ n E ω).1 (s.history θ n E ω).2) ≤ ↑q / (θ * ↑n)
+'OneRound.Scene.Pr_not_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Scheme.Game.advantage_coins : ∀ {X Server W K R : Type} {Y : X → Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} [inst : Fintype K] [inst_1 : Fintype R] (B : R → G.Adversary),
+  |(OneRound.Pr fun x => (OneRound.Scheme.Game.result (B x.1) Bool.true x.2).1 = Bool.true) -
+        OneRound.Pr fun x => (OneRound.Scheme.Game.result (B x.1) Bool.false x.2).1 = Bool.true| ≤
+    Finset.univ.expect fun r => OneRound.Scheme.Game.advantage (B r)
+'OneRound.Scheme.Game.advantage_coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Scheme.Game.wrong_coins : ∀ {X Server W K R : Type} {Y : X → Type} {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} {G : P.Game} [inst : Fintype K] [inst_1 : Fintype R] (B : R → G.Adversary)
+  (real : Bool),
+  (OneRound.Pr fun x => (OneRound.Scheme.Game.result (B x.1) real x.2).2.wrong) =
+    Finset.univ.expect fun r => OneRound.Pr fun ω => (OneRound.Scheme.Game.result (B r) real ω).2.wrong
+'OneRound.Scheme.Game.wrong_coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.arena_eq : ∀ {F V Key D Ctx : Type} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D] {point : Fin 3 ↪ F}
+  {Com : OneRound.Commitment OneRound.Nil Ctx F} {ctx : OneRound.Sets (Fin 3) 3 → Fin 3 → Ctx}
+  (PRF : Key → OneRound.Sharing.Label (OneRound.Sharing.three point Com ctx) → OneRound.Alg OneRound.Nil F)
+  (word : D ↪ F),
+  OneRound.Sharing.arena (OneRound.Sharing.serve (OneRound.Sharing.three point Com ctx)) PRF word =
+    OneRound.Sharing.game (OneRound.Sharing.three point Com ctx) V PRF {2} Unit word fun x => ⇑word
+'OneRound.Sharing.arena_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.capped : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  {F V Key : Type} [inst_5 : Field F] [inst_6 : Fintype F] [inst_7 : Fintype V] [inst_8 : Fintype Key]
+  [inst_9 : Nonempty Key] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F}
+  (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) (real : Bool)
+  (ω : (OneRound.Sharing.game π V PRF M C word typed).Ω × (OneRound.Sharing.game π V PRF M C word typed).Draw),
+  (OneRound.Scheme.Game.result A real ω).2.answers ≤ π.B * (Fintype.card Server - M.card)
+'OneRound.Sharing.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.guess_wins : ∀ {F V Key D Ctx : Type} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D] {point : Fin 3 ↪ F}
+  {Com : OneRound.Commitment OneRound.Nil Ctx F} {ctx : OneRound.Sets (Fin 3) 3 → Fin 3 → Ctx}
+  (PRF : Key → OneRound.Sharing.Label (OneRound.Sharing.three point Com ctx) → OneRound.Alg OneRound.Nil F)
+  (word : D ↪ F),
+  (∀ (k : Fin 3), point k ≠ 0) →
+    ∀ [Nonempty V] (d₀ : D),
+      OneRound.Scheme.Game.Within (OneRound.Sharing.guess PRF word d₀) 2 1 0 ∧
+        1 / ↑(Fintype.card D) - 1 / ↑(Fintype.card V) ≤
+          OneRound.Scheme.Game.advantage (OneRound.Sharing.guess PRF word d₀)
+'OneRound.Sharing.guess_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.queries_binder : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {F : Type} [inst_2 : Fintype F] {Server V Key : Type} [inst_3 : Fintype Server] [inst_4 : Field F]
+  {π : OneRound.Sharing.Params Y Server F} [inst_5 : Fintype V] [inst_6 : Fintype Key] [inst_7 : Nonempty Key]
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {M : Finset Server} {C D I : Type} [inst_8 : Fintype C]
+  [inst_9 : Fintype D] {word : D ↪ F} {typed : I → D → F},
+  1 ≤ π.T →
+    (∀ (k : Key) (ℓ : OneRound.Sharing.Label π), (PRF k ℓ).Queries 1) →
+      (∀ (c : π.Ctx) (x : F) (ρ : π.Com.Rand), (π.Com.commit c x ρ).Queries 1) →
+        (∀ (c : π.Ctx) (γ : π.Com.Γ) (x : F) (ω : π.Com.Opening), (π.Com.opens c γ x ω).Queries 1) →
+          ∀ (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) {n : ℕ},
+            (∀ (key : V)
+                (st : ↥(OneRound.Sharing.game π V PRF M C word typed).M → (OneRound.Sharing.scheme π V Key).Stored),
+                (A key st).Queries n) →
+              ∀ (qS qH qU : ℕ) (star : OneRound.Sets Server π.f₀)
+                (r : OneRound.Sharing.Coins star (OneRound.Sharing.game π V PRF M C word typed)),
+                (OneRound.Sharing.binder A qS qH qU star r).Queries
+                  (1 + n * (π.T * ((Fintype.card Server - 1).choose π.f₀ + π.T)))
+'OneRound.Sharing.queries_binder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.queries_hider : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {F : Type} [inst_2 : Fintype F] {Server V Key : Type} [inst_3 : Fintype Server] [inst_4 : Field F]
+  {π : OneRound.Sharing.Params Y Server F} [inst_5 : Fintype V] [inst_6 : Fintype Key] [inst_7 : Nonempty Key]
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {M : Finset Server} {C D I : Type} [inst_8 : Fintype C]
+  [inst_9 : Fintype D] {word : D ↪ F} {typed : I → D → F},
+  1 ≤ π.T →
+    (∀ (k : Key) (ℓ : OneRound.Sharing.Label π), (PRF k ℓ).Queries 1) →
+      (∀ (c : π.Ctx) (x : F) (ρ : π.Com.Rand), (π.Com.commit c x ρ).Queries 1) →
+        (∀ (c : π.Ctx) (γ : π.Com.Γ) (x : F) (ω : π.Com.Opening), (π.Com.opens c γ x ω).Queries 1) →
+          ∀ (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) {n : ℕ},
+            (∀ (key : V)
+                (st : ↥(OneRound.Sharing.game π V PRF M C word typed).M → (OneRound.Sharing.scheme π V Key).Stored),
+                (A key st).Queries n) →
+              ∀ (qS qH qU : ℕ) (star : OneRound.Sets Server π.f₀) (J : Finset (C × Fin π.T)) (i : C × Fin π.T)
+                (r : OneRound.Sharing.Coins star (OneRound.Sharing.game π V PRF M C word typed)),
+                (OneRound.Sharing.hider A qS qH qU star J i r).Queries
+                  (1 + n * (π.T * ((Fintype.card Server - 1).choose π.f₀ + π.T)))
+'OneRound.Sharing.queries_hider' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.queries_keys : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {F : Type} [inst_2 : Fintype F] {Server V Key : Type} [inst_3 : Fintype Server] [inst_4 : Field F]
+  {π : OneRound.Sharing.Params Y Server F} [inst_5 : Fintype V] [inst_6 : Fintype Key] [inst_7 : Nonempty Key]
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {M : Finset Server} {C D I : Type} [inst_8 : Fintype C]
+  [inst_9 : Fintype D] {word : D ↪ F} {typed : I → D → F},
+  1 ≤ π.T →
+    (∀ (k : Key) (ℓ : OneRound.Sharing.Label π), (PRF k ℓ).Queries 1) →
+      (∀ (c : π.Ctx) (x : F) (ρ : π.Com.Rand), (π.Com.commit c x ρ).Queries 1) →
+        (∀ (c : π.Ctx) (γ : π.Com.Γ) (x : F) (ω : π.Com.Opening), (π.Com.opens c γ x ω).Queries 1) →
+          ∀ (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) {n : ℕ},
+            (∀ (key : V)
+                (st : ↥(OneRound.Sharing.game π V PRF M C word typed).M → (OneRound.Sharing.scheme π V Key).Stored),
+                (A key st).Queries n) →
+              ∀ (qS qH qU : ℕ) (star : OneRound.Sets Server π.f₀)
+                (r : (F × F → V × V) × (OneRound.Sharing.game π V PRF M C word typed).Draw),
+                (OneRound.Sharing.keys A qS qH qU star r).Queries
+                  (1 + n * (π.T * ((Fintype.card Server - 1).choose π.f₀ + π.T)))
+'OneRound.Sharing.queries_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.secure_hashed_example : ∀ {X : Type} {Y : X → Type} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)] {Server : Type} [inst_3 : Fintype Server]
+  {M : Finset Server} {C D I : Type} [inst_4 : Fintype C] [inst_5 : Fintype D] [Nonempty D] {F V Key Ctx Rand Γ : Type}
+  [inst_7 : Field F] [inst_8 : Fintype F] [inst_9 : Fintype V] [Nonempty V] [inst_11 : Fintype Key]
+  [inst_12 : Nonempty Key] [inst_13 : Fintype Ctx] [inst_14 : Fintype Rand] [inst_15 : Inhabited Rand]
+  [inst_16 : Fintype Γ] [Nonempty Γ] {B : ℕ} {index : Server ↪ ℕ} {point : Server ↪ F} {word : D ↪ F}
+  {typed : I → D → F} {qS : ℕ},
+  Fintype.card Server = 3 →
+    M.card = 1 →
+      ∀ {ctx : OneRound.Sets Server 3 → Server → Ctx},
+        Fintype.card F = 2 ^ 128 →
+          Fintype.card V = 2 ^ 128 →
+            Fintype.card Key = 2 ^ 128 →
+              Fintype.card Rand = 2 ^ 128 →
+                Fintype.card Γ = 2 ^ 256 →
+                  (∀ (k : Server), point k ≠ 0) →
+                    (∀ (m : I), typed m = ⇑word ∨ ∀ (pw : D), typed m pw ≠ word pw) →
+                      Fintype.card C ≤ 2 ^ 10 →
+                        ∀
+                          (A :
+                            (OneRound.Sharing.game (OneRound.Sharing.hashed Y Rand Γ Key 1 B index point ctx) V
+                                OneRound.Sharing.domainPRF M C word typed).Adversary),
+                          OneRound.Scheme.Game.Within A qS (2 ^ 64) (2 ^ 10) →
+                            (∀ (key : V)
+                                (st :
+                                  ↥(OneRound.Sharing.game (OneRound.Sharing.hashed Y Rand Γ Key 1 B index point ctx) V
+                                          OneRound.Sharing.domainPRF M C word typed).M →
+                                    (OneRound.Sharing.scheme (OneRound.Sharing.hashed Y Rand Γ Key 1 B index point ctx)
+                                        V Key).Stored),
+                                (A key st).Queries (2 ^ 64)) →
+                              OneRound.Scheme.Game.advantage A ≤ ↑(qS / 2) / ↑(Fintype.card D) + 1 / 2 ^ 47
+'OneRound.Sharing.secure_hashed_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.twice_wins : ∀ {F V Key D Ctx : Type} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D] {point : Fin 3 ↪ F}
+  {Com : OneRound.Commitment OneRound.Nil Ctx F} {ctx : OneRound.Sets (Fin 3) 3 → Fin 3 → Ctx}
+  (PRF : Key → OneRound.Sharing.Label (OneRound.Sharing.three point Com ctx) → OneRound.Alg OneRound.Nil F)
+  (word : D ↪ F),
+  (∀ (k : Fin 3), point k ≠ 0) →
+    ∀ [Nonempty V] [Nonempty D],
+      OneRound.Scheme.Game.Within (OneRound.Sharing.twice PRF word) 4 (Fintype.card D) 0 ∧
+        1 - ↑(Fintype.card D) / ↑(Fintype.card V) ≤ OneRound.Scheme.Game.advantage (OneRound.Sharing.twice PRF word)
+'OneRound.Sharing.twice_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Sharing.watch_sees : ∀ {F V Key D Ctx : Type} [inst : Field F] [inst_1 : Fintype F] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D] {point : Fin 3 ↪ F}
+  {Com : OneRound.Commitment OneRound.Nil Ctx F} {ctx : OneRound.Sets (Fin 3) 3 → Fin 3 → Ctx}
+  (PRF : Key → OneRound.Sharing.Label (OneRound.Sharing.three point Com ctx) → OneRound.Alg OneRound.Nil F)
+  (word : D ↪ F),
+  (∀ (k : Fin 3), point k ≠ 0) →
+    ∀ (real : Bool)
+      (ω :
+        (OneRound.Sharing.arena (OneRound.Sharing.serve (OneRound.Sharing.three point Com ctx)) PRF word).Ω ×
+          (OneRound.Sharing.arena (OneRound.Sharing.serve (OneRound.Sharing.three point Com ctx)) PRF word).Draw),
+      have r := OneRound.Scheme.Game.result (OneRound.Sharing.watch PRF word) real ω;
+      r.1 = Bool.true ∧ ¬r.2.wrong ∧ r.2.answers = 0 ∧ r.2.hashes = 0 ∧ r.2.tests = 1
+'OneRound.Sharing.watch_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Split.attack : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {D K Pub C C₁ C₂ : Type} [inst_2 : Fintype C] {P : OneRound.Split Y D K Pub C C₁ C₂} {q e : ℕ}
+  [∀ (x : X), Nonempty (Y x)] [inst_4 : Fintype C₁] [inst_5 : Fintype C₂] [Nonempty C] [Nonempty C₁] [Nonempty C₂],
+  P.Queries q →
+    1 ≤ q →
+      1 ≤ e →
+        ∀ (pw pw₀ : D),
+          ∃ cand,
+            (∀ (pub : Pub) (st : P.St₂) (c₀ : C) (r : P.R₁) (F : OneRound.Oracle Y) (c₂ : C₂),
+                (cand pub st c₀ r F c₂).Queries (OneRound.Split.μ q e + OneRound.Split.ν q e + 2 * q)) ∧
+              (Finset.univ.expect fun w => P.g q e pw pw₀ (P.W q e pw pw₀ pw pw₀ w)) - 3 / ↑e ≤
+                OneRound.Pr (P.Finds cand pw pw₀)
+'OneRound.Split.attack' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Split.g_le_one : ∀ {X : Type} {Y : X → Type} {D K Pub C C₁ C₂ : Type} (P : OneRound.Split Y D K Pub C C₁ C₂)
+  (q e : ℕ) (pw pw₀ : D) [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)] [inst_2 : Fintype C]
+  [inst_3 : Fintype C₁] [inst_4 : Fintype C₂] (τ : P.Transcript), P.g q e pw pw₀ τ ≤ 1
+'OneRound.Split.g_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Split.g_nonneg : ∀ {X : Type} {Y : X → Type} {D K Pub C C₁ C₂ : Type} (P : OneRound.Split Y D K Pub C C₁ C₂)
+  (q e : ℕ) (pw pw₀ : D) [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)] [inst_2 : Fintype C]
+  [inst_3 : Fintype C₁] [inst_4 : Fintype C₂] (τ : P.Transcript), 0 ≤ P.g q e pw pw₀ τ
+'OneRound.Split.g_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Split.g_of_not_done : ∀ {X : Type} {Y : X → Type} {D K Pub C C₁ C₂ : Type}
+  (P : OneRound.Split Y D K Pub C C₁ C₂) (q e : ℕ) (pw pw₀ : D) [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [inst_2 : Fintype C] [inst_3 : Fintype C₁] [inst_4 : Fintype C₂] {τ : P.Transcript},
+  ¬P.Done q e pw pw₀ τ → P.g q e pw pw₀ τ = 0
+'OneRound.Split.g_of_not_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Split.honest : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {D K Pub C C₁ C₂ : Type} [inst_2 : Fintype C] {P : OneRound.Split Y D K Pub C C₁ C₂} {q e : ℕ}
+  [∀ (x : X), Nonempty (Y x)] [inst_4 : Fintype C₁] [inst_5 : Fintype C₂] [Nonempty C] [Nonempty C₁] [Nonempty C₂],
+  P.Queries q →
+    1 ≤ q →
+      1 ≤ e →
+        ∀ (pw pw₀ : D),
+          OneRound.Pr (P.Recovers pw) ≤ (Finset.univ.expect fun w => P.g q e pw pw₀ (P.W q e pw pw₀ pw pw w)) + 5 / ↑e
+'OneRound.Split.honest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Split.learner_queries : ∀ {X : Type} {Y : X → Type} {D K Pub C C₁ C₂ : Type}
+  (P : OneRound.Split Y D K Pub C C₁ C₂) (q e : ℕ) (pw pw₀ : D) [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [inst_2 : Fintype C] (pub : Pub) (m₁ : P.M₁),
+  (P.learner q e pw pw₀ pub m₁).Queries (OneRound.Split.μ q e + OneRound.Split.ν q e)
+'OneRound.Split.learner_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.arena_eq : ∀ {W V Key D : Type} [inst : Fintype W] [inst_1 : AddCommGroup V] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D]
+  (F : Key → OneRound.Tickets.Input Bool V 2 1 → OneRound.Alg OneRound.Nil V) (word : D ↪ W),
+  OneRound.Tickets.arena (OneRound.Tickets.serve 1) OneRound.Tickets.next F word =
+    OneRound.Tickets.game 1 F {Bool.true} Unit word fun x => ⇑word
+'OneRound.Tickets.arena_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.capped : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  {W V Key : Type} [inst_5 : Fintype W] [inst_6 : AddCommGroup V] [inst_7 : Fintype V] [inst_8 : Fintype Key]
+  [inst_9 : Nonempty Key] {T L B : ℕ} {F : Key → OneRound.Tickets.Input Server V T L → OneRound.Alg Y V} {word : D ↪ W}
+  {typed : I → D → W} (A : (OneRound.Tickets.game B F M C word typed).Adversary) (real : Bool)
+  (ω : (OneRound.Tickets.game B F M C word typed).Ω × (OneRound.Tickets.game B F M C word typed).Draw),
+  (OneRound.Scheme.Game.result A real ω).2.answers ≤ B * (Fintype.card Server - M.card)
+'OneRound.Tickets.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.cut_sees : ∀ {W V Key D : Type} [inst : Fintype W] [inst_1 : AddCommGroup V] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D]
+  (F : Key → OneRound.Tickets.Input Bool V 2 1 → OneRound.Alg OneRound.Nil V) (word : D ↪ W) (real : Bool)
+  (ω :
+    (OneRound.Tickets.arena (OneRound.Tickets.serve 1) OneRound.Tickets.next F word).Ω ×
+      (OneRound.Tickets.arena (OneRound.Tickets.serve 1) OneRound.Tickets.next F word).Draw),
+  (OneRound.Scheme.Game.result (OneRound.Tickets.cut F word) real ω).1 = Bool.true
+'OneRound.Tickets.cut_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.guess_wins : ∀ {W V Key D : Type} [inst : Fintype W] [inst_1 : AddCommGroup V] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D]
+  (F : Key → OneRound.Tickets.Input Bool V 2 1 → OneRound.Alg OneRound.Nil V) (word : D ↪ W) (d₀ : D),
+  OneRound.Scheme.Game.Within (OneRound.Tickets.guess F word d₀) 1 2 0 ∧
+    1 / ↑(Fintype.card D) - 1 / ↑(Fintype.card V) ≤ OneRound.Scheme.Game.advantage (OneRound.Tickets.guess F word d₀)
+'OneRound.Tickets.guess_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.noCheck_wrong : ∀ {W V Key D : Type} [inst : Fintype W] [inst_1 : AddCommGroup V] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D]
+  (F : Key → OneRound.Tickets.Input Bool V 2 1 → OneRound.Alg OneRound.Nil V) (word : D ↪ W) [Nonempty D] {δ : V},
+  δ ≠ 0 →
+    ∀ (real : Bool),
+      OneRound.Scheme.Game.Within (OneRound.Tickets.watch F word δ) 0 0 1 ∧
+        1 - 1 / ↑(Fintype.card V) ≤
+          OneRound.Pr fun ω => (OneRound.Scheme.Game.result (OneRound.Tickets.watch F word δ) real ω).2.wrong
+'OneRound.Tickets.noCheck_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.pub_free : ∀ {W V Key D : Type} [inst : Fintype W] [inst_1 : AddCommGroup V] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D] (word : D ↪ W) {X : Type} {Y : X → Type}
+  [inst_6 : Fintype X] [inst_7 : (x : X) → Fintype (Y x)]
+  (F : Key → OneRound.Tickets.Input Bool V 2 1 → OneRound.Alg Y V) (x : X) (test : Y x → Bool) (real : Bool)
+  (ω :
+    (OneRound.Tickets.game 1 F {Bool.true} Unit word fun x => ⇑word).Ω ×
+      (OneRound.Tickets.game 1 F {Bool.true} Unit word fun x => ⇑word).Draw),
+  have r :=
+    OneRound.Scheme.Game.result
+      (fun x_1 x_2 =>
+        OneRound.Alg.ask (OneRound.Scheme.Game.Move.query (OneRound.Tickets.Call.pub x) trivial) fun y =>
+          OneRound.Alg.ret (test y))
+      real ω;
+  r.1 = test (ω.1.1 x) ∧ r.2.hashes = 0
+'OneRound.Tickets.pub_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.queries_keys : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Key : Type} [inst_2 : Fintype Key] [inst_3 : Nonempty Key] {Server W : Type} [inst_4 : Fintype Server]
+  [inst_5 : Fintype W] {V : Type} [inst_6 : AddCommGroup V] [inst_7 : Fintype V] {T L B : ℕ}
+  {F : Key → OneRound.Tickets.Input Server V T L → OneRound.Alg Y V} {M : Finset Server} {C D I : Type}
+  [inst_8 : Fintype C] [inst_9 : Fintype D] {word : D ↪ W} {typed : I → D → W},
+  (∀ (k : Key) (x : OneRound.Tickets.Input Server V T L), (F k x).Queries 1) →
+    ∀ (A : (OneRound.Tickets.game B F M C word typed).Adversary) {n : ℕ},
+      (∀ (key : V)
+          (st :
+            ↥(OneRound.Tickets.game B F M C word typed).M → (OneRound.Tickets.scheme Y Server W V Key T L B).Stored),
+          (A key st).Queries n) →
+        ∀ (qS qH qU : ℕ) (real : Bool)
+          (r : OneRound.Tickets.Hashes Server W V T L × (OneRound.Tickets.game B F M C word typed).Draw),
+          (OneRound.Tickets.keys A qS qH qU real r).Queries (1 + (Fintype.card Server).choose T * L * (2 * T + 1) + n)
+'OneRound.Tickets.queries_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.replay_refused : ∀ {W V Key D : Type} [inst : Fintype W] [inst_1 : AddCommGroup V]
+  [inst_2 : Fintype V] [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D]
+  (F : Key → OneRound.Tickets.Input Bool V 2 1 → OneRound.Alg OneRound.Nil V) (word : D ↪ W) (real : Bool)
+  (ω :
+    (OneRound.Tickets.arena (OneRound.Tickets.serve 1) OneRound.Tickets.next F word).Ω ×
+      (OneRound.Tickets.arena (OneRound.Tickets.serve 1) OneRound.Tickets.next F word).Draw),
+  have r := OneRound.Scheme.Game.result (OneRound.Tickets.replay F word) real ω;
+  List.map (fun x => x.2.2) r.2.requests = [Bool.false, Bool.false] ∧ r.2.answers = 0
+'OneRound.Tickets.replay_refused' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.replay_wins : ∀ {W V Key D : Type} [inst : Fintype W] [inst_1 : AddCommGroup V] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D] {serve' : OneRound.Tickets.Serve W V Key}
+  (F : Key → OneRound.Tickets.Input Bool V 2 1 → OneRound.Alg OneRound.Nil V) (word : D ↪ W) [Nonempty D],
+  serve' = OneRound.Tickets.anySession ∨ serve' = OneRound.Tickets.noMarks →
+    OneRound.Scheme.Game.Within (OneRound.Tickets.replay F word) 1 (Fintype.card D) 0 ∧
+      1 - ↑(Fintype.card D) / ↑(Fintype.card V) ≤ OneRound.Scheme.Game.advantage (OneRound.Tickets.replay F word)
+'OneRound.Tickets.replay_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.secure_hashed_example : ∀ {X : Type} {Y : X → Type} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)] {Server : Type} [inst_3 : Fintype Server]
+  {M : Finset Server} {C D I : Type} [inst_4 : Fintype C] [inst_5 : Fintype D] [Nonempty D] {W V Key : Type}
+  [inst_7 : Fintype W] [inst_8 : AddCommGroup V] [inst_9 : Fintype V] [inst_10 : Fintype Key] [inst_11 : Nonempty Key]
+  {B : ℕ} {word : D ↪ W} {typed : I → D → W} {qS : ℕ},
+  Fintype.card Server = 3 →
+    M.card = 1 →
+      Fintype.card V = 2 ^ 128 →
+        Fintype.card Key = 2 ^ 128 →
+          ∀ (m₀ : I),
+            typed m₀ = ⇑word →
+              (∀ (m m' : I) (pw : D), typed m pw = typed m' pw → m = m') →
+                ∀ (A : (OneRound.Tickets.game B OneRound.hashPRF M C word typed).Adversary),
+                  qS ≤ 2 ^ 64 →
+                    OneRound.Scheme.Game.Within A qS (2 ^ 64) (2 ^ 64) →
+                      (∀ (key : V)
+                          (st :
+                            ↥(OneRound.Tickets.game B OneRound.hashPRF M C word typed).M →
+                              (OneRound.Tickets.scheme (OneRound.Both Y fun x => V) Server W V Key 2 10 B).Stored),
+                          (A key st).Queries (2 ^ 64)) →
+                        OneRound.Scheme.Game.advantage A ≤ ↑qS / ↑(Fintype.card D) + 1 / 2 ^ 60
+'OneRound.Tickets.secure_hashed_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.starve_sees : ∀ {W V Key D : Type} [inst : Fintype W] [inst_1 : AddCommGroup V] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D]
+  (F : Key → OneRound.Tickets.Input Bool V 2 1 → OneRound.Alg OneRound.Nil V) (word : D ↪ W) (real : Bool)
+  (ω :
+    (OneRound.Tickets.arena (OneRound.Tickets.serve 1) OneRound.Tickets.next F word).Ω ×
+      (OneRound.Tickets.arena (OneRound.Tickets.serve 1) OneRound.Tickets.next F word).Draw),
+  have r := OneRound.Scheme.Game.result (OneRound.Tickets.starve F word) real ω;
+  r.1 = Bool.true ∧ r.2.tests = 0
+'OneRound.Tickets.starve_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Tickets.watch_sees : ∀ {W V Key D : Type} [inst : Fintype W] [inst_1 : AddCommGroup V] [inst_2 : Fintype V]
+  [inst_3 : Fintype Key] [inst_4 : Nonempty Key] [inst_5 : Fintype D]
+  (F : Key → OneRound.Tickets.Input Bool V 2 1 → OneRound.Alg OneRound.Nil V) (word : D ↪ W) (real : Bool)
+  (ω :
+    (OneRound.Tickets.arena (OneRound.Tickets.serve 1) OneRound.Tickets.next F word).Ω ×
+      (OneRound.Tickets.arena (OneRound.Tickets.serve 1) OneRound.Tickets.next F word).Draw),
+  have r := OneRound.Scheme.Game.result (OneRound.Tickets.watch F word 0) real ω;
+  r.1 = Bool.true ∧ ¬r.2.wrong ∧ r.2.answers = 0 ∧ r.2.hashes = 0 ∧ r.2.tests = 1
+'OneRound.Tickets.watch_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Sharing.capped : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  {V Key : Type} [inst_5 : Fintype V] [inst_6 : Fintype Key] [inst_7 : Nonempty Key] {F : Type} [inst_8 : Field F]
+  [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F},
+  Fintype.card Server = 9 →
+    ∀ (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary),
+      M.card = 2 →
+        ∀ (real : Bool)
+          (ω : (OneRound.Sharing.game π V PRF M C word typed).Ω × (OneRound.Sharing.game π V PRF M C word typed).Draw),
+          (π.B = 6 → (OneRound.Scheme.Game.result A real ω).2.answers ≤ 42) ∧
+            (π.B = 0 → (OneRound.Scheme.Game.result A real ω).2.answers ≤ 0)
+'OneRound.Witness.Sharing.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Sharing.correct : ∀ {X : Type} {Y : X → Type} {Server : Type} [inst : Fintype Server] {V Key : Type}
+  [inst_1 : Fintype Key] [inst_2 : Nonempty Key] {F Ctx : Type} [inst_3 : Field F] [inst_4 : Fintype F]
+  {index : Server ↪ ℕ} {point : Server ↪ F} {ctx : OneRound.Sets Server 7 → Server → Ctx}
+  {Com : OneRound.Commitment Y Ctx F} {f : ℕ},
+  OneRound.Claim.Sharing.correct →
+    f = 1 ∨ f = 3 →
+      (∀ (k : Server), point k ≠ 0) →
+        ∀
+          (O :
+            OneRound.Oracle
+              (OneRound.Sharing.Value
+                { T := 7, f₀ := f, B := 4, index := index, point := point, Ctx := Ctx, Com := Com, ctx := ctx } V Key))
+          (pw : F)
+          (r₀ :
+            F ×
+              ↥(OneRound.Poly F
+                    ({ T := 7, f₀ := f, B := 4, index := index, point := point, Ctx := Ctx, Com := Com, ctx := ctx }.T -
+                      1)) ×
+                ↥(OneRound.Poly F
+                      { T := 7, f₀ := f, B := 4, index := index, point := point, Ctx := Ctx, Com := Com,
+                          ctx := ctx }.f₀) ×
+                  (OneRound.Sharing.Name
+                      { T := 7, f₀ := f, B := 4, index := index, point := point, Ctx := Ctx, Com := Com, ctx := ctx } →
+                    Key))
+          (r :
+            (OneRound.Sharing.scheme
+                { T := 7, f₀ := f, B := 4, index := index, point := point, Ctx := Ctx, Com := Com, ctx := ctx } V
+                Key).Coins)
+          (S : OneRound.Sets Server 7),
+          (OneRound.Sharing.scheme
+                { T := 7, f₀ := f, B := 4, index := index, point := point, Ctx := Ctx, Com := Com, ctx := ctx } V
+                Key).Recovers
+            O
+            (OneRound.Alg.run O
+                (OneRound.Sharing.setup
+                  { T := 7, f₀ := f, B := 4, index := index, point := point, Ctx := Ctx, Com := Com, ctx := ctx } pw
+                  r₀)).2
+            pw r
+            (OneRound.Alg.run O
+                (OneRound.Sharing.setup
+                  { T := 7, f₀ := f, B := 4, index := index, point := point, Ctx := Ctx, Com := Com, ctx := ctx } pw
+                  r₀)).1
+            (OneRound.Sharing.Client.fresh S) (fun x => Option.none) fun k => (if k ∈ ↑S then 3 else 4, Bool.false)
+'OneRound.Witness.Sharing.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Sharing.queries : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  {V Key : Type} [inst_5 : Fintype V] [inst_6 : Fintype Key] [inst_7 : Nonempty Key] {F : Type} [inst_8 : Field F]
+  [inst_9 : Fintype F] {π : OneRound.Sharing.Params Y Server F}
+  {PRF : Key → OneRound.Sharing.Label π → OneRound.Alg Y F} {word : D ↪ F} {typed : I → D → F},
+  Fintype.card Server = 9 →
+    ∀ (A : (OneRound.Sharing.game π V PRF M C word typed).Adversary) {n : ℕ},
+      π.T = 4 ∧ n = 385 ∨ π.T = 1 ∧ n = 88 →
+        π.f₀ = 2 →
+          (∀ (k : Key) (ℓ : OneRound.Sharing.Label π), (PRF k ℓ).Queries 1) →
+            (∀ (c : π.Ctx) (x : F) (ρ : π.Com.Rand), (π.Com.commit c x ρ).Queries 1) →
+              (∀ (c : π.Ctx) (γ : π.Com.Γ) (x : F) (ω : π.Com.Opening), (π.Com.opens c γ x ω).Queries 1) →
+                (∀ (key : V)
+                    (st : ↥(OneRound.Sharing.game π V PRF M C word typed).M → (OneRound.Sharing.scheme π V Key).Stored),
+                    (A key st).Queries 3) →
+                  ∀ (star : OneRound.Sets Server π.f₀),
+                    (∀ (r : (F × F → V × V) × (OneRound.Sharing.game π V PRF M C word typed).Draw),
+                        (OneRound.Sharing.keys A 11 13 17 star r).Queries n) ∧
+                      (∀ (J : Finset (C × Fin π.T)) (i : C × Fin π.T)
+                          (r : OneRound.Sharing.Coins star (OneRound.Sharing.game π V PRF M C word typed)),
+                          (OneRound.Sharing.hider A 11 13 17 star J i r).Queries n) ∧
+                        ∀ (r : OneRound.Sharing.Coins star (OneRound.Sharing.game π V PRF M C word typed)),
+                          (OneRound.Sharing.binder A 11 13 17 star r).Queries n
+'OneRound.Witness.Sharing.queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Sharing.right_key : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  {V Key : Type} [inst_5 : Fintype V] [inst_6 : Fintype Key] [inst_7 : Nonempty Key] {F Ctx : Type} [inst_8 : Field F]
+  [inst_9 : Fintype F] {B : ℕ} {index : Server ↪ ℕ} {point : Server ↪ F} {ctx : OneRound.Sets Server 7 → Server → Ctx}
+  {word : D ↪ F} {typed : I → D → F} {Com : OneRound.Commitment Y Ctx F} {f : ℕ} [Nonempty V],
+  OneRound.Claim.Sharing.right_key →
+    Fintype.card V = 1000 →
+      M.card = 6 →
+        ∀
+          {PRF :
+            Key →
+              OneRound.Sharing.Label
+                  { T := 7, f₀ := f, B := B, index := index, point := point, Ctx := Ctx, Com := Com, ctx := ctx } →
+                OneRound.Alg Y F}
+          (A :
+            (OneRound.Sharing.game
+                { T := 7, f₀ := f, B := B, index := index, point := point, Ctx := Ctx, Com := Com, ctx := ctx } V PRF M
+                C word typed).Adversary),
+          OneRound.Scheme.Game.Within A 11 13 17 →
+            ∀ (real : Bool), (OneRound.Pr fun ω => (OneRound.Scheme.Game.result A real ω).2.wrong) ≤ 30 / 1000
+'OneRound.Witness.Sharing.right_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Sharing.secure : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server : Type} [inst_3 : Fintype Server] {M : Finset Server} {C D I : Type}
+  [inst_4 : Fintype C] [inst_5 : Fintype D] [Nonempty D] {V Key : Type} [inst_7 : Fintype V] [inst_8 : Fintype Key]
+  [inst_9 : Nonempty Key] {F Ctx : Type} [inst_10 : Field F] [inst_11 : Fintype F] {B : ℕ} {index : Server ↪ ℕ}
+  {point : Server ↪ F} {ctx : OneRound.Sets Server 7 → Server → Ctx} {word : D ↪ F} {typed : I → D → F}
+  {Com : OneRound.Commitment Y Ctx F} {f : ℕ} [Nonempty V],
+  OneRound.Claim.Sharing.secure →
+    f = 1 ∨ f = 3 →
+      Fintype.card D = 100 →
+        Fintype.card F = 101 →
+          Fintype.card V = 1000 →
+            ∀
+              {PRF :
+                Key →
+                  OneRound.Sharing.Label
+                      { T := 7, f₀ := f, B := B, index := index, point := point, Ctx := Ctx, Com := Com, ctx := ctx } →
+                    OneRound.Alg Y F},
+              (∀ (k : Server), point k ≠ 0) →
+                ∀ (star : OneRound.Sets Server f),
+                  M ⊆ ↑star →
+                    Fintype.card C = 17 →
+                      (∀ (m : I), typed m = ⇑word ∨ ∀ (pw : D), typed m pw ≠ word pw) →
+                        ∀
+                          (A :
+                            (OneRound.Sharing.game
+                                { T := 7, f₀ := f, B := B, index := index, point := point, Ctx := Ctx, Com := Com,
+                                  ctx := ctx }
+                                V PRF M C word typed).Adversary),
+                          OneRound.Scheme.Game.Within A 11 13 17 →
+                            ∀ {ε : ℝ},
+                              0 ≤ ε →
+                                (∀ (J : Finset (Subtype (OneRound.Sharing.Hidden M star)))
+                                    (n : Subtype (OneRound.Sharing.Hidden M star)),
+                                    OneRound.prfAdv PRF
+                                        (OneRound.hybrid PRF (OneRound.Sharing.keys A 11 13 17 star) J n) ≤
+                                      1 / 500) →
+                                  (∀
+                                      (J :
+                                        Finset
+                                          (C ×
+                                            Fin
+                                              { T := 7, f₀ := f, B := B, index := index, point := point, Ctx := Ctx,
+                                                  Com := Com, ctx := ctx }.T))
+                                      (i :
+                                        C ×
+                                          Fin
+                                            { T := 7, f₀ := f, B := B, index := index, point := point, Ctx := Ctx,
+                                                Com := Com, ctx := ctx }.T),
+                                      OneRound.hideAdv Com (OneRound.Sharing.hider A 11 13 17 star J i) ≤ ε) →
+                                    OneRound.bindAdv Com (OneRound.Sharing.binder A 11 13 17 star) ≤ 1 / 70 →
+                                      (Fintype.card Server = 9 →
+                                          M.card = 0 → OneRound.Scheme.Game.advantage A ≤ ⋯ + 1 / 70) ∧
+                                        (Fintype.card Server = 9 → M.card = 3 → ⋯ ≤ ⋯) ∧
+                                          (Fintype.card Server = 7 → M.card = 1 → ⋯ ≤ ⋯)
+'OneRound.Witness.Sharing.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Sharing.secure_hashed : ∀ {X : Type} {Y : X → Type} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)] {Server : Type} [inst_3 : Fintype Server]
+  {M : Finset Server} {C D I : Type} [inst_4 : Fintype C] [inst_5 : Fintype D] [Nonempty D] {V Key : Type}
+  [inst_7 : Fintype V] [inst_8 : Fintype Key] [inst_9 : Nonempty Key] {F Ctx : Type} [inst_10 : Field F]
+  [inst_11 : Fintype F] {B : ℕ} {index : Server ↪ ℕ} {point : Server ↪ F} {ctx : OneRound.Sets Server 7 → Server → Ctx}
+  {word : D ↪ F} {typed : I → D → F},
+  OneRound.Claim.Sharing.secure_hashed →
+    ∀ [Nonempty V] {Rand Γ : Type} [inst_13 : Fintype Ctx] [inst_14 : Fintype Rand] [inst_15 : Inhabited Rand]
+      [inst_16 : Fintype Γ] [Nonempty Γ],
+      Fintype.card D = 100 →
+        Fintype.card F = 101 →
+          Fintype.card V = 1000 →
+            Fintype.card Key = 10 ^ 8 →
+              Fintype.card Rand = 10 ^ 9 →
+                Fintype.card Γ = 10 ^ 11 →
+                  (∀ (k : Server), point k ≠ 0) →
+                    ∀ (star : OneRound.Sets Server 3),
+                      M ⊆ ↑star →
+                        Fintype.card C = 17 →
+                          (∀ (m : I), typed m = ⇑word ∨ ∀ (pw : D), typed m pw ≠ word pw) →
+                            ∀
+                              (A :
+                                (OneRound.Sharing.game (OneRound.Sharing.hashed Y Rand Γ Key 3 B index point ctx) V
+                                    OneRound.Sharing.domainPRF M C word typed).Adversary),
+                              OneRound.Scheme.Game.Within A 11 13 17 →
+                                (∀ (key : V) (st : ↥⋯ → ⋯.Stored), (A key st).Queries 49) →
+                                  (Fintype.card Server = 9 → M.card = 0 → ⋯ ≤ ⋯) ∧
+                                    (Fintype.card Server = 9 → M.card = 3 → ⋯) ∧
+                                      (Fintype.card Server = 7 → M.card = 1 → ⋯)
+'OneRound.Witness.Sharing.secure_hashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Sharing.secure_hashed_one : ∀ {X : Type} {Y : X → Type} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)] {Server : Type} [inst_3 : Fintype Server]
+  {M : Finset Server} {C D I : Type} [inst_4 : Fintype C] [inst_5 : Fintype D] [Nonempty D] {V Key : Type}
+  [inst_7 : Fintype V] [inst_8 : Fintype Key] [inst_9 : Nonempty Key] {F Ctx : Type} [inst_10 : Field F]
+  [inst_11 : Fintype F] {B : ℕ} {index : Server ↪ ℕ} {point : Server ↪ F} {ctx : OneRound.Sets Server 7 → Server → Ctx}
+  {word : D ↪ F} {typed : I → D → F},
+  OneRound.Claim.Sharing.secure_hashed →
+    ∀ [Nonempty V] {Rand Γ : Type} [inst_13 : Fintype Ctx] [inst_14 : Fintype Rand] [inst_15 : Inhabited Rand]
+      [inst_16 : Fintype Γ] [Nonempty Γ],
+      Fintype.card D = 100 →
+        Fintype.card F = 101 →
+          Fintype.card V = 1000 →
+            Fintype.card Key = 10 ^ 8 →
+              Fintype.card Rand = 10 ^ 9 →
+                Fintype.card Γ = 10 ^ 11 →
+                  (∀ (k : Server), point k ≠ 0) →
+                    ∀ (star : OneRound.Sets Server 1),
+                      M ⊆ ↑star →
+                        Fintype.card C = 17 →
+                          (∀ (m : I), typed m = ⇑word ∨ ∀ (pw : D), typed m pw ≠ word pw) →
+                            ∀
+                              (A :
+                                (OneRound.Sharing.game (OneRound.Sharing.hashed Y Rand Γ Key 1 B index point ctx) V
+                                    OneRound.Sharing.domainPRF M C word typed).Adversary),
+                              OneRound.Scheme.Game.Within A 11 13 17 →
+                                (∀ (key : V) (st : ↥⋯ → ⋯.Stored), (A key st).Queries 49) →
+                                  Fintype.card Server = 9 →
+                                    M.card = 1 → OneRound.Scheme.Game.advantage A ≤ ⋯ + 5700 ^ 2 / (2 * 10 ^ 11)
+'OneRound.Witness.Sharing.secure_hashed_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Tickets.capped : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  {V Key : Type} [inst_5 : Fintype V] [inst_6 : Fintype Key] [inst_7 : Nonempty Key] {W : Type} [inst_8 : Fintype W]
+  [inst_9 : AddCommGroup V] {B : ℕ} {F : Key → OneRound.Tickets.Input Server V 4 3 → OneRound.Alg Y V} {word : D ↪ W}
+  {typed : I → D → W},
+  Fintype.card Server = 9 →
+    ∀ (A : (OneRound.Tickets.game B F M C word typed).Adversary),
+      M.card = 2 →
+        ∀ (real : Bool)
+          (ω : (OneRound.Tickets.game B F M C word typed).Ω × (OneRound.Tickets.game B F M C word typed).Draw),
+          (B = 6 → (OneRound.Scheme.Game.result A real ω).2.answers ≤ 42) ∧
+            (B = 0 → (OneRound.Scheme.Game.result A real ω).2.answers ≤ 0)
+'OneRound.Witness.Tickets.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Tickets.coins : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  [Nonempty D] {V Key : Type} [inst_6 : Fintype V] [inst_7 : Fintype Key] [inst_8 : Nonempty Key] {W : Type}
+  [inst_9 : Fintype W] [inst_10 : AddCommGroup V] {B : ℕ} {word : D ↪ W} {typed : I → D → W},
+  OneRound.Claim.Tickets.secure →
+    OneRound.Claim.Tickets.right_key →
+      Fintype.card Server = 7 →
+        M.card = 4 →
+          Fintype.card D = 100 →
+            Fintype.card V = 1000 →
+              ∀ {F : Key → OneRound.Tickets.Input Server V 5 4 → OneRound.Alg Y V} (m₀ : I),
+                typed m₀ = ⇑word →
+                  (∀ (m m' : I) (pw : D), typed m pw = typed m' pw → m = m') →
+                    ∀ {R : Type} [inst_11 : Fintype R] [Nonempty R]
+                      (A : R → (OneRound.Tickets.game B F M C word typed).Adversary),
+                      (∀ (r : R), OneRound.Scheme.Game.Within (A r) 11 13 17) →
+                        (∀ (r : R) (real : Bool) (J : Finset ↥Mᶜ) (k : ↥Mᶜ),
+                            OneRound.prfAdv F (OneRound.hybrid F (OneRound.Tickets.keys (A r) 11 13 17 real) J k) ≤
+                              1 / 500) →
+                          have run := fun real x => OneRound.Scheme.Game.result (A x.1) real x.2;
+                          |(OneRound.Pr fun x => (run Bool.true x).1 = Bool.true) -
+                                  OneRound.Pr fun x => (run Bool.false x).1 = Bool.true| ≤
+                              11 / 100 + 88 / 1000 + 6 / 500 ∧
+                            ∀ (real : Bool), (OneRound.Pr fun x => (run real x).2.wrong) ≤ 30 / 1000
+'OneRound.Witness.Tickets.coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Tickets.correct : ∀ {X : Type} {Y : X → Type} {Server : Type} [inst : Fintype Server] {V Key : Type}
+  [inst_1 : Fintype V] [inst_2 : Fintype Key] [inst_3 : Nonempty Key] {W : Type} [inst_4 : AddCommGroup V],
+  OneRound.Claim.Tickets.correct →
+    ∀ {T : ℕ},
+      T = 1 ∨ T = 3 →
+        ∀ (O : OneRound.Oracle (OneRound.Tickets.Value Y Server W V Key T 5)) (pw : W) (r₀ : V × (Server → Key))
+          (S : OneRound.Sets Server T),
+          (OneRound.Tickets.scheme Y Server W V Key T 5 4).Recovers O
+            (OneRound.Alg.run O (OneRound.Tickets.setup pw r₀)).2 pw ()
+            (OneRound.Alg.run O (OneRound.Tickets.setup pw r₀)).1 (OneRound.Tickets.Client.fresh S)
+            (fun x => Option.none) fun k => (if k ∈ ↑S then ({(S, 2)}ᶜ, 3) else (Finset.univ, 4), ∅)
+'OneRound.Witness.Tickets.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Tickets.queries : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  {V Key : Type} [inst_5 : Fintype V] [inst_6 : Fintype Key] [inst_7 : Nonempty Key] {W : Type} [inst_8 : Fintype W]
+  [inst_9 : AddCommGroup V] {B : ℕ} {F : Key → OneRound.Tickets.Input Server V 4 3 → OneRound.Alg Y V} {word : D ↪ W}
+  {typed : I → D → W},
+  Fintype.card Server = 9 →
+    ∀ (A : (OneRound.Tickets.game B F M C word typed).Adversary),
+      (∀ (k : Key) (x : OneRound.Tickets.Input Server V 4 3), (F k x).Queries 1) →
+        (∀ (key : V)
+            (st :
+              ↥(OneRound.Tickets.game B F M C word typed).M → (OneRound.Tickets.scheme Y Server W V Key 4 3 B).Stored),
+            (A key st).Queries 2) →
+          ∀ (real : Bool)
+            (r : OneRound.Tickets.Hashes Server W V 4 3 × (OneRound.Tickets.game B F M C word typed).Draw),
+            (OneRound.Tickets.keys A 11 13 17 real r).Queries 3405
+'OneRound.Witness.Tickets.queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Tickets.right_key : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  {V Key : Type} [inst_5 : Fintype V] [inst_6 : Fintype Key] [inst_7 : Nonempty Key] {W : Type} [inst_8 : Fintype W]
+  [inst_9 : AddCommGroup V] {B : ℕ} {word : D ↪ W} {typed : I → D → W},
+  OneRound.Claim.Tickets.right_key →
+    Fintype.card V = 1000 →
+      M.card = 4 →
+        ∀ {F : Key → OneRound.Tickets.Input Server V 5 4 → OneRound.Alg Y V}
+          (A : (OneRound.Tickets.game B F M C word typed).Adversary),
+          OneRound.Scheme.Game.Within A 11 13 17 →
+            ∀ (real : Bool), (OneRound.Pr fun ω => (OneRound.Scheme.Game.result A real ω).2.wrong) ≤ 30 / 1000
+'OneRound.Witness.Tickets.right_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Tickets.secure : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [inst_2 : Fintype Server] {M : Finset Server} {C D I : Type} [inst_3 : Fintype C] [inst_4 : Fintype D]
+  [Nonempty D] {V Key : Type} [inst_6 : Fintype V] [inst_7 : Fintype Key] [inst_8 : Nonempty Key] {W : Type}
+  [inst_9 : Fintype W] [inst_10 : AddCommGroup V] {B : ℕ} {word : D ↪ W} {typed : I → D → W},
+  OneRound.Claim.Tickets.secure →
+    Fintype.card D = 100 →
+      Fintype.card V = 1000 →
+        ∀ {F : Key → OneRound.Tickets.Input Server V 5 4 → OneRound.Alg Y V} (m₀ : I),
+          typed m₀ = ⇑word →
+            (∀ (m m' : I) (pw : D), typed m pw = typed m' pw → m = m') →
+              ∀ (A : (OneRound.Tickets.game B F M C word typed).Adversary),
+                OneRound.Scheme.Game.Within A 11 13 17 →
+                  (∀ (real : Bool) (J : Finset ↥Mᶜ) (k : ↥Mᶜ),
+                      OneRound.prfAdv F (OneRound.hybrid F (OneRound.Tickets.keys A 11 13 17 real) J k) ≤ 1 / 500) →
+                    (Fintype.card Server = 7 →
+                        M.card = 0 → OneRound.Scheme.Game.advantage A ≤ 2 / 100 + 88 / 1000 + 14 / 500) ∧
+                      (Fintype.card Server = 7 →
+                          M.card = 4 → OneRound.Scheme.Game.advantage A ≤ 11 / 100 + 88 / 1000 + 6 / 500) ∧
+                        (Fintype.card Server = 5 →
+                          M.card = 1 → OneRound.Scheme.Game.advantage A ≤ 2 / 100 + 88 / 1000 + 8 / 500)
+'OneRound.Witness.Tickets.secure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.Tickets.secure_hashed : ∀ {X : Type} {Y : X → Type} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)] {Server : Type} [inst_3 : Fintype Server]
+  {M : Finset Server} {C D I : Type} [inst_4 : Fintype C] [inst_5 : Fintype D] [Nonempty D] {V Key : Type}
+  [inst_7 : Fintype V] [inst_8 : Fintype Key] [inst_9 : Nonempty Key] {W : Type} [inst_10 : Fintype W]
+  [inst_11 : AddCommGroup V] {B : ℕ} {word : D ↪ W} {typed : I → D → W},
+  OneRound.Claim.Tickets.secure_hashed →
+    Fintype.card D = 100 →
+      Fintype.card V = 1000 →
+        Fintype.card Key = 10 ^ 6 →
+          ∀ (m₀ : I),
+            typed m₀ = ⇑word →
+              (∀ (m m' : I) (pw : D), typed m pw = typed m' pw → m = m') →
+                ∀ (A : (OneRound.Tickets.game B OneRound.hashPRF M C word typed).Adversary),
+                  OneRound.Scheme.Game.Within A 11 13 17 →
+                    (∀ (key : V)
+                        (st :
+                          ↥(OneRound.Tickets.game B OneRound.hashPRF M C word typed).M →
+                            (OneRound.Tickets.scheme (OneRound.Both Y fun x => V) Server W V Key 5 4 B).Stored),
+                        (A key st).Queries 74) →
+                      (Fintype.card Server = 7 →
+                          M.card = 0 → OneRound.Scheme.Game.advantage A ≤ 2 / 100 + 88 / 1000 + 14 * 999 / 10 ^ 6) ∧
+                        (Fintype.card Server = 7 →
+                            M.card = 4 → OneRound.Scheme.Game.advantage A ≤ 11 / 100 + 88 / 1000 + 6 * 999 / 10 ^ 6) ∧
+                          (Fintype.card Server = 5 →
+                            M.card = 1 → OneRound.Scheme.Game.advantage A ≤ 2 / 100 + 88 / 1000 + 8 * 119 / 10 ^ 6)
+'OneRound.Witness.Tickets.secure_hashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.advantage_full : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {Server : Type} [Fintype Server] {D : Type} [inst_3 : Fintype D] {W K : Type} [inst_4 : Fintype K] {T : ℕ}
+  {P : OneRound.Scheme Y Server T W K} (all : ∀ (x : X), P.Public x) {S : OneRound.Sets Server T} {word : D ↪ W}
+  {M : Finset ↥↑S} (A : (P.oneRound S word).Adversary M),
+  A.Queries 3 →
+    (∀ (qU : ℕ), OneRound.Scheme.Game.advantage (OneRound.Protocol.Adversary.full all A (qU + 1)) = A.advantage) ∧
+      (A.recoveries = 0 → OneRound.Scheme.Game.advantage (OneRound.Protocol.Adversary.full all A 0) = A.advantage)
+'OneRound.Witness.advantage_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.clearSix_meets : ∀ {X : Type} (Y : X → Type),
+  (∀ (x : X), (OneRound.Witness.clearSix Y).Public x) ∧
+    ((OneRound.Witness.clearSix Y).oneRound ⟨Finset.univ, rfl⟩ (Function.Embedding.refl (Fin 2))).Queries 1 ∧
+      ∀ (pw : Fin 2)
+        (ω : ((OneRound.Witness.clearSix Y).oneRound ⟨Finset.univ, rfl⟩ (Function.Embedding.refl (Fin 2))).World),
+        ((OneRound.Witness.clearSix Y).oneRound ⟨Finset.univ, rfl⟩ (Function.Embedding.refl (Fin 2))).Recovers pw ω
+'OneRound.Witness.clearSix_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Witness.clear_a : OneRound.Claim.lower_bound →
+  ∀ {T : ℕ}, 4 ≤ T → T ≤ 6 → ∃ M, M.card ≤ 3 ∧ ∃ A, A.Queries (2 ^ 28) ∧ 1 / 2 + 3 / 256 - 2 / 2 ^ 128 ≤ A.advantage
+'OneRound.Witness.clear_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Witness.clear_b : OneRound.Claim.lower_bound_recoveries →
+  ∀ {T : ℕ},
+    4 ≤ T →
+      T ≤ 6 → ∃ M, M.card ≤ 3 ∧ ∃ A, A.Queries (2 ^ 28) ∧ (↑A.recoveries + 1) / 3 + 5 / 768 - 2 / 2 ^ 128 ≤ A.advantage
+'OneRound.Witness.clear_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.full_opened : ∀ {F : Type} [inst : Field F] [inst_1 : Fintype F] (point word : Fin 3 ↪ F),
+  (∀ (k : Fin 3), point k ≠ 0) →
+    let P := OneRound.Witness.opened (OneRound.Witness.small point) OneRound.Witness.Word OneRound.Witness.Word;
+    ∃ M,
+      M.card ≤ 2 ∧
+        ∃ A,
+          ∃ qU ≤ 1,
+            (∀ (real : Bool)
+                (ω :
+                  (P.plainGame (Finset.map (Function.Embedding.subtype fun x => x ∈ ↑OneRound.Witness.everyone) M) qU
+                        word).Ω ×
+                    (P.plainGame (Finset.map (Function.Embedding.subtype fun x => x ∈ ↑OneRound.Witness.everyone) M) qU
+                        word).Draw),
+                (OneRound.Scheme.Game.result (OneRound.Protocol.Adversary.full (fun x => trivial) A qU) real
+                              ω).2.requests.length +
+                      M.card ≤
+                    3 ∧
+                  (OneRound.Scheme.Game.result (OneRound.Protocol.Adversary.full (fun x => trivial) A qU) real
+                            ω).2.asked.length ≤
+                    2 ^ 43) ∧
+              (↑qU + 1) / 3 + (1 / 96 - 2 / 2 ^ 128) ≤
+                OneRound.Scheme.Game.advantage (OneRound.Protocol.Adversary.full (fun x => trivial) A qU)
+'OneRound.Witness.full_opened' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.full_three : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server W K D : Type} [Fintype Server] [inst_4 : Fintype K] [Nonempty K]
+  [inst_6 : Fintype D] (P : OneRound.Scheme Y Server 3 W K) (all : ∀ (x : X), P.Public x) (S : OneRound.Sets Server 3)
+  (word : D ↪ W),
+  (P.oneRound S word).Queries 32 →
+    Fintype.card D = 3 →
+      Fintype.card K = 2 ^ 128 →
+        (∀ (pw : D), 1 ≤ OneRound.Pr ((P.oneRound S word).Recovers pw)) →
+          ∃ M,
+            M.card ≤ 2 ∧
+              ∃ A,
+                ∃ qU ≤ 1,
+                  (∀ (real : Bool)
+                      (ω :
+                        (P.plainGame (Finset.map (Function.Embedding.subtype fun x => x ∈ ↑S) M) qU word).Ω ×
+                          (P.plainGame (Finset.map (Function.Embedding.subtype fun x => x ∈ ↑S) M) qU word).Draw),
+                      (OneRound.Scheme.Game.result (OneRound.Protocol.Adversary.full all A qU) real
+                                    ω).2.requests.length +
+                            M.card ≤
+                          3 ∧
+                        (OneRound.Scheme.Game.result (OneRound.Protocol.Adversary.full all A qU) real
+                                  ω).2.asked.length ≤
+                          2 ^ 43) ∧
+                    (↑qU + 1) / 3 + (1 / 96 - 2 / 2 ^ 128) ≤
+                      OneRound.Scheme.Game.advantage (OneRound.Protocol.Adversary.full all A qU)
+'OneRound.Witness.full_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.full_two : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server W K D : Type} [Fintype Server] [inst_4 : Fintype K] [Nonempty K]
+  [inst_6 : Fintype D] (P : OneRound.Scheme Y Server 6 W K) (all : ∀ (x : X), P.Public x) (S : OneRound.Sets Server 6)
+  (word : D ↪ W),
+  (P.oneRound S word).Queries 1 →
+    Fintype.card D = 2 →
+      Fintype.card K = 1024 →
+        (∀ (pw : D), 255 / 256 ≤ OneRound.Pr ((P.oneRound S word).Recovers pw)) →
+          ∃ M,
+            M.card ≤ 3 ∧
+              ∃ A,
+                ∃ qU ≤ 1,
+                  (∀ (real : Bool)
+                      (ω :
+                        (P.plainGame (Finset.map (Function.Embedding.subtype fun x => x ∈ ↑S) M) qU word).Ω ×
+                          (P.plainGame (Finset.map (Function.Embedding.subtype fun x => x ∈ ↑S) M) qU word).Draw),
+                      (OneRound.Scheme.Game.result (OneRound.Protocol.Adversary.full all A qU) real
+                                    ω).2.requests.length +
+                            M.card ≤
+                          6 ∧
+                        (OneRound.Scheme.Game.result (OneRound.Protocol.Adversary.full all A qU) real
+                                  ω).2.asked.length ≤
+                          2 ^ 28) ∧
+                    1 / 2 + 5 / 512 ≤ OneRound.Scheme.Game.advantage (OneRound.Protocol.Adversary.full all A qU)
+'OneRound.Witness.full_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Witness.hashed_a : OneRound.Claim.lower_bound →
+  ∃ M, M.card ≤ 1 ∧ ∃ A, A.Queries (2 ^ 31) ∧ 33 / 128 - 2 / 2 ^ 128 ≤ A.advantage
+'OneRound.Witness.hashed_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Witness.hashed_b : OneRound.Claim.lower_bound_recoveries →
+  ∃ M, M.card ≤ 1 ∧ ∃ A, A.Queries (2 ^ 31) ∧ ↑A.recoveries / 4 + 33 / 128 - 2 / 2 ^ 128 ≤ A.advantage
+'OneRound.Witness.hashed_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Witness.instFactPrimeOfNatNat_witness : Fact (Nat.Prime 5)
+'OneRound.Witness.instFactPrimeOfNatNat_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.instNonemptyValue_witness : ∀ {X : Type} {Y : X → Type} {Server F : Type}
+  (π : OneRound.Sharing.Params Y Server F) (V Key : Type) [Field F] [∀ (x : X), Nonempty (Y x)] [Nonempty V]
+  (x : OneRound.Sharing.Call π Key), Nonempty (OneRound.Sharing.Value π V Key x)
+'OneRound.Witness.instNonemptyValue_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.lemma_two : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] {q e : ℕ}
+  [inst_1 : (x : X) → Fintype (Y x)] [∀ (x : X), Nonempty (Y x)] {Server D K : Type} [inst_3 : Fintype Server]
+  (P : OneRound.Protocol Y Server D K) (S : Finset Server),
+  P.Queries q →
+    1 ≤ q →
+      1 ≤ e →
+        ∀ (pw pw₀ : D),
+          have n := 4 * q ^ 3 * e ^ 4 + 5 * q ^ 2 * e ^ 2;
+          ∃ T L g,
+            (∀ (pub : P.Pub) (m : ↥S → P.Msg), (L pub m).Queries n) ∧
+              (∀ (τ : T), 0 ≤ g τ ∧ g τ ≤ 1) ∧
+                have mean := fun β =>
+                  Finset.univ.expect fun w =>
+                    have pub := (OneRound.Alg.run w.1 (P.setup pw w.2.1)).2.1;
+                    g (OneRound.Alg.run w.1 (L pub fun k => (OneRound.Alg.run w.1 (P.first β pub w.2.2)).1 ↑k));
+                OneRound.Pr (P.Recovers pw) ≤ mean pw + 5 / ↑e ∧
+                  ∃ cand,
+                    (∀ (pub : P.Pub) (st : ↥Sᶜ → P.State) (c₀ : P.Coins) (r : ↥S → P.Reply) (F : OneRound.Oracle Y)
+                        (c₂ : ↥Sᶜ → P.Coins), (cand pub st c₀ r F c₂).Queries (n + 2 * q)) ∧
+                      mean pw₀ - 3 / ↑e ≤
+                        OneRound.Pr fun x =>
+                          match x with
+                          | ((c₀, F, c₂), O, cu, c₁) =>
+                            match OneRound.Alg.run O (P.setup pw cu) with
+                            | (key, pub, st) =>
+                              match OneRound.Alg.run O (P.first pw₀ pub c₀) with
+                              | (m, snd) =>
+                                OneRound.Alg.run O
+                                    (cand pub (fun k => st ↑k) c₀
+                                      (fun k => OneRound.Alg.run O (P.serve (↑k) (st ↑k) (m ↑k) (c₁ k))) F c₂) =
+                                  Option.some key
+'OneRound.Witness.lemma_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.meets_two : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] {Ω M : Type} [inst_1 : Fintype Ω]
+  (s : OneRound.Scene Y Ω M) {E : OneRound.Part Y},
+  (∀ (ω : Ω), E.Agrees (s.oracle ω)) →
+    ∀ (Z : M × OneRound.Part Y → Finset X),
+      (∀ (t : M × OneRound.Part Y), (Z t \ t.2.dom).card ≤ 2) →
+        have p := fun θ =>
+          OneRound.Pr fun ω =>
+            have t := s.history θ 5 E ω;
+            s.Done θ t.1 t.2 ∧ ¬Disjoint (Z t) (s.asked ω \ t.2.dom);
+        p (1 / 8) ≤ 1 / 4 ∧ p 0 ≤ 0
+'OneRound.Witness.meets_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.not_done_none : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] {Ω M : Type} [inst_1 : Fintype Ω]
+  (s : OneRound.Scene Y Ω M) {E : OneRound.Part Y},
+  (∀ (ω : Ω), E.Agrees (s.oracle ω)) →
+    ∀ {θ : ℝ},
+      0 < θ →
+        (∀ (ω : Ω), s.asked ω = ∅) →
+          have t := s.history θ 1 E;
+          (OneRound.Pr fun ω => ¬s.Done θ (t ω).1 (t ω).2) ≤ 0
+'OneRound.Witness.not_done_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.not_done_three : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] {Ω M : Type} [inst_1 : Fintype Ω]
+  (s : OneRound.Scene Y Ω M) {E : OneRound.Part Y},
+  (∀ (ω : Ω), E.Agrees (s.oracle ω)) →
+    (∀ (ω : Ω), (s.asked ω).card ≤ 3) →
+      have t := s.history (1 / 4) 24 E;
+      (OneRound.Pr fun ω => ¬s.Done (1 / 4) (t ω).1 (t ω).2) ≤ 1 / 2
+'OneRound.Witness.not_done_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.opened_finish : ∀ {X : Type} {Y : X → Type} {Server F : Type} {π : OneRound.Sharing.Params Y Server F}
+  {V Key : Type} [inst : Fintype Server] [inst_1 : Field F] [inst_2 : Fintype F] [inst_3 : Fintype Key]
+  [inst_4 : Nonempty Key] {D : Type} (S : OneRound.Sets Server π.T) (word : D ↪ F)
+  (mem : ((OneRound.Witness.opened π V Key).oneRound S word).Mem)
+  (replies : ↥↑S → ((OneRound.Witness.opened π V Key).oneRound S word).Reply),
+  (((OneRound.Witness.opened π V Key).oneRound S word).finish mem replies).Queries 1
+'OneRound.Witness.opened_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.opened_meets : ∀ {F : Type} [inst : Field F] [inst_1 : Fintype F] (point word : Fin 3 ↪ F),
+  (∀ (k : Fin 3), point k ≠ 0) →
+    ((OneRound.Witness.opened (OneRound.Witness.small point) OneRound.Witness.Word OneRound.Witness.Word).oneRound
+            OneRound.Witness.everyone word).Queries
+        32 ∧
+      ∀ (pw : Fin 3)
+        (ω :
+          ((OneRound.Witness.opened (OneRound.Witness.small point) OneRound.Witness.Word OneRound.Witness.Word).oneRound
+              OneRound.Witness.everyone word).World),
+        ((OneRound.Witness.opened (OneRound.Witness.small point) OneRound.Witness.Word OneRound.Witness.Word).oneRound
+              OneRound.Witness.everyone word).Recovers
+          pw ω
+'OneRound.Witness.opened_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.opened_queries : ∀ {X : Type} {Y : X → Type} {Server F : Type}
+  {π : OneRound.Sharing.Params Y Server F} {V Key : Type} [inst : Fintype Server] [inst_1 : Field F]
+  [inst_2 : Fintype F] [inst_3 : Fintype Key] [inst_4 : Nonempty Key] {D : Type} (S : OneRound.Sets Server π.T)
+  (word : D ↪ F),
+  (∀ (c : π.Ctx) (x : F) (ρ : π.Com.Rand), (π.Com.commit c x ρ).Queries 1) →
+    (∀ (c : π.Ctx) (γ : π.Com.Γ) (x : F) (ω : π.Com.Opening), (π.Com.opens c γ x ω).Queries 1) →
+      ((OneRound.Witness.opened π V Key).oneRound S word).Queries
+        (2 + Fintype.card Server + π.T * (1 + (Fintype.card Server).choose π.f₀ + Fintype.card Server))
+'OneRound.Witness.opened_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.opened_recovers : ∀ {X : Type} {Y : X → Type} {Server F : Type}
+  {π : OneRound.Sharing.Params Y Server F} {V Key : Type} [inst : Fintype Server] [inst_1 : Field F]
+  [inst_2 : Fintype F] [inst_3 : Fintype Key] [inst_4 : Nonempty Key] {D : Type} (S : OneRound.Sets Server π.T)
+  (word : D ↪ F),
+  2 * π.f₀ < π.T →
+    (∀ (k : Server), π.point k ≠ 0) →
+      0 < π.B →
+        ∀ (pw : D) (ω : ((OneRound.Witness.opened π V Key).oneRound S word).World),
+          ((OneRound.Witness.opened π V Key).oneRound S word).Recovers pw ω
+'OneRound.Witness.opened_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.passes_a : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server D K : Type} [inst_3 : Fintype Server] [inst_4 : Fintype D] [inst_5 : Fintype K]
+  [Nonempty K] (P : OneRound.Protocol Y Server D K) {q f₀ : ℕ},
+  OneRound.Claim.lower_bound →
+    P.Queries q →
+      1 ≤ q →
+        f₀ < Fintype.card Server →
+          Fintype.card Server ≤ 2 * f₀ →
+            2 ≤ Fintype.card D →
+              64 * Fintype.card D < Fintype.card K →
+                (∀ (pw : D) (ω : P.World), P.Recovers pw ω) →
+                  ∃ M, M.card ≤ f₀ ∧ ∃ A, A.Queries (2 ^ 28 * q ^ 3) ∧ 1 / ↑(Fintype.card D) < A.advantage
+'OneRound.Witness.passes_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.passes_b : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server D K : Type} [inst_3 : Fintype Server] [inst_4 : Fintype D] [inst_5 : Fintype K]
+  [Nonempty K] (P : OneRound.Protocol Y Server D K) {q f₀ : ℕ},
+  OneRound.Claim.lower_bound_recoveries →
+    P.Queries q →
+      1 ≤ q →
+        f₀ < Fintype.card Server →
+          Fintype.card Server ≤ 2 * f₀ →
+            3 ≤ Fintype.card D →
+              64 * Fintype.card D < Fintype.card K →
+                (∀ (pw : D) (ω : P.World), P.Recovers pw ω) →
+                  ∃ M,
+                    M.card ≤ f₀ ∧
+                      ∃ A, A.Queries (2 ^ 28 * q ^ 3) ∧ (↑A.recoveries + 1) / ↑(Fintype.card D) < A.advantage
+'OneRound.Witness.passes_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.phase_two : ∀ {X : Type} [inst : Fintype X] {q e : ℕ},
+  1 ≤ q →
+    1 ≤ e →
+      ∀ (x : X) (τ : (OneRound.Pins.Split.reads X Unit).Transcript),
+        x ∉ τ.E.dom → (OneRound.Pins.Split.reads X Unit).g q e (fun x => []) (fun x_1 => [x]) τ = 0
+'OneRound.Witness.phase_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Witness.points_five : ∃ point, ∀ (k : Fin 3), point k ≠ 0
+'OneRound.Witness.points_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Witness.prime_seven : Fact (Nat.Prime 7)
+'OneRound.Witness.prime_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.Witness.redraw_read : ∀ (f : (Bool → Bool) → ℝ),
+  (Finset.univ.expect fun O =>
+      Finset.univ.expect fun R => f fun x => if x = Bool.true ∨ O Bool.true = Bool.true then O x else R x) =
+    Finset.univ.expect fun O => f O
+'OneRound.Witness.redraw_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.runs_out : ∀ {X : Type} [inst : Fintype X] {q e : ℕ} {C : Type} [inst_1 : Fintype C] [Nonempty C],
+  1 ≤ q →
+    1 ≤ e →
+      OneRound.Split.μ q e < Fintype.card X →
+        ∀ (pw₀ α β : C → List X),
+          have P := OneRound.Pins.Split.reads X C;
+          have pw := fun x => Finset.univ.toList;
+          OneRound.Pr (P.Recovers pw) = 1 ∧
+            ∀ (w : (OneRound.Oracle fun x => Unit) × C × C), P.g q e pw pw₀ (P.W q e pw pw₀ α β w) = 0
+'OneRound.Witness.runs_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.Witness.tight_five : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)],
+  have P :=
+    OneRound.masked Y 2 (OneRound.Witness.range 6 0 (of_decide_eq_true (id (Eq.refl Bool.true))))
+      (OneRound.Witness.range 5 1 (of_decide_eq_true (id (Eq.refl Bool.true))));
+  have P' :=
+    OneRound.masked Y 0 (OneRound.Witness.range 6 0 (of_decide_eq_true (id (Eq.refl Bool.true))))
+      (OneRound.Witness.range 1 1 (of_decide_eq_true (id (Eq.refl Bool.true))));
+  P.Queries 0 ∧
+    (∀ (pw : Fin 6) (ω : P.World), P.Recovers pw ω) ∧
+      (∀ (A : P.Adversary ∅), A.advantage ≤ 1 / 6) ∧
+        (∀ (i k : Fin 5) (A : P.Adversary {i, k}), A.advantage ≤ 1 / 6) ∧ ∀ (A : P'.Adversary ∅), A.advantage ≤ 1 / 6
+'OneRound.Witness.tight_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.clear : ∀ {X : Type} (Y : X → Type) [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] (Server D K : Type) [inst_3 : Fintype Server] [inst_4 : Fintype D] [Nonempty D]
+  [inst_6 : AddCommGroup K] [inst_7 : Fintype K],
+  (OneRound.clearText Y Server D K).Queries 0 ∧
+    (∀ (pw : D) (ω : (OneRound.clearText Y Server D K).World), (OneRound.clearText Y Server D K).Recovers pw ω) ∧
+      ∀ (M : Finset Server),
+        M ≠ Finset.univ →
+          ∀ (A : (OneRound.clearText Y Server D K).Adversary M), A.recoveries = 0 → A.advantage ≤ 1 / ↑(Fintype.card D)
+'OneRound.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.expect_redraw : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {S : OneRound.Oracle Y → Finset X},
+  OneRound.Stopping S →
+    ∀ (f : OneRound.Oracle Y → ℝ),
+      (Finset.univ.expect fun O => f O) =
+        Finset.univ.expect fun O => Finset.univ.expect fun R => f ((S O).piecewise O R)
+'OneRound.expect_redraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneRound.hashed : ∀ (Server D K : Type) [inst : Fintype Server] [inst_1 : Fintype D] [Nonempty D] [inst_3 : Fintype K]
+  [Nonempty K],
+  (OneRound.hashOnly Server D K).Queries 2 ∧
+    (∀ (pw : D) (ω : (OneRound.hashOnly Server D K).World), (OneRound.hashOnly Server D K).Recovers pw ω) ∧
+      ∀ (M : Finset Server) (A : (OneRound.hashOnly Server D K).Adversary M) (n : ℕ),
+        A.Queries n → A.advantage ≤ ↑n / ↑(Fintype.card D)
+'OneRound.hashed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.lower_bound_full : ∀ {X : Type} {Y : X → Type} {Server W K D : Type} {T : ℕ} [inst : Fintype X]
+  [inst_1 : (x : X) → Fintype (Y x)] [inst_2 : Fintype D] [∀ (x : X), Nonempty (Y x)] [Fintype Server]
+  [inst_5 : Fintype K] [Nonempty K] (P : OneRound.Scheme Y Server T W K) (all : ∀ (x : X), P.Public x)
+  (S : OneRound.Sets Server T) (word : D ↪ W) {q f₀ : ℕ} {π : ℝ},
+  (P.oneRound S word).Queries q →
+    1 ≤ q →
+      f₀ < T →
+        T ≤ 2 * f₀ →
+          2 ≤ Fintype.card D →
+            (∀ (pw : D), π ≤ OneRound.Pr ((P.oneRound S word).Recovers pw)) →
+              ∃ M,
+                M.card ≤ f₀ ∧
+                  ∃ A,
+                    ∃ qU ≤ 1,
+                      (∀ (real : Bool)
+                          (ω :
+                            (P.plainGame (Finset.map (Function.Embedding.subtype fun x => x ∈ ↑S) M) qU word).Ω ×
+                              (P.plainGame (Finset.map (Function.Embedding.subtype fun x => x ∈ ↑S) M) qU word).Draw),
+                          (OneRound.Scheme.Game.result (OneRound.Protocol.Adversary.full all A qU) real
+                                      ω).2.requests.length ≤
+                              T - M.card ∧
+                            (OneRound.Scheme.Game.result (OneRound.Protocol.Adversary.full all A qU) real
+                                      ω).2.asked.length ≤
+                              2 ^ 28 * q ^ 3) ∧
+                        (↑(if 3 ≤ Fintype.card D then qU else 0) + 1 + 1 / 32) / ↑(Fintype.card D) - (1 - π) -
+                            2 / ↑(Fintype.card K) ≤
+                          OneRound.Scheme.Game.advantage (OneRound.Protocol.Adversary.full all A qU)
+'OneRound.lower_bound_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.prfAdv_table : ∀ {X : Type} {Y : X → Type} [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  {R In V : Type} [inst_2 : Fintype R] [inst_3 : Fintype In] [inst_4 : Fintype V]
+  (B : R → OneRound.Alg (OneRound.Both Y fun x => V) Bool),
+  OneRound.prfAdv (fun key x => OneRound.Alg.ret (key x)) B = 0
+'OneRound.prfAdv_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.three_needed : ∀ {X : Type} (Y : X → Type) [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] (D K : Type) [inst_3 : Fintype D] [inst_4 : AddCommGroup K] [inst_5 : Fintype K],
+  Fintype.card D = 2 →
+    128 < Fintype.card K →
+      ∀ (M : Finset (Fin 2)),
+        M.card ≤ 1 →
+          ∀ (A : (OneRound.clearText Y (Fin 2) D K).Adversary M),
+            A.advantage < (↑A.recoveries + 1 + 1 / 32) / ↑(Fintype.card D) - (1 - 1) - 2 / ↑(Fintype.card K)
+'OneRound.three_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.three_suffices : ∀ {X : Type} (Y : X → Type) [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)], ∃ M, M.card ≤ 1 ∧ ∃ A, A.Queries (2 ^ 28) ∧ (↑A.recoveries + 1) / 3 < A.advantage
+'OneRound.three_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OneRound.tight : ∀ {X : Type} (Y : X → Type) [inst : Fintype X] [inst_1 : (x : X) → Fintype (Y x)]
+  [∀ (x : X), Nonempty (Y x)] {Server D F : Type} [inst_3 : Fintype Server] [inst_4 : Fintype D] [Nonempty D]
+  [inst_6 : Field F] [inst_7 : Fintype F] {f₀ : ℕ},
+  2 * f₀ < Fintype.card Server →
+    ∀ (encode : D ↪ F) (point : Server ↪ F),
+      (∀ (k : Server), point k ≠ 0) →
+        (OneRound.masked Y f₀ encode point).Queries 0 ∧
+          (∀ (pw : D) (ω : (OneRound.masked Y f₀ encode point).World),
+              (OneRound.masked Y f₀ encode point).Recovers pw ω) ∧
+            ∀ (M : Finset Server),
+              M.card ≤ f₀ → ∀ (A : (OneRound.masked Y f₀ encode point).Adversary M), A.advantage ≤ 1 / ↑(Fintype.card D)
+'OneRound.tight' depends on axioms: [propext, Classical.choice, Quot.sound]

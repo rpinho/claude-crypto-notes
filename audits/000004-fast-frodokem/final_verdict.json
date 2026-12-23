@@ -1,0 +1,10 @@
+{
+  "note": "000004-fast-frodokem",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "NOT_BUILT",
+  "what_is_actually_proven": "The audit independently typechecked 165 of 199 claims, including functional correctness, data-independent execution traces, memory safety and stack guarantees for 40 machine-code routines under the specified processor models. The remaining 34 Rust-related proofs were source-reviewed but could not be independently rebuilt due to dependency resolution.",
+  "key_assumptions": "The proofs rely on accurate processor models, standards transcriptions, Rust translation, compilation and correct invocation of verified assembly. Decapsulation correctness assumes a stated noise margin, and the work explicitly excludes cryptographic security and universal hardware timing guarantees.",
+  "surviving_gaps": [],
+  "headline_for_x": "Anthropic\u2019s Fast FrodoKEM delivers impressive machine-code verification across 40 routines, with 165 claims independently typechecked and no undisclosed substantive gap found.",
+  "elapsed_sec": 928.1
+}

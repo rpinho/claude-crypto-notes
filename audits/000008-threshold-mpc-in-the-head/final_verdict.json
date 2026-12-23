@@ -1,0 +1,10 @@
+{
+  "note": "000008-threshold-mpc-in-the-head",
+  "overall_verdict": "ASSUMPTION_HEAVY_BUT_DISCLOSED",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean verifies a classical reduction from threshold forgery with ideal preprocessing to single-signer and ultimately key-only forgery, with explicit security losses. The composed ideal-cipher bounds cover two fast MQOM and four SDitH configurations, with component results covering ten configurations.",
+  "key_assumptions": "The proof relies on ideal preprocessing, classical random-oracle and ideal-cipher models, static corruption, enforced single use, and residual cryptographic hardness assumptions. Real MPC security, concrete AES instantiation, and runtime estimates remain outside the formal proof, as disclosed.",
+  "surviving_gaps": [],
+  "headline_for_x": "Anthropic machine-checked a substantial threshold-signature security reduction across six configurations, with the remaining assumptions clearly disclosed and only a minor README inequality correction identified.",
+  "elapsed_sec": 871.4
+}

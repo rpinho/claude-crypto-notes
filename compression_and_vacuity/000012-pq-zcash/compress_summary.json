@@ -1,0 +1,52 @@
+{
+  "note": "000012-pq-zcash",
+  "modules_compressed": [
+    {
+      "module": "DeterministicCore",
+      "source": "lean/systems/ranked-records-ledger/DeterministicCore.lean",
+      "output": "compressed/DeterministicCore.lean",
+      "lines_before": 3207,
+      "lines_after": 3141,
+      "pct_reduction": 2.05799812909261,
+      "wall_before_s": 6.357943167,
+      "wall_after_s": 6.627081041,
+      "cpu_before_s": 10.755105,
+      "cpu_after_s": 11.336528,
+      "theorems_checked": 190,
+      "changed_proof_expressions": 19
+    },
+    {
+      "module": "PinGadget",
+      "source": "lean/short-proofs/hidden-hash-call-proof/PinGadget.lean",
+      "output": "compressed/PinGadget.lean",
+      "lines_before": 2030,
+      "lines_after": 1969,
+      "pct_reduction": 3.0049261083743843,
+      "wall_before_s": 34.799040416,
+      "wall_after_s": 28.213996209,
+      "cpu_before_s": 38.05485,
+      "cpu_after_s": 49.963267,
+      "theorems_checked": 120,
+      "changed_proof_expressions": 14
+    }
+  ],
+  "lines_before": 5237,
+  "lines_after": 5110,
+  "pct_reduction": 2.4250525109795684,
+  "axioms_clean": true,
+  "vacuity_findings": [
+    "break_bound permits zero total mass even with a witnessed break. The same run with mass 1/10 has a bound of 3/10.",
+    "extraction_bound has a checked, bad input with an actual break result and missed-base mass 1/10. The five Game.Crypto bounds remain assumptions.",
+    "basic_powers_form and basic_uniform_form both admit positive failure probability over five points, bounded by 4/25 and 1/25 respectively.",
+    "plain_power_bound has a nonempty exceptional set bounded by 100 out of 625 seeds. Independent coefficient enumeration gives 81 power cases and 25 uniform cases.",
+    "The polynomial statements allow the threshold to exceed the domain size. At six required matches on five points Basic holds for every multiplier."
+  ],
+  "headline_for_x": "Lean matched all 310 theorem types after a 127-line reduction and confirmed that a witnessed compiler break can receive zero mass under the stated assumptions.",
+  "theorems_checked": 310,
+  "lines_saved": 127,
+  "sorry_count": 0,
+  "wall_before_s": 41.156983583,
+  "wall_after_s": 34.84107725,
+  "lean_version": "4.34.1",
+  "elapsed_sec": 995.2
+}

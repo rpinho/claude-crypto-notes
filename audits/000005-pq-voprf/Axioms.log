@@ -1,0 +1,3 @@
+lean --run tools/Axioms.lean [17 modules from offline.txt]
+axioms: 442 declarations checked, 0 refused
+exit=0

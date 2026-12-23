@@ -1,0 +1,53 @@
+Checking BitcoinLiveness.lean with the original Spec.Cover and Proof.Cover
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib revision
+d13f23b723b8a846827a245b89c10fc7d3f11612
+8a6cd9fd618597c3ab003b1d75950d2d06a9e1535d59fb521e5877ee93389788  <repo>/notes/000011-bitcoin-upgrade/lean/Spec/Cover.lean
+d38e5c264fadf569e9cd5b59dc53fc4afaa7f0288330a8d1286135889ad31251  <repo>/notes/000011-bitcoin-upgrade/lean/Proof/Cover.lean
+1581aa6373e5970bb41b87b959b6beee59e97d64643ad8abc439864258863356  BitcoinLiveness.lean
+LEAN_PATH=<audit_root>/megaswarm_wave2_original_coins/bitcoin_000011_liveness_theorem/results/.build:<repo>/notes/000011-bitcoin-upgrade/lean/../../../../megaswarm_wave2_applied/000003-fast-mlkem-mldsa/results/work/notes/000003-fast-mlkem-mldsa/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<repo>/notes/000011-bitcoin-upgrade/lean/../../../../megaswarm_wave2_applied/000003-fast-mlkem-mldsa/results/work/notes/000003-fast-mlkem-mldsa/lean/.lake/packages/Qq/.lake/build/lib/lean:<repo>/notes/000011-bitcoin-upgrade/lean/../../../../megaswarm_wave2_applied/000003-fast-mlkem-mldsa/results/work/notes/000003-fast-mlkem-mldsa/lean/.lake/packages/aesop/.lake/build/lib/lean:<repo>/notes/000011-bitcoin-upgrade/lean/../../../../megaswarm_wave2_applied/000003-fast-mlkem-mldsa/results/work/notes/000003-fast-mlkem-mldsa/lean/.lake/packages/batteries/.lake/build/lib/lean:<repo>/notes/000011-bitcoin-upgrade/lean/../../../../megaswarm_wave2_applied/000003-fast-mlkem-mldsa/results/work/notes/000003-fast-mlkem-mldsa/lean/.lake/packages/importGraph/.lake/build/lib/lean:<repo>/notes/000011-bitcoin-upgrade/lean/../../../../megaswarm_wave2_applied/000003-fast-mlkem-mldsa/results/work/notes/000003-fast-mlkem-mldsa/lean/.lake/packages/mathlib/.lake/build/lib/lean:<repo>/notes/000011-bitcoin-upgrade/lean/../../../../megaswarm_wave2_applied/000003-fast-mlkem-mldsa/results/work/notes/000003-fast-mlkem-mldsa/lean/.lake/packages/plausible/.lake/build/lib/lean:<repo>/notes/000011-bitcoin-upgrade/lean/../../../../megaswarm_wave2_applied/000003-fast-mlkem-mldsa/results/work/notes/000003-fast-mlkem-mldsa/lean/.lake/packages/proofwidgets/.lake/build/lib/lean
+lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o .build/BitcoinLiveness.olean BitcoinLiveness.lean
+[("on time", true), ("no backup", false), ("too late", false)]
+'BitcoinLiveness.view_outline' depends on axioms: [propext, Quot.sound]
+'BitcoinLiveness.same_has' depends on axioms: [propext, Quot.sound]
+'BitcoinLiveness.same_nodes' depends on axioms: [propext, Quot.sound]
+'BitcoinLiveness.realized_outline' depends on axioms: [propext, Quot.sound]
+'BitcoinLiveness.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.extract' depends on axioms: [propext, Quot.sound]
+'BitcoinLiveness.disabled_outline_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.sent_spend' does not depend on any axioms
+'BitcoinLiveness.build_relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.plan_disabled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.post_ecc_liveness_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.forced_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.backup_run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.post_ecc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.post_ecc_protocol_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.disabled_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.notice_safe_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.no_notice_safe_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.replacement_safe_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.usual_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.backup_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.availability_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.timely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.need_backup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.need_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.live_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.no_backup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.no_relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.backup_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.relay_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.notice_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.replacement_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BitcoinLiveness.Example.mined_and_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit code 0

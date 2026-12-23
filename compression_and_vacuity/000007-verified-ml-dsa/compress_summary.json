@@ -1,0 +1,47 @@
+{
+  "note": "000007-verified-ml-dsa",
+  "modules_compressed": [
+    "65/Fips/Encode.lean",
+    "common/Basic/Finite.lean"
+  ],
+  "lines_before": 1430,
+  "lines_after": 1197,
+  "pct_reduction": 16.293706,
+  "axioms_clean": true,
+  "vacuity_findings": [
+    "unforgeable has a canonical callee, a terminating call and a client satisfying all four budgets. The bound retains explicit problem advantages.",
+    "correct has a successful key generation and signing transcript under the test oracle echo. Successful sampling is a premise.",
+    "keygen admits a 32-byte seed and ready runs on both architectures. The claim permits an empty reply at a loop bound.",
+    "sign admits a generated key and 32-byte coins. Both targets give an empty reply for a six-byte external input that satisfies Fit.",
+    "verify admits a readable 1952-byte public key and 3309-byte signature with a ready run on each target. Only some true maps to 1."
+  ],
+  "headline_for_x": "Lean checked a 16.29% cut across two ML-DSA proof files, preserved all 149 theorem statements and confirmed that a fitting external signing call can return an empty reply.",
+  "parameter_set": 65,
+  "module_metrics": {
+    "65/Fips/Encode.lean": {
+      "compressed": "compressed/Fips/Encode.lean",
+      "lines_before": 731,
+      "lines_after": 625,
+      "pct_reduction": 14.500684,
+      "theorem_types_identical": 58,
+      "additional_types_identical": 18,
+      "median_wall_s_before": 3.088502167,
+      "median_wall_s_after": 2.7020176875
+    },
+    "common/Basic/Finite.lean": {
+      "compressed": "compressed/Basic/Finite.lean",
+      "lines_before": 699,
+      "lines_after": 572,
+      "pct_reduction": 18.168813,
+      "theorem_types_identical": 91,
+      "additional_types_identical": 16,
+      "median_wall_s_before": 1.3123580625,
+      "median_wall_s_after": 1.467482
+    }
+  },
+  "median_paired_total_wall_s_before": 4.463480667,
+  "median_paired_total_wall_s_after": 4.175008771,
+  "sorry_count": 0,
+  "witness_exit_code": 0,
+  "elapsed_sec": 706.1
+}

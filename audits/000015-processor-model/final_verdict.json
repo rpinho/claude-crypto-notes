@@ -1,0 +1,13 @@
+{
+  "note": "000015-processor-model",
+  "overall_verdict": "GENUINE_UNDISCLOSED_GAP",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "All 26 audited Isa claims checked with standard axioms, and all 152 Isa modules replayed successfully. Lean establishes substantial conditional execution, checker soundness and information-flow guarantees within the formal processor model.",
+  "key_assumptions": "The guarantees depend on valid contracts, loaded code, appropriate execution environments and the chosen leakage observer. Physical timing behavior and the full Sail refinement remain outside the independently verified scope.",
+  "surviving_gaps": [
+    "Program.forSecrets can accept a direct jump through a data label that reaches an exempt public load, contradicting the documented assurance that it rejects jumps it cannot follow.",
+    "The disclosed exit-dependent suffix in Image.Valid is described as no-ops, but its formal predicate permits actual jumps. A kernel-checked example demonstrates different trace lengths for identical public inputs when the exit is private."
+  ],
+  "headline_for_x": "All 26 audited Lean claims check out, but two kernel-verified counterexamples expose narrower security guarantees than the documentation promises.",
+  "elapsed_sec": 1242.6
+}

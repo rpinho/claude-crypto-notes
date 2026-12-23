@@ -1,0 +1,14 @@
+{
+  "note": "000003-fast-mlkem-mldsa",
+  "overall_verdict": "INCOMPLETE",
+  "lean_status": "NOT_BUILT",
+  "what_is_actually_proven": "Lean independently accepted 11 of 57 exported proofs, including SHA-3 specification correspondence, API contracts, register clearing and memory clearing, plus supporting composition and contract-transfer lemmas. The remaining 46 exports, including all 27 target-specific results, were not independently verified.",
+  "key_assumptions": "Correctness depends on valid caller inputs, supplied randomness, intact prepared objects, modeled execution semantics and ML-KEM matrix termination. The disclosed leakage model and separate random-oracle arguments do not establish end-to-end cryptographic security.",
+  "surviving_gaps": [
+    "The bundled full-check PASS fails the repository's source-digest validation for this revision.",
+    "The signing leakage table omits empty-string sponge states permitted for inactive slots, which are public constants under fixed Keccak.",
+    "The residue summary omits the formal requirement that compared hash states contain identical stored public CPU words."
+  ],
+  "headline_for_x": "Substantial Lean verification work, but the bundled full-check PASS belongs to different source files and all 27 target-specific results remain independently unverified; no theorem counterexample or implementation leak was demonstrated.",
+  "elapsed_sec": 1393.7
+}

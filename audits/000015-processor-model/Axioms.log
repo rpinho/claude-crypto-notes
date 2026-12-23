@@ -1,0 +1,290 @@
+Isa.run_state (o o' : Isa.Core.Observer) (env : Isa.Core.Env) (n : Nat) (u : Nat → Isa.Core.Loc → Isa.W)
+  (s : Isa.Core.State) :
+  Option.map (fun x => x.fst) (Isa.Core.run (Isa.Core.Env.seenBy o env) n u s) =
+    Option.map (fun x => x.fst) (Isa.Core.run (Isa.Core.Env.seenBy o' env) n u s)
+'Isa.run_state' depends on axioms: [propext, Quot.sound]
+Isa.run_lessen {o o' : Isa.Core.Observer} (h : o' ⊆ o) {env : Isa.Core.Env} {n : Nat} {u : Nat → Isa.Core.Loc → Isa.W}
+  {s s' : Isa.Core.State} {es : List Isa.Core.Event} :
+  Isa.Core.run (Isa.Core.Env.seenBy o env) n u s = Option.some (s', es) →
+    Isa.Core.run (Isa.Core.Env.seenBy o' env) n u s = Option.some (s', List.map (Isa.lessen env o o') es)
+'Isa.run_lessen' depends on axioms: [propext, Quot.sound]
+Isa.Valid.named {o o' : Isa.Core.Observer} (h : o' ⊆ o) {p : Isa.Core.Program} {c : Isa.Contract}
+  {f : List Isa.W → List Isa.W} {P : List Isa.W → Prop}
+  (v :
+    ∀ (env : Isa.Core.Env),
+      Isa.Core.Loaded env (Isa.Core.Program.seenBy o p) → Isa.Valid env (Isa.Core.Program.seenBy o p) c f P)
+  {env : Isa.Core.Env} (l : Isa.Core.Loaded env p) : Isa.Valid (Isa.Core.Env.seenBy o' env) p c f P
+'Isa.Valid.named' depends on axioms: [propext, Quot.sound]
+Isa.SysV.named {o o' : Isa.Core.Observer} (h : o' ⊆ o) {p : Isa.Core.Program} {g : Isa.Sig}
+  {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop}
+  (v :
+    ∀ (env : Isa.Core.Env),
+      Isa.Core.Loaded env (Isa.Core.Program.seenBy o p) → Isa.SysV env (Isa.Core.Program.seenBy o p) g spec)
+  {env : Isa.Core.Env} (l : Isa.Core.Loaded env p) : Isa.SysV (Isa.Core.Env.seenBy o' env) p g spec
+'Isa.SysV.named' depends on axioms: [propext, Quot.sound]
+Isa.A64.Aapcs.named {o o' : Isa.Core.Observer} (h : o' ⊆ o) {p : Isa.Core.Program} {g : Isa.Sig}
+  {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop}
+  (v :
+    ∀ (env : Isa.Core.Env),
+      Isa.Core.Loaded env (Isa.Core.Program.seenBy o p) → Isa.A64.Aapcs env (Isa.Core.Program.seenBy o p) g spec)
+  {env : Isa.Core.Env} (l : Isa.Core.Loaded env p) : Isa.A64.Aapcs (Isa.Core.Env.seenBy o' env) p g spec
+'Isa.A64.Aapcs.named' depends on axioms: [propext, Quot.sound]
+Isa.Sym.check_sound {env : Isa.Core.Env} {p : Isa.Core.Program} {j : Isa.Sym.Job} {c : Isa.Contract} {fn : Isa.Fn}
+  {F : Isa.Calls} (hl : Isa.Core.Loaded env p) (h : Isa.Sym.check p j = Option.some (c, fn))
+  (hu : ∀ (u : Isa.Sym.Use), u ∈ j.uses → Isa.Sym.Use.Valid env p F u) :
+  Isa.Valid env p c (Isa.Fn.eval F fn) (Isa.Fn.Pre F fn)
+'Isa.Sym.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Entry.sysV {env : Isa.Core.Env} {p : Isa.Core.Program} {e : Isa.Entry} {f1 f2 : Isa.Fn} {w : Isa.Wiring}
+  {F : Isa.Calls} {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop}
+  (hl : Isa.Core.Loaded env p) (h : Isa.Entry.check p e f1 f2 w = Bool.true)
+  (h1 : ∀ (u : Isa.Sym.Use), u ∈ e.first.uses → Isa.Sym.Use.Valid env p F u)
+  (h2 : ∀ (u : Isa.Sym.Use), u ∈ e.second.uses → Isa.Sym.Use.Valid env p F u)
+  (hw : Isa.WordSpec w (Isa.Fn.eval F f1) (Isa.Fn.eval F f2) (Isa.Fn.Pre F f1) (Isa.Fn.Pre F f2) spec) :
+  Isa.SysV env p e.sig spec
+'Isa.Entry.sysV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.A64.Entry.aapcs {env : Isa.Core.Env} {p : Isa.Core.Program} {e : Isa.Entry} {f1 f2 : Isa.Fn} {w : Isa.Wiring}
+  {F : Isa.Calls} {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop}
+  (hl : Isa.Core.Loaded env p) (h : Isa.A64.check p e f1 f2 w = Bool.true)
+  (h1 : ∀ (u : Isa.Sym.Use), u ∈ e.first.uses → Isa.Sym.Use.Valid env p F u)
+  (h2 : ∀ (u : Isa.Sym.Use), u ∈ e.second.uses → Isa.Sym.Use.Valid env p F u)
+  (hw : Isa.WordSpec w (Isa.Fn.eval F f1) (Isa.Fn.eval F f2) (Isa.Fn.Pre F f1) (Isa.Fn.Pre F f2) spec) :
+  Isa.A64.Aapcs env p e.sig spec
+'Isa.A64.Entry.aapcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Link.follows {I : Isa.Image} {base : Isa.W} {o : Isa.Core.Observer} {p : Isa.Core.Program}
+  (L : Isa.Link.Linked p I o base) {env : Isa.Core.Env} (ld : Isa.Core.Loaded env p)
+  (sy : env.sym = (I.symbols base).sym) :
+  ∃ Φ,
+    (∀ (e : Isa.Core.Event) (r : Isa.W) (e' : Isa.Core.Event), e' ∈ Φ e r → Isa.Link.Quiet I base e') ∧
+      ∀ (u' : Nat → Isa.Core.Loc → Isa.W) (s : Isa.Core.State),
+        I.In base s.mem →
+          ∃ u,
+            ∀ (n : Nat) (s' : Isa.Core.State) (es : List Isa.Core.Event),
+              Isa.Core.run (Isa.Core.Env.seenBy o env) n u s = Option.some (s', es) →
+                (∀ (e : Isa.Core.Event),
+                    e ∈ es →
+                      Isa.Link.Misses I base e ∧ ∃ k, k < p.code.length ∧ e.rip = env.sym (Isa.Core.Sym.code k)) →
+                  Isa.runM I.fetch o (Isa.Link.expand Φ es s'.rip).length u' s =
+                      Option.some (s', Isa.Link.expand Φ es s'.rip) ∧
+                    ∀ (e : Isa.Core.Event), e ∈ es → I.Runs base e
+'Isa.Link.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Link.valid {I : Isa.Image} {o : Isa.Core.Observer} {al : Isa.W → Prop} {p : Isa.Core.Program}
+  {o' : Isa.Core.Observer} (sees : ∀ (x : Isa.Core.Instr), x ∈ p.code → x.sees = o) (sub : o' ⊆ o)
+  (dat : List.map (fun x => x.snd) I.data = p.data) (can : I.Possible al)
+  (L : ∀ (base : Isa.W), I.At al base → Isa.Link.Linked p I o' base) {c : Isa.Contract} {f : List Isa.W → List Isa.W}
+  {P : List Isa.W → Prop} (v : ∀ (env : Isa.Core.Env), Isa.Core.Loaded env p → Isa.Valid env p c f P) :
+  I.Valid al o' c f P
+'Isa.Link.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Link.sysV {I : Isa.Image} {o : Isa.Core.Observer} {al : Isa.W → Prop} {p : Isa.Core.Program}
+  {o' : Isa.Core.Observer} (sees : ∀ (x : Isa.Core.Instr), x ∈ p.code → x.sees = o) (sub : o' ⊆ o)
+  (dat : List.map (fun x => x.snd) I.data = p.data) (can : I.Possible al)
+  (L : ∀ (base : Isa.W), I.At al base → Isa.Link.Linked p I o' base) {g : Isa.Sig}
+  {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop} (x86 : I.a64 = Bool.false)
+  (v : ∀ (env : Isa.Core.Env), Isa.Core.Loaded env p → Isa.SysV env p g spec) : I.SysV al o' g spec
+'Isa.Link.sysV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Link.aapcs {I : Isa.Image} {o : Isa.Core.Observer} {al : Isa.W → Prop} {p : Isa.Core.Program}
+  {o' : Isa.Core.Observer} (sees : ∀ (x : Isa.Core.Instr), x ∈ p.code → x.sees = o) (sub : o' ⊆ o)
+  (dat : List.map (fun x => x.snd) I.data = p.data) (can : I.Possible al)
+  (L : ∀ (base : Isa.W), I.At al base → Isa.Link.Linked p I o' base) {g : Isa.Sig}
+  {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop} (a64 : I.a64 = Bool.true)
+  (v : ∀ (env : Isa.Core.Env), Isa.Core.Loaded env p → Isa.A64.Aapcs env p g spec) : I.Aapcs al o' g spec
+'Isa.Link.aapcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.SysV.two_runs {env : Isa.Core.Env} {p : Isa.Core.Program} {g : Isa.Sig}
+  {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop} (h : Isa.SysV env p g spec)
+  {s t : Isa.Core.State} (u v : Nat → Isa.Core.Loc → Isa.W) (hs : Isa.Sig.Pre env p g s) (ht : Isa.Sig.Pre env p g t)
+  (ha : g.addrs s.reg = g.addrs t.reg) :
+  ∃ n s' t' tr,
+    Isa.Core.run env n u s = Option.some (s', tr) ∧
+      Isa.Core.run env n v t = Option.some (t', tr) ∧ g.Post s s' ∧ g.Post t t'
+'Isa.SysV.two_runs' depends on axioms: [propext, Quot.sound]
+Isa.SysV.nothing_left {env : Isa.Core.Env} {p : Isa.Core.Program} {g : Isa.Sig}
+  {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop} (h : Isa.SysV env p g spec)
+  (hg : g.clears = Bool.true) {s t : Isa.Core.State} (u v : Nat → Isa.Core.Loc → Isa.W) (hs : Isa.Sig.Pre env p g s)
+  (ht : Isa.Sig.Pre env p g t) (hr : s.reg = t.reg)
+  (hm : s.mem.bytes (g.floor s.reg) (g.stack + 8) = t.mem.bytes (g.floor s.reg) (g.stack + 8)) :
+  ∃ n s' t' tr,
+    Isa.Core.run env n u s = Option.some (s', tr) ∧
+      Isa.Core.run env n v t = Option.some (t', tr) ∧
+        g.Post s s' ∧
+          g.Post t t' ∧
+            (∀ (l : Isa.Core.Loc), l ≠ Isa.X86.rax → s'.reg l = t'.reg l) ∧
+              s'.mem.bytes (g.floor s.reg) g.stack = t'.mem.bytes (g.floor s.reg) g.stack
+'Isa.SysV.nothing_left' depends on axioms: [propext, Quot.sound]
+Isa.A64.Aapcs.two_runs {env : Isa.Core.Env} {p : Isa.Core.Program} {g : Isa.Sig}
+  {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop} (h : Isa.A64.Aapcs env p g spec)
+  {s t : Isa.Core.State} (u v : Nat → Isa.Core.Loc → Isa.W) (hs : Isa.A64.Pre env p g s) (ht : Isa.A64.Pre env p g t)
+  (ha : Isa.A64.addrs g s.reg = Isa.A64.addrs g t.reg) :
+  ∃ n s' t' tr,
+    Isa.Core.run env n u s = Option.some (s', tr) ∧
+      Isa.Core.run env n v t = Option.some (t', tr) ∧ Isa.A64.Post g s s' ∧ Isa.A64.Post g t t'
+'Isa.A64.Aapcs.two_runs' depends on axioms: [propext, Quot.sound]
+Isa.A64.Aapcs.nothing_left {env : Isa.Core.Env} {p : Isa.Core.Program} {g : Isa.Sig}
+  {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop} (h : Isa.A64.Aapcs env p g spec)
+  (hg : g.clears = Bool.true) {s t : Isa.Core.State} (u v : Nat → Isa.Core.Loc → Isa.W) (hs : Isa.A64.Pre env p g s)
+  (ht : Isa.A64.Pre env p g t) (hr : s.reg = t.reg)
+  (hm : s.mem.bytes (Isa.A64.floor g s.reg) g.stack = t.mem.bytes (Isa.A64.floor g s.reg) g.stack) :
+  ∃ n s' t' tr,
+    Isa.Core.run env n u s = Option.some (s', tr) ∧
+      Isa.Core.run env n v t = Option.some (t', tr) ∧
+        Isa.A64.Post g s s' ∧
+          Isa.A64.Post g t t' ∧
+            (∀ (l : Isa.Core.Loc), l ≠ Isa.A64.ret → s'.reg l = t'.reg l) ∧
+              s'.mem.bytes (Isa.A64.floor g s.reg) g.stack = t'.mem.bytes (Isa.A64.floor g s.reg) g.stack
+'Isa.A64.Aapcs.nothing_left' depends on axioms: [propext, Quot.sound]
+Isa.ways_eq {env : Isa.Core.Env} {p : Isa.Core.Program} (a : Isa.Alone env p) (f : Isa.forks p = Bool.true) (n : Nat)
+  {u v : Nat → Isa.Core.Loc → Isa.W} {s t s' t' : Isa.Core.State} {tr : List Isa.Core.Event} :
+  Isa.Core.run env n u s = Option.some (s', tr) →
+    Isa.Core.run env n v t = Option.some (t', tr) →
+      Isa.Outside env p s'.rip → Isa.Outside env p t'.rip → Isa.ways env n u s = Isa.ways env n v t
+'Isa.ways_eq' depends on axioms: [propext, Quot.sound]
+Isa.SysV.same_ways {env : Isa.Core.Env} {p : Isa.Core.Program} {g : Isa.Sig}
+  {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop} (h : Isa.SysV env p g spec)
+  (a : Isa.Alone env p) (f : Isa.forks p = Bool.true) {s t : Isa.Core.State} (u v : Nat → Isa.Core.Loc → Isa.W)
+  (hs : Isa.Sig.Pre env p g s) (ht : Isa.Sig.Pre env p g t) (ha : g.addrs s.reg = g.addrs t.reg)
+  (os : Isa.Outside env p (s.mem.word (s.reg Isa.X86.rsp) 8 0))
+  (ot : Isa.Outside env p (t.mem.word (t.reg Isa.X86.rsp) 8 0)) :
+  ∃ n s' t' tr,
+    Isa.Core.run env n u s = Option.some (s', tr) ∧
+      Isa.Core.run env n v t = Option.some (t', tr) ∧
+        g.Post s s' ∧ g.Post t t' ∧ Isa.ways env n u s = Isa.ways env n v t
+'Isa.SysV.same_ways' depends on axioms: [propext, Quot.sound]
+Isa.A64.Aapcs.same_ways {env : Isa.Core.Env} {p : Isa.Core.Program} {g : Isa.Sig}
+  {spec : List (List Isa.Core.Byte) → Isa.W → List (List Isa.Core.Byte) → Prop} (h : Isa.A64.Aapcs env p g spec)
+  (a : Isa.Alone env p) (f : Isa.forks p = Bool.true) {s t : Isa.Core.State} (u v : Nat → Isa.Core.Loc → Isa.W)
+  (hs : Isa.A64.Pre env p g s) (ht : Isa.A64.Pre env p g t) (ha : Isa.A64.addrs g s.reg = Isa.A64.addrs g t.reg)
+  (os : Isa.Outside env p (s.reg Isa.A64.link)) (ot : Isa.Outside env p (t.reg Isa.A64.link)) :
+  ∃ n s' t' tr,
+    Isa.Core.run env n u s = Option.some (s', tr) ∧
+      Isa.Core.run env n v t = Option.some (t', tr) ∧
+        Isa.A64.Post g s s' ∧ Isa.A64.Post g t t' ∧ Isa.ways env n u s = Isa.ways env n v t
+'Isa.A64.Aapcs.same_ways' depends on axioms: [propext, Quot.sound]
+Isa.SysV.valid {env : Isa.Core.Env} {p : Isa.Core.Program} {g : Isa.Sig} {status : Bool} {f : List Isa.W → List Isa.W}
+  (h : Isa.SysV env p g (Isa.Computes status f)) (hg : g.onWords = Bool.true)
+  (hf :
+    ∀ (x : List Isa.W),
+      f (List.map (fun x_1 => x.getD x_1 0) (List.range (g.places p.data.length Bool.false).length)) = f x) :
+  Isa.Valid env p (g.contract p.data.length status)
+    (fun x => f (List.take (g.places p.data.length Bool.false).length x)) fun x => True
+'Isa.SysV.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.A64.Aapcs.valid {env : Isa.Core.Env} {p : Isa.Core.Program} {g : Isa.Sig} {status : Bool}
+  {f : List Isa.W → List Isa.W} {top : Nat} (h : Isa.A64.Aapcs env p g (Isa.Computes status f))
+  (hg : Isa.A64.onWords g = Bool.true)
+  (hf :
+    ∀ (x : List Isa.W),
+      f (List.map (fun x_1 => x.getD x_1 0) (List.range (g.places p.data.length Bool.false).length)) = f x) :
+  Isa.Valid env p (Isa.A64.contract g p.data.length status top)
+    (fun x => f (List.take (g.places p.data.length Bool.false).length x)) fun x => True
+'Isa.A64.Aapcs.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Extern.use {env : Isa.Core.Env} {p P : Isa.Core.Program} {L : Isa.Reloc} {c c' : Isa.Contract} {F : Isa.Calls}
+  {f k n : Nat} (hl : Isa.Core.Loaded env P) (h : L.ok p P = Bool.true) (hc : c' = L.contract c)
+  (hv : Isa.Extern p c k F f) : Isa.Sym.Use.Valid env P F { f := f, c := c', nArg := k, nOut := n }
+'Isa.Extern.use' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Sym.joinOk_valid {ca cb c : Isa.Contract} {A B T E M : Isa.Fn} {t e : Nat} {F : Isa.Calls} {env : Isa.Core.Env}
+  {p : Isa.Core.Program} (h : Isa.Sym.joinOk ca cb c A B T E M t e = Bool.true)
+  (ht : (∀ (x : List Isa.W), F.fn t x = Isa.Fn.eval F T x) ∧ ∀ (x : List Isa.W), F.pre t x → Isa.Fn.Pre F T x)
+  (he : (∀ (x : List Isa.W), F.fn e x = Isa.Fn.eval F E x) ∧ ∀ (x : List Isa.W), F.pre e x → Isa.Fn.Pre F E x)
+  (va : Isa.Valid env p ca (Isa.Fn.eval F A) (Isa.Fn.Pre F A))
+  (vb : Isa.Valid env p cb (Isa.Fn.eval F B) (Isa.Fn.Pre F B)) : Isa.Valid env p c (Isa.Fn.eval F M) (Isa.Fn.Pre F M)
+'Isa.Sym.joinOk_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Sym.checkR_sound {env : Isa.Core.Env} {p : Isa.Core.Program} {j : Isa.Sym.Job} {c : Isa.Contract} {fn : Isa.Fn}
+  {F : Isa.Calls} {rel : List Nat} {R : Nat → List Isa.W → List Isa.W → Prop} (hl : Isa.Core.Loaded env p)
+  (h : Isa.Sym.checkR p j rel = Option.some (c, fn)) (A : Isa.Sym.Admits F rel R F)
+  (hu :
+    ∀ (u : Isa.Sym.Use),
+      u ∈ j.uses → if u.f ∈ rel then Isa.Sym.Use.ValidR env p F R u else Isa.Sym.Use.Valid env p F u) :
+  Isa.ValidR env p c (fun x => ∀ (F' : Isa.Calls), Isa.Sym.Admits F rel R F' → Isa.Fn.Pre F' fn x) fun x y =>
+    ∃ F', Isa.Sym.Admits F rel R F' ∧ y = Isa.Fn.eval F' fn x
+'Isa.Sym.checkR_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Sym.pubNodes_sound {F : Isa.Calls} {σ τ : Nat → Isa.W} {nIn : Nat} {pub : List Nat} {body : List Isa.Stmt}
+  (hσ : Isa.Sat F σ nIn body) (hτ : Isa.Sat F τ nIn body) (h : ∀ (i : Nat), i ∈ pub → i < nIn → σ i = τ i)
+  {a : Isa.Atom} (ha : Isa.Atom.isPub (Isa.Sym.pubNodes nIn pub body) a = Bool.true) :
+  Isa.Atom.eval σ a = Isa.Atom.eval τ a
+'Isa.Sym.pubNodes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Sym.mkOp_sound {k : Isa.Sym.Aligns} {o : Isa.Op} {x y z : Isa.Sym.SV} {b : Isa.Sym.Bld} {F : Isa.Calls}
+  {cx : Isa.Sym.Ctx} {u v w : Isa.W} (hk : k.Ok cx.β) (h : Isa.Sym.Bld.Holds F cx.σ (Isa.Sym.mkOp k o x y z b).snd)
+  (hx : Isa.Sym.SV.Is cx x u) (hy : Isa.Sym.SV.Is cx y v) (hz : Isa.Sym.SV.Is cx z w) :
+  Isa.Sym.SV.Is cx (Isa.Sym.mkOp k o x y z b).fst (o.eval u v w)
+'Isa.Sym.mkOp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Witness.realizable_met {p : Isa.Core.Program} {c : Isa.Contract} (h : Isa.Witness.realizable p c = Bool.true) :
+  ∃ env β, Isa.Core.Loaded env p ∧ Isa.Layout env p c β ∧ ∀ (x : List Isa.W), ∃ s, Isa.Contract.Pre env p c β x s
+'Isa.Witness.realizable_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Witness.twice_unmet (env : Isa.Core.Env) (p : Isa.Core.Program) (β : Nat → Isa.W) (s : Isa.Core.State) :
+  ¬Isa.Contract.Pre env p Isa.Witness.twice β [0, 1] s
+'Isa.Witness.twice_unmet' depends on axioms: [propext, Quot.sound]
+Isa.Example.accepted :
+  Option.map (fun x => x.snd.body) (Isa.Sym.check Isa.Example.prog Isa.Example.job) =
+    Option.some
+      [Isa.Stmt.op Isa.Op.popcnt (Isa.Atom.n 0) (Isa.Atom.c 0) (Isa.Atom.c 0),
+        Isa.Stmt.op Isa.Op.popcnt (Isa.Atom.n 1) (Isa.Atom.c 0) (Isa.Atom.c 0)]
+'Isa.Example.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.ObserverTest.all_rules (r : Isa.Core.LeakRule) : r ∈ Isa.Core.LeakRule.all
+'Isa.ObserverTest.all_rules' depends on axioms: [propext]
+Isa.Link.Test.accepted :
+  (Isa.Link.Test.okX Isa.Link.Test.x86Bytes && Isa.Link.Test.okA Isa.Link.Test.armWords) = Bool.true
+'Isa.Link.Test.accepted' depends on axioms: [propext, Quot.sound]
+Isa.Link.Test.linked (base : Isa.W) :
+  Isa.Link.Linked Isa.Link.Test.x86 (Isa.Link.Test.x86Image Isa.Link.Test.x86Bytes) Isa.Core.Observer.standard base
+'Isa.Link.Test.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Link.Test.refusedX :
+  ([Isa.Link.Test.x86Bytes.set 2 246, Isa.Link.Test.x86Bytes.set 3 117, Isa.Link.Test.x86Bytes.set 4 10,
+          Isa.Link.Test.x86Bytes.set 4 3, Isa.Link.Test.x86Bytes.set 5 204, Isa.Link.Test.x86Bytes.set 11 248,
+          (Isa.Link.Test.x86Bytes.set 16 31).set 17 0].all
+      fun x => !Isa.Link.Test.okX x) =
+    Bool.true
+'Isa.Link.Test.refusedX' depends on axioms: [propext, Quot.sound]
+Isa.Link.Test.refusedA :
+  ([Isa.Link.Test.armWords.set 0 3489660929, Isa.Link.Test.armWords.set 1 2432712737,
+          Isa.Link.Test.armWords.set 1 2432720930, Isa.Link.Test.armWords.set 2 2483027969,
+          Isa.Link.Test.armWords.set 4 2432697344, Isa.Link.Test.armWords.set 4 3573752639].all
+      fun x => !Isa.Link.Test.okA x) =
+    Bool.true
+'Isa.Link.Test.refusedA' depends on axioms: [propext, Quot.sound]
+Isa.Link.Test.places :
+  (Isa.Link.fits (Isa.Link.Test.x86Image Isa.Link.Test.x86Bytes) 8 &&
+        Isa.Link.fits (Isa.Link.Test.armImage Isa.Link.Test.armWords) 4096 &&
+      [[(260, Isa.Link.Test.block)], [(0, Isa.Link.Test.block)],
+            [(256, Isa.Link.Test.block), (256, Isa.Link.Test.block)]].all
+        fun d =>
+        !Isa.Link.fits
+            (have __src := Isa.Link.Test.x86Image Isa.Link.Test.x86Bytes;
+            { a64 := __src.a64, bytes := __src.bytes, labels := __src.labels, data := d })
+            8) =
+    Bool.true
+'Isa.Link.Test.places' depends on axioms: [propext]
+Isa.Link.Test.openX :
+  Isa.Link.Passes Isa.Link.Test.x86 Isa.Link.Test.x86Object Isa.Core.Observer.standard 3 2 Isa.Link.Test.wx.val
+'Isa.Link.Test.openX' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Link.Test.openA :
+  Isa.Link.Passes Isa.Link.Test.arm Isa.Link.Test.armObject Isa.Core.Observer.standard 4 1 Isa.Link.Test.wa.val
+'Isa.Link.Test.openA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Link.Test.linkedX (c : Isa.Link.Choice) (base : Isa.W) :
+  Isa.Link.Resolved Isa.Link.Test.x86 (Isa.Link.Test.x86Object.link c) Isa.Core.Observer.standard base →
+    Isa.Link.Linked Isa.Link.Test.x86 (Isa.Link.Test.x86Object.link c) Isa.Core.Observer.standard base
+'Isa.Link.Test.linkedX' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Link.Test.resolved (base : Isa.W) :
+  Isa.Link.Resolved Isa.Link.Test.x86 (Isa.Link.Test.x86Object.link (fun x => 512, fun x x_1 => 505))
+    Isa.Core.Observer.standard base
+'Isa.Link.Test.resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Link.Test.relaxed (base : Isa.W) :
+  Isa.Link.Owed.Holds { a64 := Bool.true, bytes := [31, 32, 3, 213, 65, 0, 0, 16], labels := [] } base
+    (Isa.Link.Owed.pair 0 1 12)
+'Isa.Link.Test.relaxed' depends on axioms: [propext, Quot.sound]
+Isa.Link.Test.saved_plain (g : Isa.Sig) (h : g.lost = []) : g.saved = Isa.calleeSaved ++ g.kept
+'Isa.Link.Test.saved_plain' depends on axioms: [propext, Quot.sound]
+Isa.Link.Test.saved_lost :
+  { entry := 0, args := [], stack := 8, alias := Bool.false, kept := [8], lost := [3] }.saved =
+    [5, 12, 13, 14, 15, Isa.Core.Loc.mxcsr, 8]
+'Isa.Link.Test.saved_lost' does not depend on any axioms
+Isa.Link.part_idle {I : Isa.Image} {o : Isa.Core.Observer} {p : Isa.Core.Program} {i m : Nat} {l : List Isa.Link.Owed}
+  {k : Nat} {x : Isa.Core.Instr} (h : Isa.Link.part p I o i m = Option.some l) (h1 : i ≤ k) (h2 : k < i + m)
+  (hx : p.code[k]? = Option.some x) (e : Isa.Core.sem (Isa.Core.Instr.seenBy o x) = Option.some { }) :
+  ∃ y n, Isa.Link.decode I.a64 (List.drop (I.labels.getD k 0) I.bytes) = Option.some (y, n) ∧ y.mn = x.mn
+'Isa.Link.part_idle' depends on axioms: [propext, Quot.sound]
+Isa.Link.Linked.ofParts {I : Isa.Image} {base : Isa.W} {o : Isa.Core.Observer} {p : Isa.Core.Program} (m n : Nat)
+  (len : p.code.length ≤ m * n) (hl : I.bytes.length ≤ 2 ^ 64) (hb : I.a64 = Bool.true → BitVec.toNat base % 4096 = 0)
+  (h : ∀ (j : Nat), j < n → Isa.Link.partOk p I o (m * j) m = Bool.true) : Isa.Link.Linked p I o base
+'Isa.Link.Linked.ofParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Isa.Link.fits_ok {I : Isa.Image} {al : Nat} (h : Isa.Link.fits I al = Bool.true) :
+  I.Possible fun x => BitVec.toNat x % al = 0
+'Isa.Link.fits_ok' depends on axioms: [propext, Quot.sound]
+(80, 188, 149, 322)
+(15, 10)

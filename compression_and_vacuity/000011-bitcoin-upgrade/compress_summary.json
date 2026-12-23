@@ -1,0 +1,127 @@
+{
+  "note": "000011-bitcoin-upgrade",
+  "modules_compressed": [
+    "Proof/Shrincs/Fips205.lean",
+    "Proof/Cover.lean",
+    "Proof/Encoding.lean"
+  ],
+  "lines_before": 932,
+  "lines_after": 884,
+  "pct_reduction": 5.150215,
+  "axioms_clean": true,
+  "vacuity_findings": [
+    "cover_notice has a legal disabled penalty run with one block of notice and payout 1.",
+    "cover_no_notice has a paying run that uses the full three-block allowance at \u0394 = 2.",
+    "cover_replacement admits an ECC send at 0, replacement by PQC at 1 before eviction, and mining at 3.",
+    "cover_second_part produces a distinct legal unswitched run with the same outline for a genuinely switched input.",
+    "All three payout claims also admit a protocol with legal baseline payouts 0 and 1 but no disabled runs. Every Safe target then holds, including 2 despite failure of the corresponding baseline guarantee.",
+    "The ideal signature possession rules, exclusivity where required, signature binding, baseline payout and conditional confirmation are assumptions or model obligations. Concrete cryptographic security and disabled-run existence need separate justification."
+  ],
+  "headline_for_x": "All 104 theorem types survived a 5.15% cut in Lean source, and three Bitcoin upgrade payout guarantees can hold for any target when no disabled run exists.",
+  "theorems_checked": 104,
+  "modules_count": 3,
+  "lean_version": "4.34.1",
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "sorry_count": 0,
+  "kernel_replay": true,
+  "integrated_witness_log_matches": true,
+  "compile_time_before_s": 33.361951917,
+  "compile_time_after_s": 28.257721667,
+  "timing_method": "Sum of per-module medians from three wall-clock compilations per version, including process startup and olean output. Shared host with variable load.",
+  "proof_nodes_before": 199681,
+  "proof_nodes_after": 193903,
+  "module_measurements": {
+    "Proof/Shrincs/Fips205.lean": {
+      "rank": 1,
+      "theorems": 65,
+      "pct_reduction": 3.043478,
+      "before": {
+        "lines": 460,
+        "bytes": 29253,
+        "elapsed_ns": [
+          8629104291,
+          14299540959,
+          20546347167
+        ],
+        "median_s": 14.299540959,
+        "sha256": "fe04444dfb92ad6d4b91cfc7683e5b2c6af04d4639709902cd77b8923067a524",
+        "proof_nodes": 126480
+      },
+      "after": {
+        "lines": 446,
+        "bytes": 28986,
+        "elapsed_ns": [
+          12953245959,
+          13599618125,
+          19102411500
+        ],
+        "median_s": 13.599618125,
+        "sha256": "81c22543f6dc39121a579f6954a293d8bf2328aa036fde02d5bd945e1dd0105b",
+        "proof_nodes": 123303
+      }
+    },
+    "Proof/Cover.lean": {
+      "rank": 4,
+      "theorems": 22,
+      "pct_reduction": 6.390977,
+      "before": {
+        "lines": 266,
+        "bytes": 14296,
+        "elapsed_ns": [
+          9785846917,
+          9972526750,
+          13108402834
+        ],
+        "median_s": 9.97252675,
+        "sha256": "d38e5c264fadf569e9cd5b59dc53fc4afaa7f0288330a8d1286135889ad31251",
+        "proof_nodes": 36795
+      },
+      "after": {
+        "lines": 249,
+        "bytes": 14039,
+        "elapsed_ns": [
+          7622509167,
+          10084894041,
+          5554557500
+        ],
+        "median_s": 7.622509167,
+        "sha256": "c432939531736991a8b36c556dffdac16a47314203f2f09f8ddeadea32854651",
+        "proof_nodes": 34759
+      }
+    },
+    "Proof/Encoding.lean": {
+      "rank": 7,
+      "theorems": 17,
+      "pct_reduction": 8.252427,
+      "before": {
+        "lines": 206,
+        "bytes": 11440,
+        "elapsed_ns": [
+          6286070792,
+          9089884208,
+          12584359292
+        ],
+        "median_s": 9.089884208,
+        "sha256": "320441cee34b7666170b65b5ab257475fa82116683874dffcbbaaaecd92acc1c",
+        "proof_nodes": 36406
+      },
+      "after": {
+        "lines": 189,
+        "bytes": 11100,
+        "elapsed_ns": [
+          6668571875,
+          7035594375,
+          14935320167
+        ],
+        "median_s": 7.035594375,
+        "sha256": "64127c9c8f680ef27edd96ea70ca49ee02c4acd4deba49e0e6f8d8d43f5f5aba",
+        "proof_nodes": 35841
+      }
+    }
+  },
+  "elapsed_sec": 649.9
+}

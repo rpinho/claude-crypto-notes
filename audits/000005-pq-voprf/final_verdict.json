@@ -1,0 +1,12 @@
+{
+  "note": "000005-pq-voprf",
+  "overall_verdict": "GENUINE_UNDISCLOSED_GAP",
+  "lean_status": "NOT_BUILT",
+  "what_is_actually_proven": "All 22 headline statements match their source-level proof declarations, covering implementation correctness, modeled leakage and faults, and conditional cryptographic security bounds. Independent Lean verification covered 17 modules and 442 declarations, but none of the 22 headline claims was independently checked end to end.",
+  "key_assumptions": "Security depends on disclosed idealized hash models, Module-LWE and PRF hardness, randomness and caller obligations, and resource assumptions. The formal bounds alone do not establish category-3 security, and the implementation guarantees have explicit modeling limits.",
+  "surviving_gaps": [
+    "Both published Lean PASS records fail the repository's explicit source-digest validation against the audited release. The mismatch was independently reproduced, leaving the historical build results uncorroborated for this checkout without establishing any theorem failure."
+  ],
+  "headline_for_x": "Sylvanite has matching proof declarations for all 22 headline claims, but both published Lean PASS records fail source-digest validation against the audited release\u2014a real reproducibility gap with no demonstrated theorem failure.",
+  "elapsed_sec": 879.2
+}

@@ -1,0 +1,10 @@
+{
+  "note": "000009-hash-based-ppss",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "Lean proves concrete correctness and security bounds for two password-protected secret-sharing constructions and a one-round lower bound in a restricted finite game. All 68 modules passed kernel replay, with only standard Lean axioms.",
+  "key_assumptions": "The proofs rely on idealized channels, random oracles or specified primitive guarantees, uniform sampling, fixed corruption sets and explicit resource bounds. The broader asymptotic claims, finer Corollary 6 budget and connection to deployed implementations remain outside the formalization, as disclosed.",
+  "surviving_gaps": [],
+  "headline_for_x": "Anthropic's hash-based PPSS formalization holds up under audit, with 68 kernel-verified Lean modules, substantive security proofs and clearly disclosed limits.",
+  "elapsed_sec": 846.0
+}

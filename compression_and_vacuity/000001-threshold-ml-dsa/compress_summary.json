@@ -1,0 +1,130 @@
+{
+  "note": "000001-threshold-ml-dsa",
+  "modules_compressed": [
+    "GyreHelped.Proof.Blame.SimBadH",
+    "Freshet.Proof.Views.HideBad"
+  ],
+  "module_count": 2,
+  "lines_before": 3561,
+  "lines_after": 3297,
+  "pct_reduction": 7.413648,
+  "axioms_clean": true,
+  "vacuity_findings": [
+    "Common.Threshold.hierarchy applies to a two-of-three scheme with no echoed tokens, including release levels 3 to 4.",
+    "Common.Threshold.guessing has a dealt-key instance whose run uses exactly one corruption call.",
+    "Common.Threshold.guessingSpared accepts the same instance. The dealt key satisfies the anchor for every log, leaving the announcement branch untested.",
+    "Common.Threshold.adaptiveOne applies with three distinct cards, threshold two and corruption cap one. The conclusion compares advantages and supplies no numerical static bound.",
+    "Fips204.correct gives acceptance for Wycheproof ML-DSA-65 signing case 7. With only tries changed to zero, the same key pair is generated and all four signing-success premises are false."
+  ],
+  "headline_for_x": "Lean verified 264 fewer lines with all 206 theorem types unchanged and showed how the same ML-DSA-65 key pair can satisfy correctness even when signing gets zero attempts.",
+  "lean_version": "4.34.1",
+  "theorems_preserved": 206,
+  "sorry_count": 0,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compile_seconds_before": 18.076126104,
+  "compile_seconds_after": 19.339551875,
+  "timing": "Sum of per-module mean elapsed seconds over two builds per variant, in original, compressed, compressed, original order.",
+  "expr_objects_before": 541314,
+  "expr_objects_after": 534719,
+  "module_metrics": [
+    {
+      "original": {
+        "lines": 1789,
+        "bytes": 101340,
+        "sha256": "b16c4ebcce3a37d07be5f5a284c984997bffe5d3ec577c7abe4c523d0c85293c",
+        "samples": [
+          {
+            "wall_ns": 6546755000,
+            "cpu_seconds": 13.007442
+          },
+          {
+            "wall_ns": 7873649000,
+            "cpu_seconds": 13.513495
+          }
+        ],
+        "mean_wall_seconds": 7.210202,
+        "expr_objects": 196687
+      },
+      "compressed": {
+        "lines": 1648,
+        "bytes": 98453,
+        "sha256": "5aa28ef231ba2d6481160a8db18d2a18c0f469114b78fd94703a7356efb9f378",
+        "samples": [
+          {
+            "wall_ns": 6834102542,
+            "cpu_seconds": 13.410628
+          },
+          {
+            "wall_ns": 7214035791,
+            "cpu_seconds": 13.623121
+          }
+        ],
+        "mean_wall_seconds": 7.0240691665,
+        "expr_objects": 193106
+      },
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "theorems": 105,
+      "additional_helpers": 1,
+      "module": "GyreHelped.Proof.Blame.SimBadH",
+      "types_identical": true,
+      "kernel_replay": true,
+      "pct_reduction": 7.881498
+    },
+    {
+      "original": {
+        "lines": 1772,
+        "bytes": 101848,
+        "sha256": "69108c5703226afe1f5c653b69ff61f44aa948556110fb331dc70af03b49b796",
+        "samples": [
+          {
+            "wall_ns": 11757292667,
+            "cpu_seconds": 23.692175
+          },
+          {
+            "wall_ns": 9974555541,
+            "cpu_seconds": 23.392838
+          }
+        ],
+        "mean_wall_seconds": 10.865924104,
+        "expr_objects": 344627
+      },
+      "compressed": {
+        "lines": 1649,
+        "bytes": 95677,
+        "sha256": "8847ab52cb47f23465a31fc2f4a3c7054ec9c9176692c4fc6f0294d7ddc94005",
+        "samples": [
+          {
+            "wall_ns": 14692453542,
+            "cpu_seconds": 24.736404
+          },
+          {
+            "wall_ns": 9938511875,
+            "cpu_seconds": 23.721343
+          }
+        ],
+        "mean_wall_seconds": 12.3154827085,
+        "expr_objects": 341613
+      },
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "theorems": 101,
+      "additional_helpers": 1,
+      "module": "Freshet.Proof.Views.HideBad",
+      "types_identical": true,
+      "kernel_replay": true,
+      "pct_reduction": 6.941309
+    }
+  ],
+  "elapsed_sec": 1248.3
+}

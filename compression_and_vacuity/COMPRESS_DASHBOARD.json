@@ -1,0 +1,358 @@
+[
+  {
+    "note": "000011-bitcoin-upgrade",
+    "modules_compressed": [
+      "Proof/Shrincs/Fips205.lean",
+      "Proof/Cover.lean",
+      "Proof/Encoding.lean"
+    ],
+    "lines_before": 932,
+    "lines_after": 884,
+    "pct_reduction": 5.150215,
+    "axioms_clean": true,
+    "vacuity_findings": [
+      "cover_notice has a legal disabled penalty run with one block of notice and payout 1.",
+      "cover_no_notice has a paying run that uses the full three-block allowance at \u0394 = 2.",
+      "cover_replacement admits an ECC send at 0, replacement by PQC at 1 before eviction, and mining at 3.",
+      "cover_second_part produces a distinct legal unswitched run with the same outline for a genuinely switched input.",
+      "All three payout claims also admit a protocol with legal baseline payouts 0 and 1 but no disabled runs. Every Safe target then holds, including 2 despite failure of the corresponding baseline guarantee.",
+      "The ideal signature possession rules, exclusivity where required, signature binding, baseline payout and conditional confirmation are assumptions or model obligations. Concrete cryptographic security and disabled-run existence need separate justification."
+    ],
+    "headline_for_x": "All 104 theorem types survived a 5.15% cut in Lean source, and three Bitcoin upgrade payout guarantees can hold for any target when no disabled run exists.",
+    "theorems_checked": 104,
+    "modules_count": 3,
+    "lean_version": "4.34.1",
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sorry_count": 0,
+    "kernel_replay": true,
+    "integrated_witness_log_matches": true,
+    "compile_time_before_s": 33.361951917,
+    "compile_time_after_s": 28.257721667,
+    "timing_method": "Sum of per-module medians from three wall-clock compilations per version, including process startup and olean output. Shared host with variable load.",
+    "proof_nodes_before": 199681,
+    "proof_nodes_after": 193903,
+    "module_measurements": {
+      "Proof/Shrincs/Fips205.lean": {
+        "rank": 1,
+        "theorems": 65,
+        "pct_reduction": 3.043478,
+        "before": {
+          "lines": 460,
+          "bytes": 29253,
+          "elapsed_ns": [
+            8629104291,
+            14299540959,
+            20546347167
+          ],
+          "median_s": 14.299540959,
+          "sha256": "fe04444dfb92ad6d4b91cfc7683e5b2c6af04d4639709902cd77b8923067a524",
+          "proof_nodes": 126480
+        },
+        "after": {
+          "lines": 446,
+          "bytes": 28986,
+          "elapsed_ns": [
+            12953245959,
+            13599618125,
+            19102411500
+          ],
+          "median_s": 13.599618125,
+          "sha256": "81c22543f6dc39121a579f6954a293d8bf2328aa036fde02d5bd945e1dd0105b",
+          "proof_nodes": 123303
+        }
+      },
+      "Proof/Cover.lean": {
+        "rank": 4,
+        "theorems": 22,
+        "pct_reduction": 6.390977,
+        "before": {
+          "lines": 266,
+          "bytes": 14296,
+          "elapsed_ns": [
+            9785846917,
+            9972526750,
+            13108402834
+          ],
+          "median_s": 9.97252675,
+          "sha256": "d38e5c264fadf569e9cd5b59dc53fc4afaa7f0288330a8d1286135889ad31251",
+          "proof_nodes": 36795
+        },
+        "after": {
+          "lines": 249,
+          "bytes": 14039,
+          "elapsed_ns": [
+            7622509167,
+            10084894041,
+            5554557500
+          ],
+          "median_s": 7.622509167,
+          "sha256": "c432939531736991a8b36c556dffdac16a47314203f2f09f8ddeadea32854651",
+          "proof_nodes": 34759
+        }
+      },
+      "Proof/Encoding.lean": {
+        "rank": 7,
+        "theorems": 17,
+        "pct_reduction": 8.252427,
+        "before": {
+          "lines": 206,
+          "bytes": 11440,
+          "elapsed_ns": [
+            6286070792,
+            9089884208,
+            12584359292
+          ],
+          "median_s": 9.089884208,
+          "sha256": "320441cee34b7666170b65b5ab257475fa82116683874dffcbbaaaecd92acc1c",
+          "proof_nodes": 36406
+        },
+        "after": {
+          "lines": 189,
+          "bytes": 11100,
+          "elapsed_ns": [
+            6668571875,
+            7035594375,
+            14935320167
+          ],
+          "median_s": 7.035594375,
+          "sha256": "64127c9c8f680ef27edd96ea70ca49ee02c4acd4deba49e0e6f8d8d43f5f5aba",
+          "proof_nodes": 35841
+        }
+      }
+    },
+    "elapsed_sec": 649.9
+  },
+  {
+    "note": "000007-verified-ml-dsa",
+    "modules_compressed": [
+      "65/Fips/Encode.lean",
+      "common/Basic/Finite.lean"
+    ],
+    "lines_before": 1430,
+    "lines_after": 1197,
+    "pct_reduction": 16.293706,
+    "axioms_clean": true,
+    "vacuity_findings": [
+      "unforgeable has a canonical callee, a terminating call and a client satisfying all four budgets. The bound retains explicit problem advantages.",
+      "correct has a successful key generation and signing transcript under the test oracle echo. Successful sampling is a premise.",
+      "keygen admits a 32-byte seed and ready runs on both architectures. The claim permits an empty reply at a loop bound.",
+      "sign admits a generated key and 32-byte coins. Both targets give an empty reply for a six-byte external input that satisfies Fit.",
+      "verify admits a readable 1952-byte public key and 3309-byte signature with a ready run on each target. Only some true maps to 1."
+    ],
+    "headline_for_x": "Lean checked a 16.29% cut across two ML-DSA proof files, preserved all 149 theorem statements and confirmed that a fitting external signing call can return an empty reply.",
+    "parameter_set": 65,
+    "module_metrics": {
+      "65/Fips/Encode.lean": {
+        "compressed": "compressed/Fips/Encode.lean",
+        "lines_before": 731,
+        "lines_after": 625,
+        "pct_reduction": 14.500684,
+        "theorem_types_identical": 58,
+        "additional_types_identical": 18,
+        "median_wall_s_before": 3.088502167,
+        "median_wall_s_after": 2.7020176875
+      },
+      "common/Basic/Finite.lean": {
+        "compressed": "compressed/Basic/Finite.lean",
+        "lines_before": 699,
+        "lines_after": 572,
+        "pct_reduction": 18.168813,
+        "theorem_types_identical": 91,
+        "additional_types_identical": 16,
+        "median_wall_s_before": 1.3123580625,
+        "median_wall_s_after": 1.467482
+      }
+    },
+    "median_paired_total_wall_s_before": 4.463480667,
+    "median_paired_total_wall_s_after": 4.175008771,
+    "sorry_count": 0,
+    "witness_exit_code": 0,
+    "elapsed_sec": 706.1
+  },
+  {
+    "note": "000012-pq-zcash",
+    "modules_compressed": [
+      {
+        "module": "DeterministicCore",
+        "source": "lean/systems/ranked-records-ledger/DeterministicCore.lean",
+        "output": "compressed/DeterministicCore.lean",
+        "lines_before": 3207,
+        "lines_after": 3141,
+        "pct_reduction": 2.05799812909261,
+        "wall_before_s": 6.357943167,
+        "wall_after_s": 6.627081041,
+        "cpu_before_s": 10.755105,
+        "cpu_after_s": 11.336528,
+        "theorems_checked": 190,
+        "changed_proof_expressions": 19
+      },
+      {
+        "module": "PinGadget",
+        "source": "lean/short-proofs/hidden-hash-call-proof/PinGadget.lean",
+        "output": "compressed/PinGadget.lean",
+        "lines_before": 2030,
+        "lines_after": 1969,
+        "pct_reduction": 3.0049261083743843,
+        "wall_before_s": 34.799040416,
+        "wall_after_s": 28.213996209,
+        "cpu_before_s": 38.05485,
+        "cpu_after_s": 49.963267,
+        "theorems_checked": 120,
+        "changed_proof_expressions": 14
+      }
+    ],
+    "lines_before": 5237,
+    "lines_after": 5110,
+    "pct_reduction": 2.4250525109795684,
+    "axioms_clean": true,
+    "vacuity_findings": [
+      "break_bound permits zero total mass even with a witnessed break. The same run with mass 1/10 has a bound of 3/10.",
+      "extraction_bound has a checked, bad input with an actual break result and missed-base mass 1/10. The five Game.Crypto bounds remain assumptions.",
+      "basic_powers_form and basic_uniform_form both admit positive failure probability over five points, bounded by 4/25 and 1/25 respectively.",
+      "plain_power_bound has a nonempty exceptional set bounded by 100 out of 625 seeds. Independent coefficient enumeration gives 81 power cases and 25 uniform cases.",
+      "The polynomial statements allow the threshold to exceed the domain size. At six required matches on five points Basic holds for every multiplier."
+    ],
+    "headline_for_x": "Lean matched all 310 theorem types after a 127-line reduction and confirmed that a witnessed compiler break can receive zero mass under the stated assumptions.",
+    "theorems_checked": 310,
+    "lines_saved": 127,
+    "sorry_count": 0,
+    "wall_before_s": 41.156983583,
+    "wall_after_s": 34.84107725,
+    "lean_version": "4.34.1",
+    "elapsed_sec": 995.2
+  },
+  {
+    "note": "000001-threshold-ml-dsa",
+    "modules_compressed": [
+      "GyreHelped.Proof.Blame.SimBadH",
+      "Freshet.Proof.Views.HideBad"
+    ],
+    "module_count": 2,
+    "lines_before": 3561,
+    "lines_after": 3297,
+    "pct_reduction": 7.413648,
+    "axioms_clean": true,
+    "vacuity_findings": [
+      "Common.Threshold.hierarchy applies to a two-of-three scheme with no echoed tokens, including release levels 3 to 4.",
+      "Common.Threshold.guessing has a dealt-key instance whose run uses exactly one corruption call.",
+      "Common.Threshold.guessingSpared accepts the same instance. The dealt key satisfies the anchor for every log, leaving the announcement branch untested.",
+      "Common.Threshold.adaptiveOne applies with three distinct cards, threshold two and corruption cap one. The conclusion compares advantages and supplies no numerical static bound.",
+      "Fips204.correct gives acceptance for Wycheproof ML-DSA-65 signing case 7. With only tries changed to zero, the same key pair is generated and all four signing-success premises are false."
+    ],
+    "headline_for_x": "Lean verified 264 fewer lines with all 206 theorem types unchanged and showed how the same ML-DSA-65 key pair can satisfy correctness even when signing gets zero attempts.",
+    "lean_version": "4.34.1",
+    "theorems_preserved": 206,
+    "sorry_count": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compile_seconds_before": 18.076126104,
+    "compile_seconds_after": 19.339551875,
+    "timing": "Sum of per-module mean elapsed seconds over two builds per variant, in original, compressed, compressed, original order.",
+    "expr_objects_before": 541314,
+    "expr_objects_after": 534719,
+    "module_metrics": [
+      {
+        "original": {
+          "lines": 1789,
+          "bytes": 101340,
+          "sha256": "b16c4ebcce3a37d07be5f5a284c984997bffe5d3ec577c7abe4c523d0c85293c",
+          "samples": [
+            {
+              "wall_ns": 6546755000,
+              "cpu_seconds": 13.007442
+            },
+            {
+              "wall_ns": 7873649000,
+              "cpu_seconds": 13.513495
+            }
+          ],
+          "mean_wall_seconds": 7.210202,
+          "expr_objects": 196687
+        },
+        "compressed": {
+          "lines": 1648,
+          "bytes": 98453,
+          "sha256": "5aa28ef231ba2d6481160a8db18d2a18c0f469114b78fd94703a7356efb9f378",
+          "samples": [
+            {
+              "wall_ns": 6834102542,
+              "cpu_seconds": 13.410628
+            },
+            {
+              "wall_ns": 7214035791,
+              "cpu_seconds": 13.623121
+            }
+          ],
+          "mean_wall_seconds": 7.0240691665,
+          "expr_objects": 193106
+        },
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "theorems": 105,
+        "additional_helpers": 1,
+        "module": "GyreHelped.Proof.Blame.SimBadH",
+        "types_identical": true,
+        "kernel_replay": true,
+        "pct_reduction": 7.881498
+      },
+      {
+        "original": {
+          "lines": 1772,
+          "bytes": 101848,
+          "sha256": "69108c5703226afe1f5c653b69ff61f44aa948556110fb331dc70af03b49b796",
+          "samples": [
+            {
+              "wall_ns": 11757292667,
+              "cpu_seconds": 23.692175
+            },
+            {
+              "wall_ns": 9974555541,
+              "cpu_seconds": 23.392838
+            }
+          ],
+          "mean_wall_seconds": 10.865924104,
+          "expr_objects": 344627
+        },
+        "compressed": {
+          "lines": 1649,
+          "bytes": 95677,
+          "sha256": "8847ab52cb47f23465a31fc2f4a3c7054ec9c9176692c4fc6f0294d7ddc94005",
+          "samples": [
+            {
+              "wall_ns": 14692453542,
+              "cpu_seconds": 24.736404
+            },
+            {
+              "wall_ns": 9938511875,
+              "cpu_seconds": 23.721343
+            }
+          ],
+          "mean_wall_seconds": 12.3154827085,
+          "expr_objects": 341613
+        },
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "theorems": 101,
+        "additional_helpers": 1,
+        "module": "Freshet.Proof.Views.HideBad",
+        "types_identical": true,
+        "kernel_replay": true,
+        "pct_reduction": 6.941309
+      }
+    ],
+    "elapsed_sec": 1248.3
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "note": "000016-fast-hash-to-group-p384-p521",
+  "overall_verdict": "SOLID_AND_IMPRESSIVE",
+  "lean_status": "COMPILES_CLEAN",
+  "what_is_actually_proven": "All 163 solution claims compile using only Lean\u2019s standard axioms. The proofs establish both maps\u2019 correctness, explicit statistical-distance bounds, randomized inversion guarantees, random-oracle indifferentiability, and source-level implementation correctness under stated contracts.",
+  "key_assumptions": "The security results assume uniform inputs, a classical random oracle, and single-stage composition. Implementation guarantees depend on trusted C readers and routine contracts, with compiled binaries and processor timing outside the complete formal guarantee.",
+  "surviving_gaps": [],
+  "headline_for_x": "Claude\u2019s fast P-384/P-521 hash-to-group constructions survive scrutiny with 163 Lean-verified claims, including the required Weil bound, and only a minor wording correction about approximate three-quarter coverage.",
+  "elapsed_sec": 1378.0
+}

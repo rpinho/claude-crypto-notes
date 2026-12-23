@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:22:34Z",
+  "total_notes_audited": 23,
   "results": [
     {
       "note": "000011-bitcoin-upgrade",
@@ -134,6 +134,130 @@
       "surviving_gaps": [],
       "headline_for_x": "Anthropic\u2019s additive basis proof passes all 21 audited Lean checks, establishing a dimension-independent bound within a factor of two of optimal for prime fields.",
       "elapsed_sec": 486.3
+    },
+    {
+      "note": "000005-pq-voprf",
+      "overall_verdict": "GENUINE_UNDISCLOSED_GAP",
+      "lean_status": "NOT_BUILT",
+      "what_is_actually_proven": "All 22 headline statements match their source-level proof declarations, covering implementation correctness, modeled leakage and faults, and conditional cryptographic security bounds. Independent Lean verification covered 17 modules and 442 declarations, but none of the 22 headline claims was independently checked end to end.",
+      "key_assumptions": "Security depends on disclosed idealized hash models, Module-LWE and PRF hardness, randomness and caller obligations, and resource assumptions. The formal bounds alone do not establish category-3 security, and the implementation guarantees have explicit modeling limits.",
+      "surviving_gaps": [
+        "Both published Lean PASS records fail the repository's explicit source-digest validation against the audited release. The mismatch was independently reproduced, leaving the historical build results uncorroborated for this checkout without establishing any theorem failure."
+      ],
+      "headline_for_x": "Sylvanite has matching proof declarations for all 22 headline claims, but both published Lean PASS records fail source-digest validation against the audited release\u2014a real reproducibility gap with no demonstrated theorem failure.",
+      "elapsed_sec": 879.2
+    },
+    {
+      "note": "000010-single-framework",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean proves that the probability of a tested event in the real protocol is bounded by its probability in the simulated ideal system plus the stated error, and that these guarantees compose. Separate theorems establish session completion under explicit network and delivery-budget conditions.",
+      "key_assumptions": "The results depend on specified resource interfaces, honest-party policy conditions and applicable execution budgets. Operational security additionally requires an efficient simulator and a security bound for the underlying game.",
+      "surviving_gaps": [
+        "SOUNDNESS.md line 158 incorrectly describes programs as finite trees. Lean permits infinitely branching well-founded trees with no uniform depth bound, although this documentation error does not invalidate the checked theorems."
+      ],
+      "headline_for_x": "All 383 registered security theorems passed Lean verification under standard axioms, with one confirmed documentation error and no demonstrated flaw in the core security proofs.",
+      "elapsed_sec": 898.6
+    },
+    {
+      "note": "000013-pq-vrf",
+      "overall_verdict": "ASSUMPTION_HEAVY_BUT_DISCLOSED",
+      "lean_status": "NOT_BUILT",
+      "what_is_actually_proven": "Lean establishes conditional security bounds for several post-quantum VRF designs and connects selected mathematical specifications to translated portable Rust under stated conditions. Independent Lean verification was partial.",
+      "key_assumptions": "Security depends on idealized cryptographic primitives, computational hardness assumptions, and design-specific premises. Concrete hash instantiation, implementation termination, translation correctness, and some quantum security bounds remain conditional or outside the formal guarantees.",
+      "surviving_gaps": [],
+      "headline_for_x": "Anthropic\u2019s post-quantum VRF work delivers substantial formal verification with openly disclosed assumptions, and the audit found no surviving undisclosed cryptographic gap.",
+      "elapsed_sec": 1298.2
+    },
+    {
+      "note": "000009-hash-based-ppss",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean proves concrete correctness and security bounds for two password-protected secret-sharing constructions and a one-round lower bound in a restricted finite game. All 68 modules passed kernel replay, with only standard Lean axioms.",
+      "key_assumptions": "The proofs rely on idealized channels, random oracles or specified primitive guarantees, uniform sampling, fixed corruption sets and explicit resource bounds. The broader asymptotic claims, finer Corollary 6 budget and connection to deployed implementations remain outside the formalization, as disclosed.",
+      "surviving_gaps": [],
+      "headline_for_x": "Anthropic's hash-based PPSS formalization holds up under audit, with 68 kernel-verified Lean modules, substantive security proofs and clearly disclosed limits.",
+      "elapsed_sec": 846.0
+    },
+    {
+      "note": "000008-threshold-mpc-in-the-head",
+      "overall_verdict": "ASSUMPTION_HEAVY_BUT_DISCLOSED",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean verifies a classical reduction from threshold forgery with ideal preprocessing to single-signer and ultimately key-only forgery, with explicit security losses. The composed ideal-cipher bounds cover two fast MQOM and four SDitH configurations, with component results covering ten configurations.",
+      "key_assumptions": "The proof relies on ideal preprocessing, classical random-oracle and ideal-cipher models, static corruption, enforced single use, and residual cryptographic hardness assumptions. Real MPC security, concrete AES instantiation, and runtime estimates remain outside the formal proof, as disclosed.",
+      "surviving_gaps": [],
+      "headline_for_x": "Anthropic machine-checked a substantial threshold-signature security reduction across six configurations, with the remaining assumptions clearly disclosed and only a minor README inequality correction identified.",
+      "elapsed_sec": 871.4
+    },
+    {
+      "note": "000003-fast-mlkem-mldsa",
+      "overall_verdict": "INCOMPLETE",
+      "lean_status": "NOT_BUILT",
+      "what_is_actually_proven": "Lean independently accepted 11 of 57 exported proofs, including SHA-3 specification correspondence, API contracts, register clearing and memory clearing, plus supporting composition and contract-transfer lemmas. The remaining 46 exports, including all 27 target-specific results, were not independently verified.",
+      "key_assumptions": "Correctness depends on valid caller inputs, supplied randomness, intact prepared objects, modeled execution semantics and ML-KEM matrix termination. The disclosed leakage model and separate random-oracle arguments do not establish end-to-end cryptographic security.",
+      "surviving_gaps": [
+        "The bundled full-check PASS fails the repository's source-digest validation for this revision.",
+        "The signing leakage table omits empty-string sponge states permitted for inactive slots, which are public constants under fixed Keccak.",
+        "The residue summary omits the formal requirement that compared hash states contain identical stored public CPU words."
+      ],
+      "headline_for_x": "Substantial Lean verification work, but the bundled full-check PASS belongs to different source files and all 27 target-specific results remain independently unverified; no theorem counterexample or implementation leak was demonstrated.",
+      "elapsed_sec": 1393.7
+    },
+    {
+      "note": "000004-fast-frodokem",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "NOT_BUILT",
+      "what_is_actually_proven": "The audit independently typechecked 165 of 199 claims, including functional correctness, data-independent execution traces, memory safety and stack guarantees for 40 machine-code routines under the specified processor models. The remaining 34 Rust-related proofs were source-reviewed but could not be independently rebuilt due to dependency resolution.",
+      "key_assumptions": "The proofs rely on accurate processor models, standards transcriptions, Rust translation, compilation and correct invocation of verified assembly. Decapsulation correctness assumes a stated noise margin, and the work explicitly excludes cryptographic security and universal hardware timing guarantees.",
+      "surviving_gaps": [],
+      "headline_for_x": "Anthropic\u2019s Fast FrodoKEM delivers impressive machine-code verification across 40 routines, with 165 claims independently typechecked and no undisclosed substantive gap found.",
+      "elapsed_sec": 928.1
+    },
+    {
+      "note": "000002-fast-p521-p384",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean establishes elliptic-curve formula correctness, operation counts and optimality within specified models, scalar recoding correctness, exact exception lists for all 39 published layouts, and scoped ECDH and ECDSA implementation correctness. The independent audit successfully checked 767 headline declarations but did not reproduce the entire build.",
+      "key_assumptions": "Performance and optimality depend on explicit computational models, and modeled constant-time behavior does not guarantee identical physical execution times. Protocol correctness does not establish scheme security, and probabilistic bounds depend on disclosed distributional assumptions.",
+      "surviving_gaps": [],
+      "headline_for_x": "Anthropic\u2019s P-521/P-384 proofs survived independent scrutiny, including exact exception lists for all 39 published layouts, with no verified undisclosed gap despite a partial independent rebuild.",
+      "elapsed_sec": 1101.2
+    },
+    {
+      "note": "000015-processor-model",
+      "overall_verdict": "GENUINE_UNDISCLOSED_GAP",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "All 26 audited Isa claims checked with standard axioms, and all 152 Isa modules replayed successfully. Lean establishes substantial conditional execution, checker soundness and information-flow guarantees within the formal processor model.",
+      "key_assumptions": "The guarantees depend on valid contracts, loaded code, appropriate execution environments and the chosen leakage observer. Physical timing behavior and the full Sail refinement remain outside the independently verified scope.",
+      "surviving_gaps": [
+        "Program.forSecrets can accept a direct jump through a data label that reaches an exempt public load, contradicting the documented assurance that it rejects jumps it cannot follow.",
+        "The disclosed exit-dependent suffix in Image.Valid is described as no-ops, but its formal predicate permits actual jumps. A kernel-checked example demonstrates different trace lengths for identical public inputs when the exit is private."
+      ],
+      "headline_for_x": "All 26 audited Lean claims check out, but two kernel-verified counterexamples expose narrower security guarantees than the documentation promises.",
+      "elapsed_sec": 1242.6
+    },
+    {
+      "note": "000014-standards",
+      "overall_verdict": "GENUINE_UNDISCLOSED_GAP",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "Lean establishes substantial functional correctness results for formalized cryptographic standards, including round trips, algebraic identities and reference equivalence within specified domains. These proofs do not establish cryptographic security, perfect fidelity to standards prose or correctness of deployed implementations.",
+      "key_assumptions": "The proofs rely on explicitly disclosed input restrictions, sampling termination and success conditions, error bounds and idealized probability models. Faithfulness of the formal specifications to the original standards remains partly dependent on human review.",
+      "surviving_gaps": [
+        "Statement locks omit 10 named theorems across 14 clause references, allowing a demonstrated theorem-statement change to escape the advertised check.",
+        "Published theorem counts misclassify declarations. FIPS 202 has 77 named theorems versus 73 reported, while FIPS 186 counts an abbreviation and a definition as theorems."
+      ],
+      "headline_for_x": "Anthropic\u2019s Lean proofs hold up, but its verification tooling misses 10 named theorem statements and miscounts published theorems.",
+      "elapsed_sec": 1403.3
+    },
+    {
+      "note": "000016-fast-hash-to-group-p384-p521",
+      "overall_verdict": "SOLID_AND_IMPRESSIVE",
+      "lean_status": "COMPILES_CLEAN",
+      "what_is_actually_proven": "All 163 solution claims compile using only Lean\u2019s standard axioms. The proofs establish both maps\u2019 correctness, explicit statistical-distance bounds, randomized inversion guarantees, random-oracle indifferentiability, and source-level implementation correctness under stated contracts.",
+      "key_assumptions": "The security results assume uniform inputs, a classical random oracle, and single-stage composition. Implementation guarantees depend on trusted C readers and routine contracts, with compiled binaries and processor timing outside the complete formal guarantee.",
+      "surviving_gaps": [],
+      "headline_for_x": "Claude\u2019s fast P-384/P-521 hash-to-group constructions survive scrutiny with 163 Lean-verified claims, including the required Weil bound, and only a minor wording correction about approximate three-quarter coverage.",
+      "elapsed_sec": 1378.0
     }
   ]
 }
