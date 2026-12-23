@@ -1,0 +1,24 @@
+{
+  "coin": "Zcash",
+  "original_contribution": "A standalone Lean 4 proof for ranked shielded IVC chains. Under a one-step extraction law closed under predecessor production, joint acceptance and extraction failure is bounded by d × eps_step. Total metered work includes replays. A finite model attains d/n at per-step budget 1/n.",
+  "theorems_proved": [
+    "Experiment.union_bound",
+    "Experiment.impossible",
+    "Experiment.mono",
+    "PCD.history_length",
+    "PCD.split_failure",
+    "geom_one",
+    "straight_line_time",
+    "extraction_time",
+    "extraction_error",
+    "recursive_extraction_soundness",
+    "depth_budget_iff",
+    "sufficient_depth_security",
+    "ledger_transfer",
+    "Sharpness.local_law",
+    "Sharpness.tight_example"
+  ],
+  "axioms_clean": true,
+  "sorry_count": 0,
+  "headline_for_x": "Lean 4 verifies a conditional Zcash IVC bound. At depth d > 0, a per-step extraction error of at most ε/d suffices for target ε. A checked example attains the bound. The concrete recursive extractor remains an assumption."
+}

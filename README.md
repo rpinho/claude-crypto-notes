@@ -9,6 +9,13 @@ Anthropic's `000011-bitcoin-upgrade` proves safety/payout floors on admissible p
   - End-to-end **non-vacuous safety + liveness** theorems (`notice_safe_live`, `no_notice_safe_live`, `replacement_safe_live`).
   - Two sharp executable obstruction proofs (`backup_obstruction`, `relay_obstruction`) showing that removing the backup signature or delaying inclusion by 1 block rules out every admissible run.
 
+
+## Original Lean 4 Contribution: Zcash Recursive Composition Bound (`original_theorems/zcash_000012_recursive_composition/`)
+Anthropic's `000012-pq-zcash` assumes recursive witness extraction without a quantified depth-$d$ composition reduction.
+- **`ZcashRecursiveComposition.lean`:** **15 new Lean 4 theorems** (`0 sorry`, standard axioms only) proving:
+  - Under a one-step extraction law closed under predecessor production, joint acceptance + extraction failure across depth $d$ is bounded by `d * eps_step` (`recursive_extraction_soundness`, `sufficient_depth_security`).
+  - Sufficient per-step extraction error `eps / d` for target security `eps` at depth `d > 0`, plus a sharp finite tight example (`Sharpness.tight_example`) attaining `d/n` at per-step budget `1/n`.
+
 ## Global Corpus Census (`GLOBAL_CENSUS.md`)
 - **223** notes total (**222** with Lean 4 projects)
 - **139,373** `.lean` files (**20,714,138** lines of Lean 4, zero vendored `.lake` directories)

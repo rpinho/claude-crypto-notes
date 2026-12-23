@@ -1,0 +1,32 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+SHA-256 a091816051e327b40831fc7303df9a7aee6b7176c906dd14fea473aa24c2e647
+$ lean +leanprover/lean4:v4.34.1 -DwarningAsError=true -o <audit_root>/megaswarm_wave2_original_coins/zcash_000012_defensive_composition/results/tmprwz7acei/ZcashRecursiveComposition.olean ZcashRecursiveComposition.lean
+ZcashRecursiveComposition.recursive_extraction_soundness {L : Ledger} {Ω : Type} {M : PCD L Ω} {μ : Experiment Ω}
+  {eps_step : Rat} {replays overhead : Nat} (law : StepLaw M μ eps_step replays overhead) (d : Nat) (p : M.Program)
+  (hp : M.admissible d p) :
+  μ.prob (M.bad d p) ≤ ↑d * eps_step ∧
+    ∀ (w : Ω), M.cost p w + M.extra d p w ≤ (replays + 1) ^ d * M.cost p w + geom (replays + 1) d * overhead
+ZcashRecursiveComposition.sufficient_depth_security {L : Ledger} {Ω : Type} {M : PCD L Ω} {μ : Experiment Ω}
+  {eps_step : Rat} {replays overhead : Nat} (law : StepLaw M μ eps_step replays overhead) (d : Nat) (p : M.Program)
+  (hp : M.admissible d p) (eps_target : Rat) (ht : 0 ≤ eps_target) (budget : d = 0 ∨ eps_step ≤ eps_target / ↑d) :
+  μ.prob (M.bad d p) ≤ eps_target
+'ZcashRecursiveComposition.Experiment.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.Experiment.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.Experiment.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.PCD.history_length' depends on axioms: [propext]
+'ZcashRecursiveComposition.PCD.split_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.geom_one' depends on axioms: [propext]
+'ZcashRecursiveComposition.straight_line_time' depends on axioms: [propext]
+'ZcashRecursiveComposition.extraction_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.extraction_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.recursive_extraction_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.depth_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.sufficient_depth_security' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.ledger_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.Sharpness.local_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZcashRecursiveComposition.Sharpness.tight_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit code = 0
+Temporary compiled module size = 1063408 bytes
+All 15 public theorems audited. Allowed axioms only = true
+Source sorry/admit count = 0
+Audit result = PASS
