@@ -1,0 +1,10 @@
+name = "casper_ffg"
+version = "1.0.0"
+defaultTargets = ["Casper"]
+
+[[lean_lib]]
+name = "Casper"
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true

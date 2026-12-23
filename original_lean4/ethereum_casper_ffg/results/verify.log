@@ -1,0 +1,71 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+$ lake build
+✔ [3/13] Built Casper.Model (358ms)
+✔ [5/13] Built Casper.Safety (319ms)
+✔ [7/13] Built Casper.Liveness (354ms)
+✔ [9/13] Built Casper.Witness (340ms)
+✔ [11/13] Built Casper (279ms)
+Build completed successfully (13 jobs).
+$ lake env leanchecker -v Casper
+replaying Casper.Model
+replaying Casper.Safety
+replaying Casper.Liveness
+replaying Casper.Witness
+replaying Casper
+$ lake env lean Verify.lean
+Casper.accountable_safety {V : Type} {C : Casper.Committee V} {h : Casper.History V} {a b : Casper.Checkpoint}
+  (fa : Casper.Finalized C h a) (fb : Casper.Finalized C h b) (fork : Casper.Conflict a b) :
+  C.total ≤ 3 * C.stake (Casper.Slashable h)
+Casper.plausible_liveness {V : Type} {C : Casper.Committee V} {h : Casper.History V} {honest : V → Prop} {now : Nat}
+  (s : Casper.ValidState C h honest now) (nd : Casper.Nondeadlocked C h honest) (hq : Casper.Quorum C honest) :
+  ∃ a b c h₁ h₂,
+    Casper.Highest C h a ∧
+      Casper.epoch b = now + 1 ∧
+        Casper.epoch c = Casper.epoch b + 1 ∧
+          Casper.Round C honest h h₁ a b ∧
+            Casper.Round C honest h₁ h₂ b c ∧
+              ¬Casper.Justified C h b ∧
+                Casper.Finalized C h₂ b ∧
+                  (∀ (v : V) (p : Casper.Vote), h v p → h₂ v p) ∧ ∀ (v : V), honest v → ¬Casper.Slashable h₂ v
+Casper.Example.tight_safety :
+  Casper.Conflict Casper.Example.left Casper.Example.right ∧
+    Casper.Finalized Casper.Example.three Casper.Example.history Casper.Example.left ∧
+      Casper.Finalized Casper.Example.three Casper.Example.history Casper.Example.right ∧
+        Casper.Example.three.total = 3 ∧ Casper.Example.three.stake (Casper.Slashable Casper.Example.history) = 1
+Casper.Example.non_vacuity :
+  Casper.Example.three.total = 3 ∧
+    Casper.Example.three.stake Casper.Example.honest = 2 ∧
+      Casper.ValidState Casper.Example.three Casper.Example.history Casper.Example.honest 4 ∧
+        Casper.Nondeadlocked Casper.Example.three Casper.Example.history Casper.Example.honest ∧
+          Casper.Quorum Casper.Example.three Casper.Example.honest ∧
+            ∃ b k,
+              Casper.epoch b = 5 ∧
+                ¬Casper.Justified Casper.Example.three Casper.Example.history b ∧
+                  Casper.Finalized Casper.Example.three k b ∧
+                    (∀ (v : Casper.Example.Validator) (x : Casper.Vote), Casper.Example.history v x → k v x) ∧
+                      ∀ (v : Casper.Example.Validator), Casper.Example.honest v → ¬Casper.Slashable k v
+'Casper.accountable_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.plausible_liveness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.Example.tight_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.Example.non_vacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.Finalized.justified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.stake_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.quorum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.quorum_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.link_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.justified_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.finalized_ancestor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.nondeadlocked_of_justified_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.link_has_signer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.ValidState.justified_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.exists_highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.Justified.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.safe_cast' does not depend on any axioms
+'Casper.run_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.Example.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.Example.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casper.Example.offenders' depends on axioms: [propext]
+'Casper.Example.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean source scan passed.
+All theorem axiom checks passed.

@@ -1,0 +1,57 @@
+import Fri
+
+#print axioms Fri.coeff_evenPart
+#print axioms Fri.coeff_oddPart
+#print axioms Fri.coeff_merge_even
+#print axioms Fri.coeff_merge_odd
+#print axioms Fri.decompose
+#print axioms Fri.eval_merge
+#print axioms Fri.eval_decompose
+#print axioms Fri.eval_fold
+#print axioms Fri.fold_merge
+#print axioms Fri.fold_linear
+#print axioms Fri.degree_fold_lt
+#print axioms Fri.degree_merge_lt
+#print axioms Fri.consistency
+#print axioms Fri.pairFold_swap
+#print axioms Fri.pairFold_line
+#print axioms Fri.collision_iff
+#print axioms Fri.two_challenges
+#print axioms Fri.unique_bad
+#print axioms Fri.card_bad_le_one
+#print axioms Fri.card_bad_exact
+
+#print axioms Fri.Domain.sq_mem
+#print axioms Fri.Domain.fiber
+#print axioms Fri.Domain.fiber_card
+#print axioms Fri.Domain.card_points
+#print axioms Fri.Domain.lift_card_le
+#print axioms Fri.root_sq
+#print axioms Fri.wordFold_sq
+#print axioms Fri.fold_codeword
+#print axioms Fri.input_dist_le
+#print axioms Fri.roundDist_eq
+#print axioms Fri.hidden_add_dist
+#print axioms Fri.sum_hidden
+#print axioms Fri.query_count
+#print axioms Fri.query_bound
+#print axioms Fri.distance_bound
+#print axioms Fri.loss_count
+#print axioms Fri.degree_combine_lt
+#print axioms Fri.degree_recover_lt
+#print axioms Fri.recover_pair
+#print axioms Fri.recover_distance
+#print axioms Fri.two_near_folds
+#print axioms Fri.proximity_bound
+#print axioms Fri.distOn_zero_iff
+
+#print axioms Fri.Example5.mem_points
+#print axioms Fri.Example5.sizes
+#print axioms Fri.Example5.fold_cubic
+#print axioms Fri.Example5.degree_witness
+#print axioms Fri.Example5.folded
+#print axioms Fri.Example5.far
+#print axioms Fri.Example5.sharp_proximity
+#print axioms Fri.Example5.sharp_pair
+#print axioms Fri.Example5.round_profile
+#print axioms Fri.Example5.sharp_query

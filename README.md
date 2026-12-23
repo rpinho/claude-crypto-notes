@@ -60,3 +60,15 @@ Anthropic's `000012-pq-zcash` assumes recursive witness extraction without a qua
 
 ## Methodology & Disclosure
 Each note is independently replayed through Lean 4, checked for axioms and `sorry`, diffed against its README and `SOUNDNESS.md` disclosures, and reviewed through an adversarial defense/referee pass so openly disclosed assumptions are never misreported as bugs. Automated code execution and proof drafting were assisted by AI coding models under human supervision; every Lean 4 theorem, counterexample, and digest check is directly reproducible from the files in this repository.
+
+
+## Original Lean 4 Protocol Formalizations (`0 sorry`, Standard Axioms, `leanchecker` Verified)
+
+Beyond auditing Anthropic's notes, we added standalone zero-`sorry` Lean 4 formalizations across major crypto protocols:
+
+- **Ethereum Casper FFG** ([`original_lean4/ethereum_casper_ffg/`](original_lean4/ethereum_casper_ffg/)) — `22` theorems (`accountable_safety`, `plausible_liveness`, exact `1/3` 3-validator witness).
+- **Solana Tower BFT** ([`original_lean4/solana_tower_bft/`](original_lean4/solana_tower_bft/)) — `44` theorems (exponential lockout invariants, safety + checked `7/150` expired-bound counterexample).
+- **Starknet / STARK FRI Soundness** ([`original_lean4/starknet_fri_soundness/`](original_lean4/starknet_fri_soundness/)) — `53` theorems (`Fri.query_count`, `Fri.proximity_bound`, `F_5` witness).
+- **Hyperliquid / HotStuff 3-Chain BFT** ([`original_lean4/hyperliquid_hotstuff/`](original_lean4/hyperliquid_hotstuff/)) — 3-chain accountable safety, locked-QC monotonicity, and 4-validator witness.
+- **Monero RingCT Pedersen Balance & Key-Image Soundness** ([`original_lean4/monero_ringct/`](original_lean4/monero_ringct/)) — balance conservation under discrete-log binding and double-spend key-image injectivity.
+- **Independent Fact-Check of Symbolic Software Top-10 Critique** ([`KAEPORA_10_VERDICT.md`](KAEPORA_10_VERDICT.md)).

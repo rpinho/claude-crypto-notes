@@ -1,0 +1,9 @@
+name = "HotStuff"
+version = "0.1.0"
+defaultTargets = ["HotStuff"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "HotStuff"

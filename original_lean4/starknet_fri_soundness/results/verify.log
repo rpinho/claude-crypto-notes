@@ -1,0 +1,73 @@
+SHA256 d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
+SHA256 9f2373257904f48ec3e70bc453dc7da09670fbb6bb0df9a070839921afbada8a  lakefile.toml
+SHA256 23ab686a937a7ee27876c4495de1d89f9d9ae2cc3a8fe422d0b90997d2efeb42  lake-manifest.json
+SHA256 b1df5e27f70eb7805c2c58843da737b8304665dfcaeda87f748f231360cbfaba  Fri.lean
+SHA256 54a923c177846560da5104d81da34bbacd3c8c9672639d218c5ca63ddc77bda1  Audit.lean
+53 theorems, no placeholders or local axioms
+$ lake --version
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+exit 0 in 0.08s
+$ lake env lean --version
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+exit 0 in 1.27s
+$ lake build
+Build completed successfully (1614 jobs).
+exit 0 in 1.45s
+$ lake env lean -DwarningAsError=true Fri.lean
+exit 0 in 4.65s
+$ lake env lean -DwarningAsError=true Audit.lean
+'Fri.coeff_evenPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.coeff_oddPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.coeff_merge_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.coeff_merge_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.eval_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.eval_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.eval_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.fold_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.fold_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.degree_fold_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.degree_merge_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.pairFold_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.pairFold_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.two_challenges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.unique_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.card_bad_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.card_bad_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Domain.sq_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Domain.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Domain.fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Domain.card_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Domain.lift_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.root_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.wordFold_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.fold_codeword' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.input_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.roundDist_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.hidden_add_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.sum_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.query_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.query_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.loss_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.degree_combine_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.degree_recover_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.recover_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.recover_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.two_near_folds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.proximity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.distOn_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Example5.mem_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Example5.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Example5.fold_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Example5.degree_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Example5.folded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Example5.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Example5.sharp_proximity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Example5.sharp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Example5.round_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fri.Example5.sharp_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 in 4.36s
+PASS  53 axiom reports checked. Dependencies: Classical.choice, Quot.sound, propext

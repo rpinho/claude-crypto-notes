@@ -1,0 +1,6 @@
+name = "solana_tower_bft"
+version = "1.0.0"
+defaultTargets = ["Tower"]
+
+[[lean_lib]]
+name = "Tower"

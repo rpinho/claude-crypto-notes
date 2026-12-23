@@ -1,0 +1,64 @@
+
+$ lean --version
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+
+$ lake build
+Build completed successfully (13 jobs).
+
+$ lake env lean -DwarningAsError=true RingCT/Group.lean
+
+$ lake env lean -DwarningAsError=true RingCT/Balance.lean
+
+$ lake env lean -DwarningAsError=true RingCT/Linkability.lean
+
+$ lake env lean -DwarningAsError=true RingCT/Examples.lean
+
+$ lake env lean -DwarningAsError=true RingCT.lean
+
+$ lake env lean -DwarningAsError=true Audit.lean
+'RingCT.Cyclic.zero_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.scale_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.sub_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.undo_scale' does not depend on any axioms
+'RingCT.Cyclic.scale_injective' does not depend on any axioms
+'RingCT.Cyclic.scalar_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.generator_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Tx.gap_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.commit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.commitments_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.balance_binding_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.balance_binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.exact_masks_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.publicKey_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.imageAt_point_injective' does not depend on any axioms
+'RingCT.Cyclic.imageAt_scalar_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Cyclic.double_spend_detection' does not depend on any axioms
+'RingCT.Cyclic.same_public_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.reject_reuse' depends on axioms: [propext]
+'RingCT.Seven.prime_order' depends on axioms: [propext]
+'RingCT.Seven.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Seven.honest_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Seven.binding_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Seven.wraparound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Seven.spend_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingCT.Seven.injective_hash_is_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 35 declarations in RingCT.Group
+Checked 71 declarations in RingCT.Balance
+Checked 30 declarations in RingCT.Linkability
+Checked 22 declarations in RingCT.Examples
+Checked 0 declarations in RingCT
+Axiom audit passed for 158 declarations.
+
+$ lake env leanchecker --verbose RingCT
+replaying RingCT
+replaying RingCT.Balance
+replaying RingCT.Examples
+replaying RingCT.Group
+replaying RingCT.Linkability
+
+$ lake env leanchecker --fresh --verbose RingCT
+replaying RingCT with --fresh
+
+PASS  All Lean checks, axiom audit and kernel replay succeeded.

@@ -1,0 +1,75 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+$ lake build
+Build completed successfully (15 jobs).
+Checking each source with warnings treated as errors
+Tower/Model.lean
+Tower/Invariants.lean
+Tower/Audit.lean
+Tower/Safety.lean
+Tower/Examples.lean
+Tower.lean
+Source scan passed
+$ lake env lean -DwarningAsError=true Verify.lean
+'Tower.step_spec' depends on axioms: [propext, Classical.choice]
+'Tower.switch_required' depends on axioms: [propext, Classical.choice]
+'Tower.duration_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.bump_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.pop_sub' does not depend on any axioms
+'Tower.pop_live' depends on axioms: [propext]
+'Tower.mem_reinforce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.reinforce_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.step_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.well_empty' depends on axioms: [propext, Quot.sound]
+'Tower.bump_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.reinforce_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.reinforce_length' depends on axioms: [propext]
+'Tower.step_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.promote_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.step_well' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.run_well' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.step_promotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.root_persists' depends on axioms: [propext, Classical.choice]
+'Tower.advance_bound' depends on axioms: [propext, Classical.choice]
+'Tower.reinforce_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.protection_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.respects_protection' depends on axioms: [propext, Quot.sound]
+'Tower.valid_run_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.conflict_breaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.weighted_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.third_accountability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.switch_gt_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.switch_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Replay.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Replay.rooted_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Replay.live_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Replay.fresh_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Replay.no_conflicting_confirmation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Replay.optimistic_accountability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Replay.switch_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Examples.rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Examples.promotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Examples.switch_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Examples.tight_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Examples.tight_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Examples.evidence_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.Examples.expired_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+"before pop, after pop, after reinforcement"
+some { votes := [{ slot := 4, count := 1 }, { slot := 3, count := 2 }, { slot := 2, count := 3 }], roots := [] }
+some { votes := [{ slot := 7, count := 1 }, { slot := 3, count := 2 }, { slot := 2, count := 3 }], roots := [] }
+some { votes := [{ slot := 8, count := 1 },
+            { slot := 7, count := 2 },
+            { slot := 3, count := 3 },
+            { slot := 2, count := 4 }],
+  roots := [] }
+"32 accepted votes (roots, height, newest, oldest)"
+some ([2], 31, some { slot := 33, count := 1 }, some { slot := 3, count := 31 })
+"switch at deadline, insufficient stake, accepted switch"
+(none, none, some { votes := [{ slot := 4, count := 1 }], roots := [] })
+"total, initial backing, early conflicting signatures, early guilty"
+(150, 100, 100, 50)
+"switch proof, guilty at seed, later conflicting signatures, later guilty"
+(57, 7, 100, 7)
+Checked 44 theorem reports
+PASS

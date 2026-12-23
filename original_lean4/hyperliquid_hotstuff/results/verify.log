@@ -1,0 +1,57 @@
++ lake --version
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
++ lake env lean --version
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
++ lake build
+✔ [3/21] Built HotStuff.Model (402ms)
+✔ [5/21] Built HotStuff.Replica (324ms)
+✔ [7/21] Built HotStuff.Progress (364ms)
+✔ [9/21] Built HotStuff.Safety (388ms)
+✔ [11/21] Built HotStuff.Pacemaker (375ms)
+✔ [13/21] Built HotStuff.Liveness (318ms)
+✔ [15/21] Built HotStuff.Execution (407ms)
+✔ [17/21] Built HotStuff.Examples (349ms)
+✔ [19/21] Built HotStuff (284ms)
+Build completed successfully (21 jobs).
++ lake env lean -DwarningAsError=true HotStuff/Examples.lean
++ lake env lean -DwarningAsError=true HotStuff/Execution.lean
++ lake env lean -DwarningAsError=true HotStuff/Liveness.lean
++ lake env lean -DwarningAsError=true HotStuff/Model.lean
++ lake env lean -DwarningAsError=true HotStuff/Pacemaker.lean
++ lake env lean -DwarningAsError=true HotStuff/Progress.lean
++ lake env lean -DwarningAsError=true HotStuff/Replica.lean
++ lake env lean -DwarningAsError=true HotStuff/Safety.lean
++ lake env lean -DwarningAsError=true HotStuff.lean
++ lake env lean -DwarningAsError=true Audit.lean
+'HotStuff.Committee.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.lockedQC_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.Legal.no_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.ThreeChain.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.accountable_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.byzantine_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.double_vote_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.safeNode_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.Pacemaker.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.Frame.run_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.safeNode_liveness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.extends_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.Execution.of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.Execution.liveness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.Examples.fair_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.Examples.four_validator_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.Examples.exact_third_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HotStuff.Examples.same_view_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom allowlist passed for 460 project declarations (including generated ones).
++ lake env leanchecker
++ lake env leanchecker --verbose HotStuff
+replaying HotStuff.Model
+replaying HotStuff.Safety
+replaying HotStuff.Execution
+replaying HotStuff.Liveness
+replaying HotStuff.Progress
+replaying HotStuff.Examples
+replaying HotStuff.Pacemaker
+replaying HotStuff.Replica
+replaying HotStuff
+PASS — build, warning checks, axiom audit and kernel replay
